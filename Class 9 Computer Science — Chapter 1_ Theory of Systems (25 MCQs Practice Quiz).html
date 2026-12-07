@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 9 Computer Science — Chapter 1: Theory of Systems (25 MCQs)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Academic Header -->
+  <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-cyan-700 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8" />
+            <path d="M12 17v4" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-cyan-100 truncate">
+            Pre-9th / Class 9 • Computer Science • Teacher: Usama Mustansar
+          </p>
+          <h1 class="text-sm sm:text-base font-bold truncate">
+            Chapter 1: Theory of Systems
+          </h1>
+        </div>
+      </div>
+
+      <button
+        id="headerFinishBtn"
+        type="button"
+        onclick="handleFinishClick()"
+        class="hidden bg-white/20 hover:bg-white/30 active:scale-95 text-white border border-white/35 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex-shrink-0 cursor-pointer"
+      >
+        Finish Quiz
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="w-full max-w-3xl mx-auto px-3.5 sm:px-5 py-6 flex-1 flex flex-col">
+
+    <!-- ==================== 1. MINIMALIST STARTING SCREEN ==================== -->
+    <section id="welcomeScreen" class="my-auto py-2">
+      <div class="max-w-md mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+        <div class="bg-gradient-to-b from-blue-50/90 to-white px-6 pt-7 pb-5 text-center border-b border-slate-100">
+          <span class="inline-block bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            Pre-9th / Class 9 • Computer Science
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            Chapter 1: Theory of Systems
+          </h2>
+          <p class="mt-2 text-sm font-semibold text-blue-700">
+            Teacher: Usama Mustansar
+          </p>
+        </div>
+
+        <div class="p-6 space-y-4">
+          <div>
+            <label for="studentNameInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Student Full Name <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentNameInput"
+              placeholder="Enter your full name"
+              maxlength="60"
+              oninput="clearWelcomeErrors()"
+              onkeydown="if(event.key==='Enter') startQuiz()"
+              class="w-full px-4 py-3 text-sm sm:text-base rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition"
+            />
+            <p id="nameError" class="hidden mt-1.5 text-xs font-semibold text-rose-600">
+              Please enter your full name to start.
+            </p>
+          </div>
+
+          <div>
+            <label for="studentRollInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Roll Number / Section <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentRollInput"
+              placeholder="e.g. 14 / Section A"
+              maxlength="40"
+              oninput="clearWelcomeErrors()"
+              onkeydown="if(event.key==='Enter') startQuiz()"
+              class="w-full px-4 py-3 text-sm sm:text-base rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition"
+            />
+            <p id="rollError" class="hidden mt-1.5 text-xs font-semibold text-rose-600">
+              Please enter your roll number or section.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="startQuiz()"
+            class="w-full mt-2 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-600 hover:from-indigo-800 hover:to-blue-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-700/25 flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span>Start Quiz</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+
+          <!-- Expandable Teacher Result Verifier on Home Card -->
+          <div class="pt-3 border-t border-slate-100">
+            <button
+              type="button"
+              id="toggleVerifierBtn"
+              aria-expanded="false"
+              onclick="toggleHomeVerifier()"
+              class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-blue-50/70 text-slate-700 hover:text-blue-800 border border-slate-200 hover:border-blue-300 text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-blue-700 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span>Teacher Result Verifier</span>
+              <span id="verifierChevron" class="text-slate-400 transition-transform duration-200">&#9662;</span>
+            </button>
+
+            <!-- Inline Expandable Verifier Box -->
+            <div id="homeVerifierBox" class="hidden mt-3 rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3 text-left">
+              <!-- Step A: PIN Lock -->
+              <div id="verifierPinStep" class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-blue-800">
+                    &#128274; Teacher PIN Required
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600">
+                  Enter Teacher PIN to verify student WhatsApp result messages:
+                </p>
+                <div class="flex gap-2">
+                  <input
+                    type="password"
+                    id="teacherPinInput"
+                    placeholder="Enter PIN"
+                    maxlength="8"
+                    inputmode="numeric"
+                    onkeydown="if(event.key==='Enter') unlockHomeVerifier()"
+                    class="flex-1 px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none"
+                  />
+                  <button
+                    type="button"
+                    onclick="unlockHomeVerifier()"
+                    class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition cursor-pointer"
+                  >
+                    Unlock
+                  </button>
+                </div>
+                <p id="pinErrorMsg" class="hidden text-xs font-semibold text-rose-600">
+                  Incorrect PIN. Please try again.
+                </p>
+              </div>
+
+              <!-- Step B: Unlocked Verification Tool -->
+              <div id="verifierToolStep" class="hidden space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+                    &#9989; Verifier Unlocked
+                  </span>
+                  <button
+                    type="button"
+                    onclick="lockHomeVerifier()"
+                    class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer"
+                  >
+                    Lock
+                  </button>
+                </div>
+
+                <div>
+                  <label for="pasteWhatsappBox" class="block text-xs font-bold text-slate-700 mb-1">
+                    Paste Student's WhatsApp Result Message Here:
+                  </label>
+                  <textarea
+                    id="pasteWhatsappBox"
+                    rows="5"
+                    placeholder="Paste the complete WhatsApp result message sent by the student..."
+                    class="w-full p-2.5 text-xs rounded-xl border border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none resize-y"
+                  ></textarea>
+                </div>
+
+                <div class="flex gap-2">
+                  <button
+                    type="button"
+                    onclick="verifyPastedWhatsappResult()"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition cursor-pointer"
+                  >
+                    Verify Result
+                  </button>
+                  <button
+                    type="button"
+                    onclick="clearHomeVerifier()"
+                    class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                </div>
+
+                <div id="verifyResultBanner" class="hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 1-BY-1 LMS PRACTICE QUIZ SCREEN ==================== -->
+    <section id="quizScreen" class="hidden space-y-4">
+
+      <!-- Top Status & Live Counters Bar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+            <span id="activeStudentText">Student</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-500">
+            Teacher: <strong class="text-blue-700">Usama Mustansar</strong>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">
+              Attempted: <strong id="attemptedVal">0</strong>
+            </span>
+            <span class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">
+              Remaining: <strong id="remainingVal">25</strong>
+            </span>
+            <span class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">
+              Score: <strong id="scoreVal">0</strong>
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onclick="togglePalette()"
+            class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <span>Question Palette (1–25)</span>
+            <span id="paletteArrow">&#9662;</span>
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 to-cyan-500 rounded-full transition-all duration-300" style="width: 4%"></div>
+        </div>
+
+        <!-- Toggleable 1-25 Question Palette Grid -->
+        <div id="paletteDrawer" class="hidden pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-500 mb-2.5">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span> Correct</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span> Wrong</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-50 border border-blue-600"></span> Current</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300"></span> Unanswered</span>
+          </div>
+          <div id="paletteGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Single Question Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-lg shadow-slate-200/60">
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <span id="questionCounterText" class="bg-blue-50 text-blue-800 border border-blue-200 text-xs font-extrabold px-3 py-1 rounded-lg">
+            Question 1 of 25
+          </span>
+          <span id="qStatusPill" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+            Unattempted
+          </span>
+        </div>
+
+        <h2 id="qStem" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></h2>
+
+        <!-- 4 Shuffled Options -->
+        <div id="optionsContainer" class="space-y-2.5"></div>
+
+        <!-- Immediate Practice Feedback Box -->
+        <div id="feedbackBox" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border transition-all">
+          <div id="fbStatus" class="text-base font-extrabold mb-1"></div>
+          <div id="fbCorrectLine" class="text-sm font-bold text-slate-900 mb-2.5"></div>
+          <div class="bg-white/90 border border-slate-200/80 rounded-xl p-3 text-xs sm:text-sm text-slate-700 leading-relaxed mb-2.5">
+            <strong class="text-slate-900">Explanation: </strong><span id="fbDetailText"></span>
+          </div>
+          <div id="fbSourcePill" class="inline-block bg-white text-blue-800 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-lg"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center justify-between gap-3">
+        <button
+          id="prevBtn"
+          type="button"
+          onclick="prevQuestion()"
+          class="flex-1 max-w-[180px] py-3 px-4 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+        >
+          &larr; Previous
+        </button>
+
+        <button
+          id="nextBtn"
+          type="button"
+          onclick="nextQuestion()"
+          class="flex-1 max-w-[180px] py-3 px-4 rounded-xl text-sm font-bold bg-blue-700 hover:bg-blue-800 text-white transition cursor-pointer"
+        >
+          Next / Skip &rarr;
+        </button>
+
+        <button
+          id="finishBtn"
+          type="button"
+          onclick="handleFinishClick()"
+          class="hidden flex-1 max-w-[180px] py-3 px-4 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white shadow-md transition cursor-pointer"
+        >
+          Finish Quiz &#10003;
+        </button>
+      </div>
+
+      <!-- Inline Unanswered Questions Confirmation Bar -->
+      <div id="inlineConfirmBar" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm font-bold text-amber-900" id="inlineConfirmText">
+            You still have unanswered questions. Submit now or return to skipped questions?
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <button
+              type="button"
+              onclick="jumpToFirstUnanswered()"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white cursor-pointer"
+            >
+              Return to Skipped
+            </button>
+            <button
+              type="button"
+              onclick="finalizeQuiz()"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-amber-100 text-amber-900 border border-amber-400 cursor-pointer"
+            >
+              Submit Now
+            </button>
+            <button
+              type="button"
+              onclick="hideInlineConfirm()"
+              class="px-2.5 py-2 rounded-xl text-xs font-bold text-amber-700 hover:bg-amber-100 cursor-pointer"
+              aria-label="Dismiss"
+            >
+              &#10005;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FINAL SCORECARD & EXPANDABLE REVIEW ==================== -->
+    <section id="resultScreen" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-indigo-700 via-blue-700 to-cyan-700 text-white px-5 py-7 text-center">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-cyan-100">
+            Class 9 Computer Science • Chapter 1 Quiz Scorecard
+          </p>
+          <h2 id="resStudentName" class="text-2xl font-extrabold mt-1">Student Name</h2>
+          <p id="resStudentRoll" class="text-sm font-semibold text-blue-100 mt-0.5">Roll No: —</p>
+          <p class="text-xs font-medium text-blue-100/90 mt-0.5">Teacher: Usama Mustansar</p>
+
+          <div class="inline-flex flex-col items-center bg-white/15 border border-white/30 rounded-2xl px-8 py-4 mt-4">
+            <div class="text-4xl font-black leading-none">
+              <span id="resScoreNum">0</span><span class="text-xl font-bold text-blue-100"> / 25</span>
+            </div>
+            <div class="flex items-center gap-2 mt-2.5">
+              <span id="resPercentBadge" class="bg-white text-blue-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                0%
+              </span>
+              <span id="resGradeBadge" class="bg-slate-900/35 border border-white/25 text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                Grade: —
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-3.5">
+            <span id="resVerifyCodeChip" class="inline-block bg-slate-900/30 border border-white/25 px-3.5 py-1 rounded-full font-mono text-xs font-bold tracking-wider text-cyan-50">
+              Verify Code: XXXX-XX
+            </span>
+          </div>
+        </div>
+
+        <!-- Scorecard Body -->
+        <div class="p-5 sm:p-6 space-y-5">
+
+          <!-- 4 Stat Boxes: Attempted, Correct, Wrong, Skipped -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3 text-center">
+              <div class="text-[11px] font-extrabold uppercase text-blue-800">Attempted</div>
+              <div id="sumAttempted" class="text-2xl font-black text-blue-700 mt-0.5">0</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+              <div class="text-[11px] font-extrabold uppercase text-emerald-800">Correct</div>
+              <div id="sumCorrect" class="text-2xl font-black text-emerald-700 mt-0.5">0</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+              <div class="text-[11px] font-extrabold uppercase text-rose-800">Wrong</div>
+              <div id="sumWrong" class="text-2xl font-black text-rose-700 mt-0.5">0</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+              <div class="text-[11px] font-extrabold uppercase text-amber-800">Skipped</div>
+              <div id="sumSkipped" class="text-2xl font-black text-amber-700 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <!-- WhatsApp & Copy Result Submission -->
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3">
+            <p class="text-xs sm:text-sm font-bold text-emerald-900 text-center">
+              Send your verified result to Teacher Usama Mustansar on WhatsApp:
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <a
+                id="whatsappSendBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white py-3.5 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 shadow-md shadow-emerald-500/25 transition"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                </svg>
+                <span>Send Result on WhatsApp</span>
+              </a>
+
+              <button
+                id="copyResultBtn"
+                type="button"
+                onclick="copyResultText()"
+                class="flex-1 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 py-3.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <span id="copyBtnLabel">&#128203; Copy Result to Clipboard</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible "Review / See Your Quiz (View All 25 MCQs)" Box -->
+          <div class="space-y-3">
+            <button
+              type="button"
+              id="reviewToggleBox"
+              aria-expanded="false"
+              onclick="toggleQuizReview()"
+              class="w-full bg-gradient-to-r from-blue-50 to-indigo-50/70 hover:from-blue-100/80 hover:to-indigo-100/60 border-2 border-blue-600 rounded-2xl p-4 flex items-center justify-between gap-3 text-left shadow-sm transition cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm sm:text-base font-extrabold text-blue-950">
+                    Review / See Your Quiz (View All 25 MCQs)
+                  </div>
+                  <div class="text-xs font-medium text-slate-600 mt-0.5">
+                    Tap to inspect your chosen answers, correct answers, explanations &amp; book pages
+                  </div>
+                </div>
+              </div>
+              <span id="reviewChevron" class="text-lg font-extrabold text-blue-800 transition-transform duration-200 flex-shrink-0">
+                &#9662;
+              </span>
+            </button>
+
+            <!-- Collapsible Review Area (Hidden by Default) -->
+            <div id="reviewCollapseArea" class="hidden space-y-3 pt-1">
+              <!-- Filter Tabs -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="filterAllBtn" onclick="setReviewFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-700 text-white cursor-pointer">
+                  All (25)
+                </button>
+                <button type="button" id="filterWrongBtn" onclick="setReviewFilter('wrong')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+                  Wrong (0)
+                </button>
+                <button type="button" id="filterSkippedBtn" onclick="setReviewFilter('skipped')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+                  Skipped (0)
+                </button>
+              </div>
+
+              <!-- Review Cards List -->
+              <div id="reviewCardsList" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Retake Quiz Button -->
+          <div class="pt-1 text-center">
+            <button
+              type="button"
+              onclick="retakeQuiz()"
+              class="inline-flex items-center justify-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 px-6 py-3 rounded-xl text-sm font-bold transition cursor-pointer"
+            >
+              <span>&#8635; Retake Quiz (New Shuffled Order)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Teacher & Cryptographic Verification Constants
+    const TEACHER_NAME = "Usama Mustansar";
+    const TEACHER_WHATSAPP = "923317046561";
+    const TEACHER_PIN = "7046";
+    const SECRET_SALT = "UM9COMP2026";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Exact 25 Board-Exam MCQs (Strictly from marked sections of PCTB Class 9 Computer Science, Chapter 1, pages 2-22)
+    const QUESTIONS = [
+      {
+        id: 1,
+        question: "Which of the following best defines a 'system' in computing and general science?",
+        options: [
+          "An organized collection of interdependent parts that work together to perform a specific function or achieve a common goal",
+          "A standalone hardware device that stores binary data permanently",
+          "A single software program installed on a personal computer",
+          "An external factor that operates independently without any components"
+        ],
+        correctAnswer: "An organized collection of interdependent parts that work together to perform a specific function or achieve a common goal",
+        explanation: "According to Section 1.1, a system is an organized collection of interdependent parts that work together to perform a specific function or achieve a common goal.",
+        source: "Page 2 • Section 1.1: Theory of Systems"
+      },
+      {
+        id: 2,
+        question: "What is an Information System?",
+        options: [
+          "A combination of technology and people that collects, processes, stores, and shares data to help an organization make decisions and operate effectively",
+          "A collection of electrical cables connecting the monitor to the power supply",
+          "A set of mathematical rules used only for converting decimal numbers to binary",
+          "A physical storage cabinet used to archive printed office files"
+        ],
+        correctAnswer: "A combination of technology and people that collects, processes, stores, and shares data to help an organization make decisions and operate effectively",
+        explanation: "An Information System combines technology and people to collect, process, store, and share data so an organization can make informed decisions and operate effectively.",
+        source: "Page 2 • Section 1.1: Theory of Systems"
+      },
+      {
+        id: 3,
+        question: "Which statement accurately describes the 'Environment' of a system?",
+        options: [
+          "It includes everything external to the system that interacts with it and affects its operation by providing inputs and receiving outputs",
+          "It consists strictly of the internal wires and circuits inside the system unit",
+          "It refers only to the physical room temperature where a computer is placed",
+          "It is the main goal or target that a system is built to accomplish"
+        ],
+        correctAnswer: "It includes everything external to the system that interacts with it and affects its operation by providing inputs and receiving outputs",
+        explanation: "The environment of a system includes all external factors outside the system that interact with it, influencing its performance by providing inputs and receiving outputs.",
+        source: "Page 3 • Section 1.1: Basic Concepts of Systems"
+      },
+      {
+        id: 4,
+        question: "How is 'Communication' among system components demonstrated in computing and biological systems?",
+        options: [
+          "In a computing system, the CPU communicates with memory to fetch and store data, while in a biological system the brain sends signals to muscles",
+          "Components work in complete isolation without exchanging any signals or data",
+          "Only external users communicate with the system while internal parts remain inactive",
+          "The monitor sends electrical power directly to the hard disk without CPU involvement"
+        ],
+        correctAnswer: "In a computing system, the CPU communicates with memory to fetch and store data, while in a biological system the brain sends signals to muscles",
+        explanation: "Communication and interaction among components ensure smooth operation: in a computer, the CPU communicates with memory to fetch and store data; in a biological system, the brain sends signals to muscles to initiate movement.",
+        source: "Page 3 • Section 1.1: Basic Concepts of Systems"
+      },
+      {
+        id: 5,
+        question: "What is the primary role of System Software, and which group consists exclusively of system software examples?",
+        options: [
+          "Manages system resources and acts as a bridge between hardware and user applications; includes operating systems, device drivers, and utility programs",
+          "Performs entertainment and document editing tasks; includes Microsoft Word, Chrome, and VLC Media Player",
+          "Stores physical components inside the system unit; includes keyboard, mouse, and monitor",
+          "Converts electrical voltage into binary digits; includes RAM, ROM, and SSD"
+        ],
+        correctAnswer: "Manages system resources and acts as a bridge between hardware and user applications; includes operating systems, device drivers, and utility programs",
+        explanation: "System software manages hardware/system resources and provides a platform for application software to run. Its examples are operating systems (Windows, macOS, Linux), device drivers, and utility programs.",
+        source: "Page 4 • Section 1.2: Types of Software"
+      },
+      {
+        id: 6,
+        question: "Which of the following is a key difference between System Software and Application Software?",
+        options: [
+          "System software is usually pre-installed to manage hardware, whereas application software is installed by the user to perform specific tasks",
+          "System software is installed only for playing games, whereas application software boots the computer",
+          "Application software is pre-installed to control device drivers, whereas system software edits documents",
+          "Both system software and application software perform identical hardware management duties"
+        ],
+        correctAnswer: "System software is usually pre-installed to manage hardware, whereas application software is installed by the user to perform specific tasks",
+        explanation: "System software is typically pre-installed to manage and operate computer hardware so applications can run, whereas application software is installed by users as needed for specific tasks like word processing or browsing.",
+        source: "Page 5 • Section 1.2: Differentiating Between System & Application Software"
+      },
+      {
+        id: 7,
+        question: "According to the textbook's 'TidBits', why should you always keep your system software updated?",
+        options: [
+          "To ensure the computer runs smoothly and is protected from security threats",
+          "To increase the physical storage capacity of the Solid State Drive",
+          "To convert the operating system from binary into the octal number system",
+          "To permanently remove all application software from the computer"
+        ],
+        correctAnswer: "To ensure the computer runs smoothly and is protected from security threats",
+        explanation: "The marked TidBits note highlights that keeping system software updated ensures smooth computer performance and protection against security threats.",
+        source: "Page 5 • Section 1.2: TidBits"
+      },
+      {
+        id: 8,
+        question: "What are the four primary hardware components in the John von Neumann computer architecture?",
+        options: [
+          "Memory, Central Processing Unit (CPU), Input mechanisms, and Output mechanisms",
+          "System Bus, Hard Disk, Web Browser, and Operating System",
+          "Control Unit, Data Bus, Address Bus, and Utility Programs",
+          "Compiler, Interpreter, Assembler, and Cache Memory"
+        ],
+        correctAnswer: "Memory, Central Processing Unit (CPU), Input mechanisms, and Output mechanisms",
+        explanation: "Developed in the 1940s, the Von Neumann architecture describes a computer system with four primary hardware components: Memory, Central Processing Unit (CPU), Input mechanisms, and Output mechanisms.",
+        source: "Page 5 • Section 1.3: The Architecture of von Neumann Computers"
+      },
+      {
+        id: 9,
+        question: "Why is a program loaded into RAM (Memory) when it starts running on a computer?",
+        options: [
+          "To enable faster execution compared to when it runs directly from the hard disk",
+          "Because the hard disk cannot store binary instructions permanently",
+          "To translate user text into Urdu UTF-16 encoding automatically",
+          "Because the Control Unit cannot communicate with RAM"
+        ],
+        correctAnswer: "To enable faster execution compared to when it runs directly from the hard disk",
+        explanation: "Memory holds input data and program instructions required for CPU processing; loading a program into RAM enables much faster execution than running it from the hard disk.",
+        source: "Page 6 • Section 1.3: Components (Memory)"
+      },
+      {
+        id: 10,
+        question: "When calculating 2 + 2 on a calculator application, how do the ALU and CU divide the work inside the CPU?",
+        options: [
+          "The Arithmetic Logic Unit (ALU) handles the numerical values while the Control Unit (CU) supervises the whole procedure",
+          "The Control Unit (CU) performs the addition while the ALU displays the result on the monitor",
+          "Both ALU and CU send the numbers back to the keyboard for verification",
+          "The ALU stores the result permanently on the hard disk while the CU turns off memory"
+        ],
+        correctAnswer: "The Arithmetic Logic Unit (ALU) handles the numerical values while the Control Unit (CU) supervises the whole procedure",
+        explanation: "During 2 + 2, the Arithmetic Logic Unit (ALU) performs the mathematical computation on the numerical values, while the Control Unit (CU) governs and supervises the entire execution process.",
+        source: "Page 6 • Section 1.3: Components (CPU)"
+      },
+      {
+        id: 11,
+        question: "Inside a System Bus, which bus maintains data destination information?",
+        options: [
+          "Address Bus",
+          "Data Bus",
+          "Control Bus",
+          "Universal Serial Bus"
+        ],
+        correctAnswer: "Address Bus",
+        explanation: "A System Bus comprises three parts: the Data Bus (transports data), the Address Bus (maintains data destination information), and the Control Bus (transports control electrical signals).",
+        source: "Page 6 • Section 1.3: System Bus"
+      },
+      {
+        id: 12,
+        question: "What are the four essential stages of the Von Neumann CPU cycle in exact order, and what is the role of the Program Counter (PC) during Fetching?",
+        options: [
+          "Fetching, Decoding, Execution, and Storing; the PC stores the memory address of the subsequent instruction",
+          "Decoding, Fetching, Storing, and Execution; the PC performs arithmetic additions",
+          "Inputting, Processing, Printing, and Deleting; the PC holds the final output",
+          "Storing, Execution, Decoding, and Fetching; the PC decodes the opcode"
+        ],
+        correctAnswer: "Fetching, Decoding, Execution, and Storing; the PC stores the memory address of the subsequent instruction",
+        explanation: "The CPU executes instructions in four stages: Fetching, Decoding, Execution, and Storing. During Fetching, the Program Counter (PC) holds the memory address of the next instruction to be placed into the Instruction Register (IR).",
+        source: "Page 7 • Section 1.3: Working of Von Neumann Architecture"
+      },
+      {
+        id: 13,
+        question: "In the binary number system, how are place values arranged from right to left, and what is the decimal value of 1011₂?",
+        options: [
+          "Place values start from 2⁰, 2¹, 2²... from right to left, and 1011₂ equals 11₁₀",
+          "Place values start from 10⁰, 10¹, 10²... from right to left, and 1011₂ equals 1011₁₀",
+          "Place values start from 8⁰, 8¹, 8²... from right to left, and 1011₂ equals 521₁₀",
+          "Place values start from 2¹, 2², 2³... from right to left, and 1011₂ equals 22₁₀"
+        ],
+        correctAnswer: "Place values start from 2⁰, 2¹, 2²... from right to left, and 1011₂ equals 11₁₀",
+        explanation: "In binary (base-2), place values from right to left are powers of 2 (2⁰, 2¹, 2², 2³). Thus, 1011₂ = (1×2³) + (0×2²) + (1×2¹) + (1×2⁰) = 8 + 0 + 2 + 1 = 11₁₀.",
+        source: "Page 8 • Section 1.4: Decimal & Binary Number Systems"
+      },
+      {
+        id: 14,
+        question: "When converting the decimal number 83₁₀ to binary by repeated division by 2, what is the correct binary result?",
+        options: [
+          "1010011₂",
+          "1100101₂",
+          "1001011₂",
+          "1010101₂"
+        ],
+        correctAnswer: "1010011₂",
+        explanation: "Dividing 83 repeatedly by 2 gives remainders 1, 1, 0, 0, 1, 0, 1 from top to bottom. Reading the remainders from bottom to top yields 1010011₂.",
+        source: "Pages 8–9 • Section 1.4: Conversion from Decimal to Binary"
+      },
+      {
+        id: 15,
+        question: "What is the base of the Octal number system, and what is the octal equivalent of the 9-bit binary number 110101011₂?",
+        options: [
+          "Base-8 (digits 0–7); grouping into 3 bits gives 653₈",
+          "Base-8 (digits 0–8); grouping into 3 bits gives 753₈",
+          "Base-16 (digits 0–15); grouping into 4 bits gives 1AB₁₆",
+          "Base-2 (digits 0–1); grouping into 3 bits gives 536₈"
+        ],
+        correctAnswer: "Base-8 (digits 0–7); grouping into 3 bits gives 653₈",
+        explanation: "Octal is a base-8 system using digits 0 to 7. Since 8 = 2³, each octal digit corresponds to 3 binary bits: 110 = 6, 101 = 5, and 011 = 3, giving 653₈.",
+        source: "Page 9 • Section 1.4: Octal Number System & Octal to Binary"
+      },
+      {
+        id: 16,
+        question: "Using repeated division by 8, what is the octal equivalent of the decimal number 83₁₀?",
+        options: [
+          "123₈",
+          "321₈",
+          "103₈",
+          "143₈"
+        ],
+        correctAnswer: "123₈",
+        explanation: "83 ÷ 8 = 10 remainder 3; 10 ÷ 8 = 1 remainder 2; 1 ÷ 8 = 0 remainder 1. Reading remainders from bottom to top produces 123₈.",
+        source: "Page 10 • Section 1.4: Conversion from Decimal to Octal"
+      },
+      {
+        id: 17,
+        question: "Which statement is correct about the Hexadecimal number system and the decimal value of 1A3₁₆?",
+        options: [
+          "It is base-16 using digits 0–9 and letters A–F (10–15), and 1A3₁₆ equals 419₁₀",
+          "It is base-16 using digits 0–9 and letters A–G (10–16), and 1A3₁₆ equals 269₁₀",
+          "It is base-8 using digits 0–7, and each digit equals 4 binary bits",
+          "It is base-10 using letters A–F, and 1A3₁₆ equals 1103₁₀"
+        ],
+        correctAnswer: "It is base-16 using digits 0–9 and letters A–F (10–15), and 1A3₁₆ equals 419₁₀",
+        explanation: "Hexadecimal is a base-16 system with digits 0–9 and A–F (representing 10–15). In decimal, 1A3₁₆ = (1×16²) + (10×16¹) + (3×16⁰) = 256 + 160 + 3 = 419₁₀.",
+        source: "Pages 11–12 • Section 1.4: Hexadecimal Number System"
+      },
+      {
+        id: 18,
+        question: "Using the formula 2ⁿ − 1 for unsigned Whole Numbers (W), what is the maximum value that can be stored in a 2-byte (16-bit) whole number?",
+        options: [
+          "65,535",
+          "255",
+          "32,767",
+          "4,294,967,295"
+        ],
+        correctAnswer: "65,535",
+        explanation: "For an n-bit unsigned whole number, the maximum value is 2ⁿ − 1. For 1 byte (8 bits) it is 255; for 2 bytes (16 bits) it is 2¹⁶ − 1 = 65,535.",
+        source: "Page 13 • Section 1.5: Whole Numbers (W)"
+      },
+      {
+        id: 19,
+        question: "In a 1-byte (8-bit) signed integer where the Most Significant Bit (MSB) is reserved as the sign bit, what is the maximum positive value?",
+        options: [
+          "+127₁₀, represented as (01111111)₂ using 2ⁿ⁻¹ − 1",
+          "+255₁₀, represented as (11111111)₂ using 2ⁿ − 1",
+          "+128₁₀, represented as (10000000)₂ using 2ⁿ⁻¹",
+          "+64₁₀, represented as (01000000)₂ using 2ⁿ⁻²"
+        ],
+        correctAnswer: "+127₁₀, represented as (01111111)₂ using 2ⁿ⁻¹ − 1",
+        explanation: "With 1 bit reserved as the sign bit (0 for positive, 1 for negative), n − 1 = 7 bits remain for magnitude, giving a maximum positive value of 2⁷ − 1 = +127₁₀, or (01111111)₂.",
+        source: "Page 13 • Section 1.5: Integers (Z)"
+      },
+      {
+        id: 20,
+        question: "What is the 8-bit 2's complement binary representation of the negative decimal number −5?",
+        options: [
+          "11111011₂",
+          "11111010₂",
+          "00000101₂",
+          "10000101₂"
+        ],
+        correctAnswer: "11111011₂",
+        explanation: "Start with +5 in 8-bit binary (00000101₂), invert all bits to get 1's complement (11111010₂), and add 1 to the Least Significant Bit (LSB) to obtain 11111011₂.",
+        source: "Pages 13–14 • Section 1.5: Negative Values and 2's Complement"
+      },
+      {
+        id: 21,
+        question: "Using the formula −2ⁿ⁻¹, what is the minimum integer value that can be stored in a 1-byte (8-bit) signed integer?",
+        options: [
+          "−128 (i.e., −2⁷)",
+          "−127 (i.e., −2⁷ + 1)",
+          "−255 (i.e., −2⁸ + 1)",
+          "−32,768 (i.e., −2¹⁵)"
+        ],
+        correctAnswer: "−128 (i.e., −2⁷)",
+        explanation: "For an n-bit signed integer, the minimum negative value is computed using −2ⁿ⁻¹. For 1 byte (n = 8), the minimum value is −2⁷ = −128.",
+        source: "Page 14 • Section 1.5: Minimum Integer Value"
+      },
+      {
+        id: 22,
+        question: "What is the binary sum of 1101₂ + 1011₂ according to binary addition rules?",
+        options: [
+          "11000₂",
+          "10100₂",
+          "11100₂",
+          "10000₂"
+        ],
+        correctAnswer: "11000₂",
+        explanation: "Adding bit by bit from right to left with carries (1 + 1 = 0 carry 1): 1101₂ (13) + 1011₂ (11) = 11000₂ (24).",
+        source: "Pages 14–15 • Section 1.6: Binary Arithmetic Operations (Addition)"
+      },
+      {
+        id: 23,
+        question: "What are the correct answers for the binary multiplication 101₂ × 11₂ and the binary division 1100₂ ÷ 10₂?",
+        options: [
+          "1111₂ and 110₂",
+          "1011₂ and 100₂",
+          "1110₂ and 111₂",
+          "1101₂ and 101₂"
+        ],
+        correctAnswer: "1111₂ and 110₂",
+        explanation: "In binary multiplication, 101₂ (5) × 11₂ (3) = 1111₂ (15). In binary division, 1100₂ (12) ÷ 10₂ (2) = 110₂ (6).",
+        source: "Pages 15–16 • Section 1.6: Binary Multiplication & Division"
+      },
+      {
+        id: 24,
+        question: "What is the main difference between Standard ASCII and Extended ASCII?",
+        options: [
+          "Standard ASCII uses 7 bits to represent 128 characters (0–127), whereas Extended ASCII uses 8 bits to represent 256 characters",
+          "Standard ASCII uses 8 bits for 256 characters, whereas Extended ASCII uses 16 bits for 65,536 characters",
+          "Standard ASCII represents over a million world characters, whereas Extended ASCII supports only English digits",
+          "Standard ASCII is used only for images and video, whereas Extended ASCII is used for audio"
+        ],
+        correctAnswer: "Standard ASCII uses 7 bits to represent 128 characters (0–127), whereas Extended ASCII uses 8 bits to represent 256 characters",
+        explanation: "Standard ASCII (American Standard Code for Information Interchange) is a 7-bit encoding with 128 characters (codes 0–127), while Extended ASCII uses 8 bits to include 256 characters.",
+        source: "Pages 17 & 20 • Section 1.7: ASCII & Extended ASCII"
+      },
+      {
+        id: 25,
+        question: "Which statement accurately describes UTF-8 encoding and computer data storage?",
+        options: [
+          "UTF-8 uses 1 to 4 bytes, is backward compatible with ASCII, and 1 Gigabyte (GB) equals 1024 Megabytes (MB)",
+          "UTF-8 uses a fixed 4 bytes per character, is incompatible with ASCII, and 1 GB equals 1000 Bytes",
+          "UTF-16 is backward compatible with ASCII, whereas UTF-8 cannot represent English letters",
+          "Solid State Drives (SSD) use spinning magnetic disks, while Hard Disk Drives (HDD) use flash memory"
+        ],
+        correctAnswer: "UTF-8 uses 1 to 4 bytes, is backward compatible with ASCII, and 1 Gigabyte (GB) equals 1024 Megabytes (MB)",
+        explanation: "UTF-8 is a variable-length Unicode encoding (1 to 4 bytes) that is backward compatible with ASCII; SSDs use flash memory for faster access, and 1 GB = 1024 MB.",
+        source: "Pages 20–21 • Section 1.7: Unicode (UTF-8) & How Computers Store Files"
+      }
+    ];
+
+    // Active Session State
+    let studentName = "";
+    let studentRoll = "";
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let paletteOpen = false;
+    let reviewExpanded = false;
+    let currentReviewFilter = "all";
+    let whatsappMessagePlain = "";
+    let homeVerifierOpen = false;
+
+    /* ==================== TRUE FISHER-YATES SHUFFLE ENGINE ==================== */
+    function fisherYatesShuffle(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function buildShuffledQuizSession() {
+      const shuffledQuestions = fisherYatesShuffle(QUESTIONS);
+      return shuffledQuestions.map((q, seqIdx) => {
+        const shuffledOptions = fisherYatesShuffle(q.options);
+        const newCorrectIndex = shuffledOptions.indexOf(q.correctAnswer);
+        return {
+          seqNumber: seqIdx + 1,
+          originalId: q.id,
+          question: q.question,
+          options: shuffledOptions,
+          correctIndex: newCorrectIndex,
+          explanation: q.explanation,
+          source: q.source
+        };
+      });
+    }
+
+    /* ==================== TAMPER-PROOF VERIFY CODE (XXXX-XX) ==================== */
+    function normalizeField(str) {
+      return String(str || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function fnv1a32(str, seed) {
+      let h = seed >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h >>> 0;
+    }
+
+    function computeVerifyCode(name, roll, score, total = 25) {
+      const payload = `${normalizeField(name)}|${normalizeField(roll)}|${Number(score)}|${Number(total)}|${SECRET_SALT}`;
+      const h1 = fnv1a32(payload, 2166136261);
+      const h2 = fnv1a32(payload + ":COMP1", 374761393);
+      const part1 = (h1 % 1679616).toString(36).toUpperCase().padStart(4, "0");
+      const part2 = (h2 % 1296).toString(36).toUpperCase().padStart(2, "0");
+      return `${part1}-${part2}`;
+    }
+
+    function computeGrade(percent) {
+      if (percent >= 90) return "A+ (Outstanding)";
+      if (percent >= 80) return "A (Excellent)";
+      if (percent >= 70) return "B (Very Good)";
+      if (percent >= 60) return "C (Good)";
+      if (percent >= 50) return "D (Pass)";
+      return "Needs Revision";
+    }
+
+    /* ==================== INLINE HOME TEACHER VERIFIER LOGIC ==================== */
+    function syncVerifierLockState() {
+      const isUnlocked = sessionStorage.getItem("compCh1VerifierUnlocked") === "1";
+      document.getElementById("verifierPinStep").classList.toggle("hidden", isUnlocked);
+      document.getElementById("verifierToolStep").classList.toggle("hidden", !isUnlocked);
+    }
+
+    function toggleHomeVerifier() {
+      homeVerifierOpen = !homeVerifierOpen;
+      const box = document.getElementById("homeVerifierBox");
+      const btn = document.getElementById("toggleVerifierBtn");
+      const chevron = document.getElementById("verifierChevron");
+
+      box.classList.toggle("hidden", !homeVerifierOpen);
+      btn.setAttribute("aria-expanded", String(homeVerifierOpen));
+      chevron.classList.toggle("rotate-180", homeVerifierOpen);
+
+      if (homeVerifierOpen) {
+        syncVerifierLockState();
+        document.getElementById("pinErrorMsg").classList.add("hidden");
+        if (sessionStorage.getItem("compCh1VerifierUnlocked") !== "1") {
+          document.getElementById("teacherPinInput").focus();
+        } else {
+          document.getElementById("pasteWhatsappBox").focus();
+        }
+      }
+    }
+
+    function unlockHomeVerifier() {
+      const pinVal = document.getElementById("teacherPinInput").value.trim();
+      const errEl = document.getElementById("pinErrorMsg");
+      if (pinVal === TEACHER_PIN) {
+        errEl.classList.add("hidden");
+        sessionStorage.setItem("compCh1VerifierUnlocked", "1");
+        syncVerifierLockState();
+        document.getElementById("pasteWhatsappBox").focus();
+      } else {
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function lockHomeVerifier() {
+      sessionStorage.removeItem("compCh1VerifierUnlocked");
+      document.getElementById("teacherPinInput").value = "";
+      clearHomeVerifier();
+      syncVerifierLockState();
+    }
+
+    function clearHomeVerifier() {
+      document.getElementById("pasteWhatsappBox").value = "";
+      const banner = document.getElementById("verifyResultBanner");
+      banner.classList.add("hidden");
+      banner.innerHTML = "";
+    }
+
+    function verifyPastedWhatsappResult() {
+      const raw = document.getElementById("pasteWhatsappBox").value.trim();
+      const banner = document.getElementById("verifyResultBanner");
+      banner.classList.remove("hidden");
+
+      if (!raw) {
+        banner.className = "rounded-xl p-3 text-xs leading-relaxed bg-rose-50 border border-rose-300 text-rose-900 font-bold";
+        banner.innerHTML = "&#10060; Please paste the student's WhatsApp result message first.";
+        return;
+      }
+
+      const nameMatch = raw.match(/(?:Student\s+Name|Name)\s*:\s*(.+)/i);
+      const rollMatch = raw.match(/Roll\s*No(?:\s*\/\s*Section)?\s*:\s*(.+)/i);
+      const scoreMatch = raw.match(/Score\s*:\s*(\d+)\s*\/\s*(\d+)/i);
+      const codeMatch = raw.match(/Verify\s*Code\s*:\s*([A-Z0-9]{4}-[A-Z0-9]{2})/i);
+
+      if (!nameMatch || !rollMatch || !scoreMatch || !codeMatch) {
+        banner.className = "rounded-xl p-3 text-xs leading-relaxed bg-rose-50 border border-rose-300 text-rose-900 font-bold";
+        banner.innerHTML = "&#10060; INVALID FORMAT — Missing Name, Roll No, Score, or Verify Code in pasted text.";
+        return;
+      }
+
+      const extractedName = nameMatch[1].trim();
+      const extractedRoll = rollMatch[1].trim();
+      const extractedScore = parseInt(scoreMatch[1], 10);
+      const extractedTotal = parseInt(scoreMatch[2], 10);
+      const submittedCode = codeMatch[1].trim().toUpperCase();
+      const percent = extractedTotal > 0 ? Math.round((extractedScore / extractedTotal) * 100) : 0;
+
+      const expectedCode = computeVerifyCode(extractedName, extractedRoll, extractedScore, extractedTotal);
+
+      if (extractedTotal === 25 && submittedCode === expectedCode) {
+        banner.className = "rounded-xl p-3.5 text-xs leading-relaxed bg-emerald-50 border-2 border-emerald-500 text-emerald-950";
+        banner.innerHTML = `
+          <div class="font-extrabold text-emerald-800 text-sm mb-1">&#9989; VERIFIED — Genuine Result</div>
+          <div><strong>Student Name:</strong> ${extractedName}</div>
+          <div><strong>Roll No:</strong> ${extractedRoll}</div>
+          <div><strong>Score:</strong> ${extractedScore} / ${extractedTotal} (${percent}%)</div>
+          <div><strong>Verify Code:</strong> <span class="font-mono font-bold">${submittedCode}</span> (Matched)</div>
+        `;
+      } else {
+        banner.className = "rounded-xl p-3.5 text-xs leading-relaxed bg-rose-50 border-2 border-rose-500 text-rose-950";
+        banner.innerHTML = `
+          <div class="font-extrabold text-rose-800 text-sm mb-1">&#10060; INVALID / TAMPERED — Result Modified</div>
+          <div>The Verify Code (<span class="font-mono font-bold">${submittedCode}</span>) does not match <strong>${extractedName}</strong>'s claimed score of <strong>${extractedScore}/${extractedTotal}</strong>.</div>
+        `;
+      }
+    }
+
+    /* ==================== 1. WELCOME SCREEN LOGIC ==================== */
+    function clearWelcomeErrors() {
+      const nameEl = document.getElementById("studentNameInput");
+      const rollEl = document.getElementById("studentRollInput");
+      nameEl.classList.remove("border-rose-500", "bg-rose-50");
+      rollEl.classList.remove("border-rose-500", "bg-rose-50");
+      document.getElementById("nameError").classList.add("hidden");
+      document.getElementById("rollError").classList.add("hidden");
+    }
+
+    function startQuiz() {
+      const nameEl = document.getElementById("studentNameInput");
+      const rollEl = document.getElementById("studentRollInput");
+      const nameVal = nameEl.value.trim();
+      const rollVal = rollEl.value.trim();
+      let valid = true;
+
+      if (!nameVal) {
+        nameEl.classList.add("border-rose-500", "bg-rose-50");
+        document.getElementById("nameError").classList.remove("hidden");
+        valid = false;
+      }
+
+      if (!rollVal) {
+        rollEl.classList.add("border-rose-500", "bg-rose-50");
+        document.getElementById("rollError").classList.remove("hidden");
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      studentName = nameVal;
+      studentRoll = rollVal;
+      activeQuestions = buildShuffledQuizSession();
+      currentIndex = 0;
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      reviewExpanded = false;
+
+      document.getElementById("activeStudentText").textContent = `${studentName} (${studentRoll})`;
+      document.getElementById("welcomeScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      document.getElementById("headerFinishBtn").classList.remove("hidden");
+      document.getElementById("inlineConfirmBar").classList.add("hidden");
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==================== 2. 1-BY-1 PRACTICE QUIZ LOGIC ==================== */
+    function togglePalette() {
+      paletteOpen = !paletteOpen;
+      const drawer = document.getElementById("paletteDrawer");
+      const arrow = document.getElementById("paletteArrow");
+      drawer.classList.toggle("hidden", !paletteOpen);
+      arrow.innerHTML = paletteOpen ? "&#9652;" : "&#9662;";
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+
+      activeQuestions.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+
+        let cls = "h-9 rounded-lg text-xs font-extrabold border transition cursor-pointer ";
+        if (ans === null) {
+          if (idx === currentIndex) {
+            cls += "bg-blue-50 border-2 border-blue-700 text-blue-800";
+          } else {
+            cls += "bg-slate-50 border-slate-300 text-slate-600 hover:bg-slate-100";
+          }
+        } else if (ans === item.correctIndex) {
+          cls += "bg-emerald-600 border-emerald-600 text-white";
+          if (idx === currentIndex) cls += " ring-2 ring-offset-1 ring-blue-700";
+        } else {
+          cls += "bg-rose-600 border-rose-600 text-white";
+          if (idx === currentIndex) cls += " ring-2 ring-offset-1 ring-blue-700";
+        }
+
+        btn.className = cls;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateCounters() {
+      let attempted = 0;
+      let score = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          attempted++;
+          if (ans === activeQuestions[idx].correctIndex) score++;
+        }
+      });
+      const total = activeQuestions.length;
+      const remaining = total - attempted;
+
+      document.getElementById("questionCounterText").textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById("attemptedVal").textContent = attempted;
+      document.getElementById("remainingVal").textContent = remaining;
+      document.getElementById("scoreVal").textContent = score;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const chosen = userAnswers[currentIndex];
+      const locked = chosen !== null;
+
+      updateCounters();
+      renderPalette();
+
+      document.getElementById("qStem").textContent = q.question;
+
+      const statusPill = document.getElementById("qStatusPill");
+      if (!locked) {
+        statusPill.textContent = "Unattempted";
+        statusPill.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600";
+      } else if (chosen === q.correctIndex) {
+        statusPill.textContent = "Correct";
+        statusPill.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800";
+      } else {
+        statusPill.textContent = "Incorrect";
+        statusPill.className = "text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800";
+      }
+
+      const optsEl = document.getElementById("optionsContainer");
+      optsEl.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = locked;
+
+        let btnClass = "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-center justify-between gap-3 transition ";
+        let letterClass = "w-8 h-8 rounded-lg text-xs font-extrabold flex items-center justify-center flex-shrink-0 ";
+        let markHtml = "";
+
+        if (!locked) {
+          btnClass += "bg-white border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 text-slate-900 cursor-pointer";
+          letterClass += "bg-slate-100 text-slate-700";
+        } else if (idx === q.correctIndex) {
+          btnClass += "bg-emerald-50 border-emerald-500 text-emerald-950 cursor-default";
+          letterClass += "bg-emerald-600 text-white";
+          markHtml = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">&#10003;</span>`;
+        } else if (idx === chosen) {
+          btnClass += "bg-rose-50 border-rose-500 text-rose-950 cursor-default";
+          letterClass += "bg-rose-600 text-white";
+          markHtml = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">&#10005;</span>`;
+        } else {
+          btnClass += "bg-slate-50/70 border-slate-200/80 text-slate-500 opacity-75 cursor-default";
+          letterClass += "bg-slate-200/70 text-slate-500";
+        }
+
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="${letterClass}">${LETTERS[idx]}</span>
+            <span class="text-sm sm:text-base font-semibold leading-snug break-words">${optText}</span>
+          </div>
+          ${markHtml}
+        `;
+
+        if (!locked) {
+          btn.onclick = () => selectOption(idx);
+        }
+        optsEl.appendChild(btn);
+      });
+
+      // Immediate Practice Feedback Box
+      const fbBox = document.getElementById("feedbackBox");
+      if (locked) {
+        const isRight = chosen === q.correctIndex;
+        fbBox.className = isRight
+          ? "mt-5 rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 bg-emerald-50"
+          : "mt-5 rounded-2xl p-4 sm:p-5 border-2 border-rose-300 bg-rose-50";
+
+        const fbStatus = document.getElementById("fbStatus");
+        fbStatus.textContent = isRight ? "✓ Correct!" : "✗ Incorrect";
+        fbStatus.className = isRight
+          ? "text-base font-extrabold text-emerald-800 mb-1"
+          : "text-base font-extrabold text-rose-800 mb-1";
+
+        document.getElementById("fbCorrectLine").textContent =
+          `Correct Answer: ${LETTERS[q.correctIndex]}) ${q.options[q.correctIndex]}`;
+        document.getElementById("fbDetailText").textContent = q.explanation;
+        document.getElementById("fbSourcePill").textContent = `📖 Textbook Source: ${q.source}`;
+      } else {
+        fbBox.classList.add("hidden");
+      }
+
+      // Navigation Controls
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      const finishBtn = document.getElementById("finishBtn");
+
+      if (currentIndex === activeQuestions.length - 1) {
+        nextBtn.classList.add("hidden");
+        finishBtn.classList.remove("hidden");
+      } else {
+        nextBtn.classList.remove("hidden");
+        finishBtn.classList.add("hidden");
+        nextBtn.innerHTML = locked ? "Next &rarr;" : "Next / Skip &rarr;";
+      }
+    }
+
+    function selectOption(optIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+      userAnswers[currentIndex] = optIdx;
+      hideInlineConfirm();
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function handleFinishClick() {
+      const unanswered = userAnswers.filter((a) => a === null).length;
+      if (unanswered > 0) {
+        document.getElementById("inlineConfirmText").textContent =
+          `You still have ${unanswered} unanswered question${unanswered > 1 ? "s" : ""}. Submit now or return to skipped questions?`;
+        document.getElementById("inlineConfirmBar").classList.remove("hidden");
+      } else {
+        finalizeQuiz();
+      }
+    }
+
+    function hideInlineConfirm() {
+      document.getElementById("inlineConfirmBar").classList.add("hidden");
+    }
+
+    function jumpToFirstUnanswered() {
+      hideInlineConfirm();
+      const firstNull = userAnswers.findIndex((a) => a === null);
+      if (firstNull !== -1) {
+        currentIndex = firstNull;
+        renderQuestion();
+      }
+    }
+
+    /* ==================== 3. SCORECARD & EXPANDABLE REVIEW ==================== */
+    function finalizeQuiz() {
+      hideInlineConfirm();
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("headerFinishBtn").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      let attempted = 0;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      userAnswers.forEach((ans, idx) => {
+        if (ans === null) {
+          skipped++;
+        } else {
+          attempted++;
+          if (ans === activeQuestions[idx].correctIndex) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const total = activeQuestions.length;
+      const percent = Math.round((correct / total) * 100);
+      const gradeText = computeGrade(percent);
+      const verifyCode = computeVerifyCode(studentName, studentRoll, correct, total);
+
+      document.getElementById("resStudentName").textContent = studentName;
+      document.getElementById("resStudentRoll").textContent = `Roll No / Section: ${studentRoll}`;
+      document.getElementById("resScoreNum").textContent = correct;
+      document.getElementById("resPercentBadge").textContent = `${percent}%`;
+      document.getElementById("resGradeBadge").textContent = `Grade: ${gradeText}`;
+      document.getElementById("resVerifyCodeChip").textContent = `Verify Code: ${verifyCode}`;
+
+      document.getElementById("sumAttempted").textContent = attempted;
+      document.getElementById("sumCorrect").textContent = correct;
+      document.getElementById("sumWrong").textContent = wrong;
+      document.getElementById("sumSkipped").textContent = skipped;
+
+      whatsappMessagePlain = [
+        "*Class 9 Computer Science - Ch 1 Quiz Result*",
+        `Teacher: ${TEACHER_NAME}`,
+        `Student Name: ${studentName}`,
+        `Roll No: ${studentRoll}`,
+        `Score: ${correct}/${total} (${percent}%)`,
+        `Attempted: ${attempted} | Correct: ${correct} | Wrong: ${wrong} | Skipped: ${skipped}`,
+        `Verify Code: ${verifyCode}`
+      ].join("\n");
+
+      document.getElementById("whatsappSendBtn").href =
+        `https://wa.me/${TEACHER_WHATSAPP}?text=${encodeURIComponent(whatsappMessagePlain)}`;
+
+      document.getElementById("copyBtnLabel").innerHTML = "&#128203; Copy Result to Clipboard";
+
+      // Update Filter Tabs & Reset Collapsible Review Box
+      document.getElementById("filterAllBtn").textContent = `All (${total})`;
+      document.getElementById("filterWrongBtn").textContent = `Wrong (${wrong})`;
+      document.getElementById("filterSkippedBtn").textContent = `Skipped (${skipped})`;
+
+      reviewExpanded = false;
+      currentReviewFilter = "all";
+      document.getElementById("reviewCollapseArea").classList.add("hidden");
+      document.getElementById("reviewToggleBox").setAttribute("aria-expanded", "false");
+      document.getElementById("reviewChevron").classList.remove("rotate-180");
+
+      setReviewFilter("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleQuizReview() {
+      reviewExpanded = !reviewExpanded;
+      document.getElementById("reviewCollapseArea").classList.toggle("hidden", !reviewExpanded);
+      document.getElementById("reviewToggleBox").setAttribute("aria-expanded", String(reviewExpanded));
+      document.getElementById("reviewChevron").classList.toggle("rotate-180", reviewExpanded);
+    }
+
+    function setReviewFilter(filterType) {
+      currentReviewFilter = filterType;
+      const pills = [
+        { id: "filterAllBtn", type: "all" },
+        { id: "filterWrongBtn", type: "wrong" },
+        { id: "filterSkippedBtn", type: "skipped" }
+      ];
+
+      pills.forEach((p) => {
+        const el = document.getElementById(p.id);
+        if (p.type === filterType) {
+          el.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-700 text-white cursor-pointer";
+        } else {
+          el.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+        }
+      });
+
+      renderReviewCards();
+    }
+
+    function renderReviewCards() {
+      const listEl = document.getElementById("reviewCardsList");
+      listEl.innerHTML = "";
+      let shownCount = 0;
+
+      activeQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isSkipped = chosen === null;
+        const isCorrect = !isSkipped && chosen === q.correctIndex;
+
+        if (currentReviewFilter === "wrong" && (isSkipped || isCorrect)) return;
+        if (currentReviewFilter === "skipped" && !isSkipped) return;
+
+        shownCount++;
+
+        let cardBorder = "border-slate-200 bg-white";
+        let badgeHtml = "";
+        if (isSkipped) {
+          cardBorder = "border-amber-200 bg-amber-50/30";
+          badgeHtml = `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">&mdash; Skipped</span>`;
+        } else if (isCorrect) {
+          cardBorder = "border-emerald-200 bg-emerald-50/30";
+          badgeHtml = `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">&#10003; Correct</span>`;
+        } else {
+          cardBorder = "border-rose-200 bg-rose-50/30";
+          badgeHtml = `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200">&#10005; Wrong</span>`;
+        }
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          let rowCls = "px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border flex items-center justify-between gap-2 ";
+          let tag = "";
+
+          if (oIdx === q.correctIndex && oIdx === chosen) {
+            rowCls += "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold";
+            tag = `<span class="text-[11px] font-extrabold text-emerald-800 whitespace-nowrap">&#10003; Your Answer (Correct)</span>`;
+          } else if (oIdx === q.correctIndex) {
+            rowCls += "bg-emerald-50 border-emerald-500 text-emerald-950 font-bold";
+            tag = `<span class="text-[11px] font-extrabold text-emerald-800 whitespace-nowrap">&#10003; Correct Answer</span>`;
+          } else if (oIdx === chosen) {
+            rowCls += "bg-rose-50 border-rose-500 text-rose-950 font-bold";
+            tag = `<span class="text-[11px] font-extrabold text-rose-800 whitespace-nowrap">&#10005; Your Choice</span>`;
+          } else {
+            rowCls += "bg-slate-50 border-slate-200/80 text-slate-600";
+          }
+
+          return `
+            <div class="${rowCls}">
+              <span><strong>${LETTERS[oIdx]})</strong> ${optText}</span>
+              ${tag}
+            </div>
+          `;
+        }).join("");
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl border p-4 space-y-2.5 ${cardBorder}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md">
+              Question #${idx + 1}
+            </span>
+            ${badgeHtml}
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.question}</p>
+          <div class="space-y-1.5">${optionsHtml}</div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+            <div class="font-bold text-blue-800">&#128214; Source: ${q.source}</div>
+            <div><strong class="text-slate-900">Explanation:</strong> ${q.explanation}</div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-6 px-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-500">
+            No questions match this filter.
+          </div>
+        `;
+      }
+    }
+
+    function copyResultText() {
+      const ta = document.createElement("textarea");
+      ta.value = whatsappMessagePlain;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        document.getElementById("copyBtnLabel").innerHTML = "&#10003; Copied to Clipboard!";
+        setTimeout(() => {
+          document.getElementById("copyBtnLabel").innerHTML = "&#128203; Copy Result to Clipboard";
+        }, 2400);
+      } catch (e) {
+        document.getElementById("copyBtnLabel").textContent = "Copy Failed";
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function retakeQuiz() {
+      activeQuestions = buildShuffledQuizSession();
+      currentIndex = 0;
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      reviewExpanded = false;
+
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      document.getElementById("headerFinishBtn").classList.remove("hidden");
+      hideInlineConfirm();
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
