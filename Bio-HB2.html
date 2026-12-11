@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Class 9 Biology — Half-Book Test 2 (Ch 6–10)</title>
+<style>
+  /* ==================== DESIGN TOKENS & BASE RESET ==================== */
+  :root {
+    --bg-page: #f3f5f9;
+    --bg-card: #ffffff;
+    --bg-input: #f8fafc;
+    --border-subtle: #e2e8f0;
+    --border-input: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --indigo-deep: #3730a3;
+    --indigo-mid: #4338ca;
+    --blue-bright: #2563eb;
+    --teal-deep: #0f766e;
+    --green-wa: #16a34a;
+    --green-wa-hover: #15803d;
+    --amber-warn: #d97706;
+    --red-danger: #dc2626;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ==================== STICKY TOP HEADER BAR ==================== */
+  .top-header-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background: linear-gradient(135deg, #3730a3 0%, #0f766e 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+  }
+
+  .top-header-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-icon-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .header-text-wrap {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .header-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+
+  .header-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  /* ==================== HOME / STARTING CARD ==================== */
+  .home-container {
+    width: 100%;
+    padding: 32px 16px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .home-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    padding: 30px 24px 24px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  }
+
+  .pill-row {
+    text-align: center;
+  }
+
+  .subject-pill {
+    display: inline-block;
+    background: #eef2ff;
+    border: 1px solid #e0e7ff;
+    color: var(--indigo-deep);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+
+  .card-main-title {
+    text-align: center;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 16px 0 6px;
+    line-height: 1.25;
+  }
+
+  .card-teacher-sub {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--indigo-mid);
+  }
+
+  .soft-divider {
+    height: 1px;
+    background: #f1f5f9;
+    border: none;
+    margin: 20px 0;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 7px;
+  }
+
+  .req-asterisk {
+    color: var(--red-danger);
+    margin-left: 2px;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-input);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text-primary);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: var(--text-muted);
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--indigo-mid);
+    box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+  }
+
+  .field-error {
+    display: none;
+    color: var(--red-danger);
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  .btn-start-gradient {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #3730a3 0%, #2563eb 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(55, 48, 163, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+    transition: transform 0.12s, box-shadow 0.18s;
+  }
+
+  .btn-start-gradient:active {
+    transform: scale(0.985);
+  }
+
+  .btn-verifier-toggle {
+    width: 100%;
+    border: 1.5px solid var(--border-subtle);
+    background: #ffffff;
+    color: #334155;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .btn-verifier-toggle:hover {
+    background: #f8fafc;
+    border-color: var(--border-input);
+  }
+
+  /* Teacher Verifier Inline Panel */
+  .verifier-panel {
+    margin-top: 12px;
+    padding: 14px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+  }
+
+  .pin-input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pin-input-row .form-input {
+    max-width: 135px;
+    text-align: center;
+    letter-spacing: 0.25em;
+    font-weight: 800;
+    background: #ffffff;
+    padding: 11px 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.12s, background 0.18s;
+  }
+
+  .btn:active { transform: scale(0.985); }
+
+  .btn-indigo { background: var(--indigo-mid); color: #ffffff; }
+  .btn-indigo:hover { background: var(--indigo-deep); }
+
+  .btn-slate { background: #1e293b; color: #ffffff; }
+  .btn-slate:hover { background: #0f172a; }
+
+  .btn-outline {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1.5px solid var(--border-input);
+  }
+  .btn-outline:hover { background: #f8fafc; }
+
+  .btn-danger-outline {
+    background: #ffffff;
+    color: #b91c1c;
+    border: 1.5px solid #fca5a5;
+  }
+  .btn-danger-outline:hover { background: #fee2e2; }
+
+  .btn-whatsapp {
+    background: var(--green-wa);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+  }
+  .btn-whatsapp:hover { background: var(--green-wa-hover); }
+
+  .verify-result-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .verify-result-box.valid {
+    display: block;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #14532d;
+  }
+
+  .verify-result-box.invalid {
+    display: block;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #7f1d1d;
+  }
+
+  /* Locked Attempt Card on Home */
+  .locked-banner {
+    background: #fef3c7;
+    border: 1.5px solid #fcd34d;
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .locked-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #92400e;
+    margin-bottom: 4px;
+  }
+
+  .locked-sub {
+    font-size: 13px;
+    color: #78350f;
+    margin-bottom: 12px;
+  }
+
+  .locked-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .locked-grid div span {
+    display: block;
+    font-size: 10.5px;
+    color: #64748b;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* ==================== TIMED EXAM INTERFACE ==================== */
+  .exam-subbar {
+    position: sticky;
+    top: 68px;
+    z-index: 40;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 9px 14px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+  }
+
+  .exam-subbar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .exam-student-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .exam-student-name {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .exam-progress-label {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  .exam-controls-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .palette-toggle-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .timer-pill {
+    background: var(--indigo-mid);
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 9px;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .timer-pill.warning {
+    background: var(--amber-warn);
+  }
+
+  .timer-pill.danger {
+    background: var(--red-danger);
+    animation: pulseTimer 1s infinite;
+  }
+
+  @keyframes pulseTimer {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  .main-container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .palette-card {
+    padding: 14px;
+  }
+
+  .palette-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 10px;
+  }
+
+  .palette-legend {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+  }
+
+  @media (max-width: 420px) {
+    .palette-grid {
+      grid-template-columns: repeat(8, 1fr);
+    }
+  }
+
+  .q-num-pill {
+    height: 32px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-input);
+    background: var(--bg-input);
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .q-num-pill.answered {
+    background: var(--indigo-mid);
+    border-color: var(--indigo-mid);
+    color: #ffffff;
+  }
+
+  .q-num-pill.current {
+    outline: 2.5px solid var(--teal-deep);
+    outline-offset: 1px;
+  }
+
+  .q-counter {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--indigo-mid);
+    margin-bottom: 8px;
+  }
+
+  .q-statement {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+    line-height: 1.45;
+  }
+
+  .options-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+    background: var(--bg-input);
+    border: 2px solid var(--border-subtle);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    transition: all 0.15s ease;
+    min-height: 52px;
+  }
+
+  .option-item:hover {
+    border-color: #4f46e5;
+    background: #eef2ff;
+  }
+
+  .option-item.selected {
+    background: #eef2ff;
+    border-color: var(--indigo-mid);
+    color: #312e81;
+    box-shadow: 0 2px 8px rgba(67, 56, 202, 0.14);
+  }
+
+  .opt-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1.5px solid var(--border-input);
+    color: #334155;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .option-item.selected .opt-badge {
+    background: var(--indigo-mid);
+    border-color: var(--indigo-mid);
+    color: #ffffff;
+  }
+
+  .nav-buttons-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .submit-block {
+    margin-top: 12px;
+  }
+
+  /* ==================== CONFIRMATION MODAL ==================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+
+  .modal-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px;
+    width: 100%;
+    max-width: 410px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+  }
+
+  .modal-heading {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .modal-summary-strip {
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 18px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .modal-btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* ==================== SCORECARD & REVIEW ==================== */
+  .scorecard-banner {
+    text-align: center;
+    background: linear-gradient(135deg, #3730a3 0%, #0f766e 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 24px 18px;
+    margin-bottom: 16px;
+  }
+
+  .score-fraction {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 8px 0 6px;
+  }
+
+  .score-percentage {
+    font-size: 17px;
+    font-weight: 700;
+    color: #e0e7ff;
+  }
+
+  .grade-chip {
+    display: inline-block;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+  }
+
+  .meta-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .meta-box span {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .meta-box strong {
+    font-size: 14.5px;
+    color: var(--text-primary);
+  }
+
+  .stats-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .stat-tile {
+    padding: 12px 8px;
+    border-radius: 12px;
+    font-weight: 800;
+  }
+
+  .stat-tile.correct { background: #dcfce7; color: #166534; }
+  .stat-tile.wrong   { background: #fee2e2; color: #991b1b; }
+  .stat-tile.skipped { background: #e2e8f0; color: #334155; }
+
+  .stat-value { font-size: 22px; display: block; }
+  .stat-name  { font-size: 11.5px; text-transform: uppercase; }
+
+  .verify-code-strip {
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin: 14px 0;
+  }
+
+  .filter-tab-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-input);
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .filter-tab-btn.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+
+  .review-card {
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: #ffffff;
+  }
+
+  .review-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .badge-chip {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #334155;
+  }
+
+  .badge-chip.exercise { background: #e0e7ff; color: var(--indigo-deep); }
+  .badge-chip.chapter  { background: #ccfbf1; color: var(--teal-deep); }
+  .badge-chip.status-c { background: #dcfce7; color: #166534; }
+  .badge-chip.status-w { background: #fee2e2; color: #991b1b; }
+  .badge-chip.status-s { background: #fef3c7; color: #92400e; }
+
+  .review-option {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    margin-top: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: var(--bg-input);
+  }
+
+  .review-option.is-correct {
+    background: #dcfce7;
+    border-color: #4ade80;
+    color: #14532d;
+  }
+
+  .review-option.is-wrong {
+    background: #fee2e2;
+    border-color: #f87171;
+    color: #7f1d1d;
+  }
+
+  .review-explanation {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #f1f5f9;
+    border-left: 3.5px solid var(--indigo-mid);
+    border-radius: 8px;
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .toast-notice {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .toast-notice.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ==================== STICKY TOP HEADER BAR ==================== -->
+<header class="top-header-bar">
+  <div class="top-header-inner">
+    <div class="header-icon-badge" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </svg>
+    </div>
+    <div class="header-text-wrap">
+      <div class="header-kicker">CLASS 9 • BIOLOGY • TEACHER: USAMA MUSTANSAR</div>
+      <div class="header-title">Half-Book Test 2 (Ch 6–10)</div>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== 1. MINIMALIST HOME / STARTING CARD ==================== -->
+<main id="startScreen" class="home-container">
+  <div class="home-card">
+    <div class="pill-row">
+      <span class="subject-pill">CLASS 9 • BIOLOGY</span>
+    </div>
+    <h1 class="card-main-title">Half-Book Test 2 (Ch 6–10)</h1>
+    <div class="card-teacher-sub">Teacher: Usama Mustansar</div>
+
+    <hr class="soft-divider">
+
+    <!-- Fresh Attempt Form -->
+    <div id="freshAttemptForm">
+      <div class="form-group">
+        <label class="form-label" for="studentName">Student Full Name <span class="req-asterisk">*</span></label>
+        <input type="text" id="studentName" class="form-input" placeholder="Enter your full name" autocomplete="name">
+        <div id="nameError" class="field-error">Please enter your full name.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="studentRoll">Roll Number / Section <span class="req-asterisk">*</span></label>
+        <input type="text" id="studentRoll" class="form-input" placeholder="e.g. 14 / Section A">
+        <div id="rollError" class="field-error">Please enter your roll number / section.</div>
+      </div>
+
+      <button id="startExamBtn" class="btn-start-gradient" type="button">Start Test →</button>
+    </div>
+
+    <!-- Single-Attempt Locked View -->
+    <div id="lockedAttemptCard" class="hidden">
+      <div class="locked-banner">
+        <div class="locked-title">Test Already Completed on This Device</div>
+        <div class="locked-sub">Single-attempt mode is active. Your official Test 2 result is saved below.</div>
+        <div class="locked-grid">
+          <div>
+            <span>Student Name</span>
+            <strong id="lockName">-</strong>
+          </div>
+          <div>
+            <span>Roll Number</span>
+            <strong id="lockRoll">-</strong>
+          </div>
+          <div>
+            <span>Saved Score</span>
+            <strong id="lockScore">-</strong>
+          </div>
+          <div>
+            <span>Verify Code</span>
+            <strong id="lockCode">-</strong>
+          </div>
+        </div>
+        <div class="action-stack">
+          <a id="lockWhatsappBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener">Send Result on WhatsApp</a>
+          <button id="lockViewReviewBtn" class="btn btn-slate" type="button">Review / See Your Test</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="soft-divider">
+
+    <!-- Teacher Result Verifier Toggle Button -->
+    <button id="toggleVerifierPanelBtn" class="btn-verifier-toggle" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3730a3" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+      <span>Teacher Result Verifier</span>
+      <span id="verifierCaret">▾</span>
+    </button>
+
+    <div id="verifierPanel" class="verifier-panel hidden">
+      <div id="verifierLockedView">
+        <p style="font-size:12.5px; color:#475569; margin-bottom:10px;">Enter 4-digit Teacher PIN to unlock verification and lock controls:</p>
+        <div class="pin-input-row">
+          <input type="password" id="teacherPinInput" class="form-input" maxlength="4" inputmode="numeric" placeholder="••••">
+          <button id="unlockVerifierBtn" class="btn btn-slate" type="button">Unlock</button>
+        </div>
+        <div id="pinError" class="field-error">Incorrect PIN. Access denied.</div>
+      </div>
+
+      <div id="verifierUnlockedView" class="hidden">
+        <p style="font-size:12.5px; color:#475569; margin-bottom:8px;">Paste a student's WhatsApp result message to validate its Verify Code:</p>
+        <textarea id="whatsappPasteInput" class="form-textarea" rows="5" placeholder="Paste WhatsApp result message here..."></textarea>
+        <button id="verifyResultBtn" class="btn btn-indigo" type="button" style="margin-top:10px;">Verify Result</button>
+        <div id="verifyOutput" class="verify-result-box"></div>
+
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid #e2e8f0;">
+          <button id="resetLockBtn" class="btn btn-danger-outline" type="button">Reset Device Attempt Lock</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== 2. TIMED EXAM INTERFACE ==================== -->
+<section id="examScreen" class="hidden">
+  <div class="exam-subbar">
+    <div class="exam-subbar-inner">
+      <div class="exam-student-info">
+        <div id="topStudentInfo" class="exam-student-name">Student • Roll No</div>
+        <div id="topProgressText" class="exam-progress-label">Question 1 of 50 • Answered: 0 • Unanswered: 50</div>
+      </div>
+      <div class="exam-controls-right">
+        <button id="togglePaletteBtn" class="palette-toggle-btn" type="button">1–50 Palette</button>
+        <div id="timerDisplay" class="timer-pill">25:00</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <!-- Toggleable 1-50 Question Palette -->
+    <div id="paletteCard" class="card palette-card hidden">
+      <div class="palette-top">
+        <span>1–50 Question Palette</span>
+        <div class="palette-legend">
+          <span>■ Answered</span>
+          <span>□ Unanswered</span>
+        </div>
+      </div>
+      <div id="questionPalette" class="palette-grid"></div>
+    </div>
+
+    <!-- Active Question Card -->
+    <div class="card">
+      <div id="qNumberLabel" class="q-counter">Question 1 of 50</div>
+      <div id="qText" class="q-statement"></div>
+      <div id="optionsContainer" class="options-stack"></div>
+
+      <div class="nav-buttons-row">
+        <button id="prevBtn" class="btn btn-outline" type="button">← Previous</button>
+        <button id="nextBtn" class="btn btn-indigo" type="button">Next →</button>
+      </div>
+      <div class="submit-block">
+        <button id="openSubmitModalBtn" class="btn-start-gradient" type="button">Submit Test</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Submit Confirmation Modal -->
+<div id="submitModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-heading">Confirm Test Submission</div>
+    <p style="font-size:13.5px; color:#475569;">Once submitted, your test is locked on this device and cannot be retaken.</p>
+    <div class="modal-summary-strip">
+      <div style="color:#3730a3;">Answered: <strong id="modalAnsweredCount">0</strong></div>
+      <div style="color:#b45309;">Unanswered: <strong id="modalUnansweredCount">50</strong></div>
+    </div>
+    <div class="modal-btn-grid">
+      <button id="cancelSubmitBtn" class="btn btn-outline" type="button">Back to Test</button>
+      <button id="confirmSubmitBtn" class="btn btn-indigo" type="button">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 3. SCORECARD & REVIEW ==================== -->
+<section id="resultScreen" class="main-container hidden">
+  <div class="scorecard-banner">
+    <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; opacity:0.88;">Official Exam Result • Half-Book Test 2</div>
+    <div id="resScoreBig" class="score-fraction">0 / 50</div>
+    <div id="resPctText" class="score-percentage">0%</div>
+    <div id="resGradeBadge" class="grade-chip">Grade: -</div>
+  </div>
+
+  <div class="card">
+    <div class="meta-grid">
+      <div class="meta-box">
+        <span>Student Name</span>
+        <strong id="resName">-</strong>
+      </div>
+      <div class="meta-box">
+        <span>Roll Number</span>
+        <strong id="resRoll">-</strong>
+      </div>
+      <div class="meta-box">
+        <span>Subject &amp; Test</span>
+        <strong>Class 9 Biology (Test 2)</strong>
+      </div>
+      <div class="meta-box">
+        <span>Time Taken</span>
+        <strong id="resTimeTaken">00:00</strong>
+      </div>
+    </div>
+
+    <div class="stats-trio">
+      <div class="stat-tile correct">
+        <span id="resCorrect" class="stat-value">0</span>
+        <span class="stat-name">Correct</span>
+      </div>
+      <div class="stat-tile wrong">
+        <span id="resWrong" class="stat-value">0</span>
+        <span class="stat-name">Wrong</span>
+      </div>
+      <div class="stat-tile skipped">
+        <span id="resSkipped" class="stat-value">0</span>
+        <span class="stat-name">Unanswered</span>
+      </div>
+    </div>
+
+    <div id="resVerifyCodeBox" class="verify-code-strip">Verify Code: ---- --</div>
+
+    <div class="action-stack">
+      <a id="whatsappShareBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener">Send Result on WhatsApp</a>
+      <button id="copyResultBtn" class="btn btn-outline" type="button">Copy Result to Clipboard</button>
+    </div>
+  </div>
+
+  <!-- Collapsible Review Box -->
+  <div class="card">
+    <button id="toggleReviewBtn" class="btn btn-slate" type="button">Review / See Your Test (View All 50 MCQs)</button>
+    <div id="reviewSection" class="hidden">
+      <div class="filter-tabs">
+        <button class="filter-tab-btn active" data-filter="all" type="button">All (50)</button>
+        <button class="filter-tab-btn" data-filter="wrong" type="button">Wrong</button>
+        <button class="filter-tab-btn" data-filter="skipped" type="button">Unanswered</button>
+      </div>
+      <div id="reviewListContainer"></div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast-notice">Copied to clipboard!</div>
+
+<script>
+(function() {
+  "use strict";
+
+  // =========================================================================
+  // EXACT 50-MCQ QUESTION BANK — TEST 2 / PAPER B (PUNJAB SMART SYLLABUS)
+  // =========================================================================
+  const QUESTION_BANK = [
+    // CHAPTER 6 — BIOMOLECULES (10 MCQs: 4 Exercise + 6 Within-Chapter)
+    { id: 1, ref: "Ch 6 • Exercise Q2, Page 106", tag: "Exercise MCQ", q: "How will you differentiate between monosaccharides and polysaccharides?", options: ["Monosaccharides are single sugars.", "Polysaccharides are sweet in taste.", "Monosaccharides are present in plant cell wall.", "Polysaccharides dissolve easily."], correct: 0, exp: "Monosaccharides consist of a single sugar unit and are sweet and water-soluble, whereas polysaccharides are tasteless, insoluble polymers of many sugar units." },
+    { id: 2, ref: "Ch 6 • Exercise Q5, Page 107", tag: "Exercise MCQ", q: "Which component of an amino acid determines its unique properties?", options: ["R group (side group)", "Amino group", "Carboxyl group", "Hydrogen group"], correct: 0, exp: "Every amino acid has the same amino (-NH2), carboxyl (-COOH), and hydrogen (-H) groups attached to the central carbon, while the variable side chain (R group) gives each amino acid its specific identity." },
+    { id: 3, ref: "Ch 6 • Exercise Q6, Page 107", tag: "Exercise MCQ", q: "Which proteins are involved in defence against pathogens?", options: ["Antibodies", "Fibrinogen", "Myosin", "Haemoglobin"], correct: 0, exp: "Antibodies are specialized immune-system proteins that recognize and neutralize harmful pathogens." },
+    { id: 4, ref: "Ch 6 • Exercise Q9, Page 107", tag: "Exercise MCQ", q: "Which of the following is NOT a function of proteins?", options: ["Carry genetic information.", "Transport oxygen in the blood.", "Help in digesting food.", "Fight against pathogens."], correct: 0, exp: "Carrying genetic information is the function of nucleic acids (DNA and RNA), whereas proteins transport oxygen (haemoglobin), digest food (enzymes), and fight pathogens (antibodies)." },
+    { id: 5, ref: "Ch 6 • Section 6.1, Page 94", tag: "Within Chapter", q: "What percentage of the dry mass of protoplasm is made up of biomolecules?", options: ["93%", "7%", "50%", "18%"], correct: 0, exp: "Biomolecules (proteins, nucleic acids, carbohydrates, and lipids) make up 93% of the dry mass of protoplasm, while the remaining 7% consists of vitamins and inorganic substances." },
+    { id: 6, ref: "Ch 6 • Section 6.1, Page 94", tag: "Within Chapter", q: "Which biomolecule constitutes the highest percentage (50%) of the dry mass of protoplasm?", options: ["Proteins", "Nucleic acids", "Carbohydrates", "Lipids"], correct: 0, exp: "According to the protoplasm dry-mass composition table, proteins account for 50%, followed by nucleic acids (18%), carbohydrates (15%), and lipids (10%)." },
+    { id: 7, ref: "Ch 6 • Section 6.2, Page 95", tag: "Within Chapter", q: "What is the general formula of carbohydrates, where 'n' is the number of carbon atoms?", options: ["Cₙ(H₂O)ₙ", "CₙH₂ₙO", "C₂ₙ(H₂O)ₙ", "Cₙ(HO)₂ₙ"], correct: 0, exp: "Carbohydrates are hydrated carbons in which hydrogen and oxygen occur in a 2:1 ratio, represented by the general formula Cₙ(H₂O)ₙ." },
+    { id: 8, ref: "Ch 6 • Section 6.2, Page 96", tag: "Within Chapter", q: "Which polysaccharide is a modified form of cellulose found in the exoskeletons of insects and cell walls of fungi?", options: ["Chitin", "Glycogen", "Starch", "Maltose"], correct: 0, exp: "Chitin is a structural polysaccharide (modified cellulose) present in the exoskeletons of crabs, lobsters, and insects as well as fungal cell walls." },
+    { id: 9, ref: "Ch 6 • Section 6.3, Page 98", tag: "Within Chapter", q: "How many types of amino acids participate in making most of the proteins in organisms?", options: ["20", "11", "51", "170"], correct: 0, exp: "Although about 170 types of amino acids occur in organisms, only 20 types participate in building most proteins." },
+    { id: 10, ref: "Ch 6 • Section 6.5, Page 103", tag: "Within Chapter", q: "Which type of RNA transfers specific amino acids to the ribosomes during protein synthesis?", options: ["Transfer RNA (tRNA)", "Messenger RNA (mRNA)", "Ribosomal RNA (rRNA)", "Deoxyribonucleic acid (DNA)"], correct: 0, exp: "Transfer RNA (tRNA) carries specific amino acids to the ribosomes to ensure their proper sequence during translation." },
+
+    // CHAPTER 7 — ENZYMES (10 MCQs: 4 Exercise + 6 Within-Chapter)
+    { id: 11, ref: "Ch 7 • Exercise Q2, Page 117", tag: "Exercise MCQ", q: "Which best defines an enzyme?", options: ["A protein that speeds up reactions.", "A chemical that breaks down food.", "A hormone that regulates metabolism.", "A molecule that stores energy."], correct: 0, exp: "Enzymes are biological catalysts—primarily globular proteins—that accelerate biochemical reactions without being consumed." },
+    { id: 12, ref: "Ch 7 • Exercise Q5, Page 117", tag: "Exercise MCQ", q: "Prosthetic groups are:", options: ["Tightly bound to enzyme.", "Required by all enzymes.", "Proteins in nature.", "Loosely attached with enzymes."], correct: 0, exp: "Prosthetic groups are organic cofactors (such as biotin and the haem group) that remain tightly attached to the enzyme molecule." },
+    { id: 13, ref: "Ch 7 • Exercise Q6, Page 117", tag: "Exercise MCQ", q: "How does increasing temperature affect enzyme activity?", options: ["Increases activity to a point", "Always decreases activity", "Makes enzymes non-functional", "No effect on enzyme"], correct: 0, exp: "Raising temperature increases molecular kinetic energy and reaction rate up to the optimum temperature, beyond which heat denatures the enzyme." },
+    { id: 14, ref: "Ch 7 • Exercise Q8, Pages 117–118", tag: "Exercise MCQ", q: "An enzyme works best at a pH of 7.4. It is placed in an acidic solution with a pH of 4.0. How will this affect the enzyme?", options: ["The active site will be modified, reducing substrate binding.", "The enzyme will catalyse reactions faster due to increased H ions.", "The enzyme will gain additional active sites.", "The substrate will become inactive in an acidic environment."], correct: 0, exp: "Moving far away from optimum pH alters the ionization of amino acids at the active site, distorting its shape and reducing substrate binding." },
+    { id: 15, ref: "Ch 7 • Section 7.1, Page 109", tag: "Within Chapter", q: "Which animal has one of the highest metabolic rates and needs to eat constantly to keep up its energy levels?", options: ["Hummingbird", "Honeybee", "Sparrow", "Tortoise"], correct: 0, exp: "Hummingbirds have one of the highest metabolic rates of any animal and must feed almost continuously to sustain their energy demand." },
+    { id: 16, ref: "Ch 7 • Section 7.2, Page 110", tag: "Within Chapter", q: "Some RNA molecules also act as enzymes and are primarily found in ribosomes. What are they called?", options: ["Ribozymes", "Coenzymes", "Prosthetic groups", "Cofactors"], correct: 0, exp: "Catalytic RNA molecules that act as enzymes—found primarily in ribosomes as well as certain viruses and bacteria—are called ribozymes." },
+    { id: 17, ref: "Ch 7 • Section 7.2, Page 111", tag: "Within Chapter", q: "Which enzymes are used in biological detergents to remove protein stains from clothes?", options: ["Protease enzymes", "Amylase enzymes", "Lipase enzymes", "Cellulase enzymes"], correct: 0, exp: "Protease enzymes break down protein stains on fabrics, while amylase removes starch residues in dishwashing." },
+    { id: 18, ref: "Ch 7 • Section 7.3, Page 112", tag: "Within Chapter", q: "Who proposed the Lock and Key Model of enzyme action in 1894?", options: ["Emil Fischer", "Daniel Koshland", "Fritz Lipmann", "Sir Hans Krebs"], correct: 0, exp: "German chemist Emil Fischer proposed the Lock and Key Model in 1894, stating that an enzyme's active site has a rigid, fixed structure matching its substrate." },
+    { id: 19, ref: "Ch 7 • Section 7.4, Pages 113–114", tag: "Within Chapter", q: "What is the loss of the three-dimensional globular structure of an enzyme at very high temperatures called?", options: ["Denaturation", "Saturation", "Inhibition", "Ionization"], correct: 0, exp: "High temperatures break internal bonds in the enzyme, destroying its globular 3D shape and active site in a process called denaturation." },
+    { id: 20, ref: "Ch 7 • Section 7.5, Page 115", tag: "Within Chapter", q: "Heavy metals like mercury and certain drugs used in cancer therapy act as which type of enzyme inhibitors?", options: ["Non-competitive inhibitors", "Competitive inhibitors", "Coenzymes", "Prosthetic groups"], correct: 0, exp: "Non-competitive inhibitors (such as mercury and certain cancer drugs) bind away from the active site and alter the enzyme's shape so the substrate can no longer fit." },
+
+    // CHAPTER 8 — BIOENERGETICS (10 MCQs: 4 Exercise + 6 Within-Chapter)
+    { id: 21, ref: "Ch 8 • Exercise Q2, Page 131", tag: "Exercise MCQ", q: "Light reactions of photosynthesis occur in:", options: ["Thylakoids of chloroplast", "Plasma membrane of cell", "Cytoplasm of cell", "Stroma of chloroplasts"], correct: 0, exp: "Chlorophyll and other photosynthetic pigments are embedded in the thylakoid membranes of chloroplasts, where light-dependent reactions take place." },
+    { id: 22, ref: "Ch 8 • Exercise Q4, Page 131", tag: "Exercise MCQ", q: "Which wavelengths of light are absorbed to maximum by chlorophylls?", options: ["Red and blue", "Green and blue", "Green and red", "Only green"], correct: 0, exp: "Chlorophylls absorb red and blue wavelengths of visible light most effectively while reflecting green light." },
+    { id: 23, ref: "Ch 8 • Exercise Q6, Page 131", tag: "Exercise MCQ", q: "Where do the dark reactions of photosynthesis occur?", options: ["Stroma of chloroplast", "Thylakoids of chloroplast", "Outer membrane", "Cytoplasm"], correct: 0, exp: "The dark reactions (Calvin cycle) occur in the fluid stroma of the chloroplast, using ATP and NADPH from the light reactions to reduce CO₂ into glucose." },
+    { id: 24, ref: "Ch 8 • Exercise Q7, Page 131", tag: "Exercise MCQ", q: "Which molecule donates electrons in the light-dependent reactions of photosynthesis?", options: ["Water", "NADPH", "Oxygen", "Carbon dioxide"], correct: 0, exp: "During light reactions, light splits water molecules; hydrogen atoms donate electrons to chlorophyll while oxygen gas is released." },
+    { id: 25, ref: "Ch 8 • Introduction, Page 119", tag: "Within Chapter", q: "In oxidation-reduction (redox) reactions, what happens during oxidation?", options: ["A molecule loses electrons", "A molecule gains electrons", "A molecule gains protons", "A molecule absorbs photons"], correct: 0, exp: "Oxidation is the loss of electrons from a molecule, whereas reduction is the gain of electrons." },
+    { id: 26, ref: "Ch 8 • Section 8.1, Page 120", tag: "Within Chapter", q: "How much energy is released when one high-energy phosphate bond of ATP is broken?", options: ["7.3 kcal per mole", "3.7 kcal per mole", "36 kcal per mole", "12.5 kcal per mole"], correct: 0, exp: "Hydrolysis of the outer high-energy phosphate bond in ATP converts it into ADP + Pi and releases approximately 7.3 kcal (7,300 calories) per mole." },
+    { id: 27, ref: "Ch 8 • Section 8.2, Page 123", tag: "Within Chapter", q: "Who discovered the details of the dark reactions (Calvin cycle) of photosynthesis?", options: ["Melvin Calvin", "Sir Hans Krebs", "Fritz Lipmann", "Emil Fischer"], correct: 0, exp: "Melvin Calvin elucidated the cyclic pathway of dark reactions in which carbon dioxide is reduced to form glucose." },
+    { id: 28, ref: "Ch 8 • Section 8.2, Page 124", tag: "Within Chapter", q: "Approximately what percentage of sunlight falling on a leaf surface is absorbed by pigments for photosynthesis?", options: ["1%", "10%", "25%", "50%"], correct: 0, exp: "Only about 1% of the light striking a leaf surface is absorbed by photosynthetic pigments; the rest is reflected or transmitted." },
+    { id: 29, ref: "Ch 8 • Section 8.3, Page 126", tag: "Within Chapter", q: "Where does glycolysis take place inside a cell?", options: ["Cytoplasm", "Matrix of mitochondria", "Inner membrane of mitochondria", "Stroma of chloroplast"], correct: 0, exp: "Glycolysis—the breakdown of one 6-carbon glucose molecule into two 3-carbon pyruvic acid molecules—occurs in the cytoplasm without requiring oxygen." },
+    { id: 30, ref: "Ch 8 • Section 8.3, Pages 126–127", tag: "Within Chapter", q: "Before entering the Krebs cycle in the mitochondrial matrix, each pyruvic acid (3-C) molecule is converted into:", options: ["Acetyl coenzyme-A", "Lactic acid", "Ethyl alcohol", "Glucose"], correct: 0, exp: "In the presence of oxygen, pyruvic acid enters the mitochondrial matrix and is converted into acetyl coenzyme-A (2-C), carbon dioxide, and NADH prior to the Krebs cycle." },
+
+    // CHAPTER 9 — PLANT PHYSIOLOGY (10 MCQs: 4 Exercise + 6 Within-Chapter)
+    { id: 31, ref: "Ch 9 • Exercise Q1, Page 149", tag: "Exercise MCQ", q: "Which of the following plant nutrients is required in large amount?", options: ["Potassium", "Iron", "Zinc", "Boron"], correct: 0, exp: "Potassium is a macronutrient required in large quantities (for regulating stomatal opening and closing), whereas iron, zinc, and boron are micronutrients." },
+    { id: 32, ref: "Ch 9 • Exercise Q5, Page 149", tag: "Exercise MCQ", q: "Water moves from the soil into root cells by:", options: ["Osmosis", "Active transport", "Diffusion", "Bulk flow"], correct: 0, exp: "Because root hairs actively accumulate salts, their solute concentration is higher than soil water, causing water to enter by osmosis." },
+    { id: 33, ref: "Ch 9 • Exercise Q8, Page 149", tag: "Exercise MCQ", q: "Which ion plays a role in the opening of stomata?", options: ["Potassium (K⁺)", "Sodium (Na⁺)", "Calcium (Ca²⁺)", "Magnesium (Mg²⁺)"], correct: 0, exp: "During daytime, guard cells actively pump in potassium ions (K⁺), raising solute concentration so water enters by osmosis and opens the stoma." },
+    { id: 34, ref: "Ch 9 • Exercise Q10, Page 149", tag: "Exercise MCQ", q: "What is TRUE according to the pressure flow mechanism of food transport?", options: ["Water enters the source, creating pressure", "Water is pulled from the sink", "Movement of food in phloem is due to gravity", "Solutes move from low to high concentration"], correct: 0, exp: "Active loading of sucrose into sieve tubes at the source draws water from xylem by osmosis, building high fluid pressure that pushes food toward the sink." },
+    { id: 35, ref: "Ch 9 • Section 9.1, Page 134", tag: "Within Chapter", q: "Which micronutrient is a component of the enzyme that converts nitrates to ammonia in plants?", options: ["Molybdenum", "Boron", "Chlorine", "Copper"], correct: 0, exp: "Molybdenum is a micronutrient forming part of the enzyme responsible for converting nitrates into ammonia in plants." },
+    { id: 36, ref: "Ch 9 • Section 9.2, Pages 137–138", tag: "Within Chapter", q: "Which narrow layer of cells lies immediately on the inner side of the endodermis in a plant root?", options: ["Pericycle", "Epidermis", "Cortex", "Cuticle"], correct: 0, exp: "Moving inward in a root cross-section, the layers are epidermis, cortex, endodermis, pericycle, and the central vascular tissues (xylem and phloem)." },
+    { id: 37, ref: "Ch 9 • Section 9.3, Page 139", tag: "Within Chapter", q: "Which epidermal cells are the only ones that contain chloroplasts and regulate stomatal opening?", options: ["Guard cells", "Mesophyll cells", "Companion cells", "Root hair cells"], correct: 0, exp: "Sausage-shaped guard cells are the sole epidermal cells containing chloroplasts; changes in their turgor pressure open and close stomata." },
+    { id: 38, ref: "Ch 9 • Section 9.4, Page 140", tag: "Within Chapter", q: "What is the pulling force created in leaves due to water evaporation that draws water upward through the xylem called?", options: ["Transpirational pull", "Root pressure", "Osmotic pressure", "Turgor pressure"], correct: 0, exp: "Evaporation of water from leaf mesophyll cells creates tension on the continuous xylem water column, generating transpirational pull." },
+    { id: 39, ref: "Ch 9 • Section 9.6, Page 143", tag: "Within Chapter", q: "What are the special pores present in the bark of woody stems that allow gaseous exchange called?", options: ["Lenticels", "Stomata", "Hydathodes", "Guard cells"], correct: 0, exp: "Bark is impermeable to gases, so woody stems possess specialized pores called lenticels to exchange gases with the atmosphere." },
+    { id: 40, ref: "Ch 9 • Section 9.7–9.8, Pages 145–147", tag: "Within Chapter", q: "Which waste substance is excreted by Acacia (keekar) trees, and which plants live in salty sea marshes?", options: ["Gums; Halophytes", "Latex; Hydrophytes", "Resins; Xerophytes", "Mucilage; Mesophytes"], correct: 0, exp: "Acacia (keekar) excretes gums as a metabolic waste (p. 145), while halophytes are plants adapted to salty sea or marsh habitats (p. 146)." },
+
+    // CHAPTER 10 — REPRODUCTION IN PLANTS (10 MCQs: 4 Exercise + 6 Within-Chapter)
+    { id: 41, ref: "Ch 10 • Exercise Q2, Page 164", tag: "Exercise MCQ", q: "What is the primary method of reproduction in yeast?", options: ["Budding", "Binary fission", "Spore formation", "Fragmentation"], correct: 0, exp: "Yeast (a unicellular fungus) primarily reproduces asexually by forming a small outgrowth called a bud on the parent cell." },
+    { id: 42, ref: "Ch 10 • Exercise Q6, Page 164", tag: "Exercise MCQ", q: "Which plant propagates through tubers?", options: ["Potato", "Onion", "Ginger", "Garlic"], correct: 0, exp: "Potato reproduces vegetatively via underground fleshy stems called tubers, whose 'eyes' are buds that sprout into new plants." },
+    { id: 43, ref: "Ch 10 • Exercise Q9, Page 164", tag: "Exercise MCQ", q: "Which part of the flower is responsible for producing pollen?", options: ["Anther", "Stigma", "Ovary", "Petal"], correct: 0, exp: "The anther of a stamen contains pollen sacs (microsporangia) that produce microspores which develop into pollen grains." },
+    { id: 44, ref: "Ch 10 • Exercise Q13, Page 165", tag: "Exercise MCQ", q: "In the life cycle of flowering plants, which structure is triploid (3n)?", options: ["Endosperm nucleus", "Egg", "Zygote", "Sperm"], correct: 0, exp: "During double fertilization, one haploid sperm (1n) fuses with the diploid fusion nucleus (2n) to form a triploid (3n) endosperm nucleus." },
+    { id: 45, ref: "Ch 10 • Section 10.1, Page 152", tag: "Within Chapter", q: "Which animal reproduces asexually by binary fission according to the textbook?", options: ["Planarian", "Hydra", "Earthworm", "Starfish"], correct: 0, exp: "Planarians are animals that reproduce asexually by binary fission (whereas Hydra reproduces by budding)." },
+    { id: 46, ref: "Ch 10 • Section 10.1, Pages 154–155", tag: "Within Chapter", q: "Which underground stem consists almost entirely of stem with a few brown leaves on the outside and is used by garlic and dasheen to reproduce?", options: ["Corm", "Bulb", "Tuber", "Stolon"], correct: 0, exp: "A corm is a short, solid underground stem lacking fleshy leaves (covered only by a few brown scale leaves), found in garlic and dasheen." },
+    { id: 47, ref: "Ch 10 • Section 10.1, Page 156", tag: "Within Chapter", q: "Which plant has modified leaves with buds at their margins that grow into new plants when the leaf falls on the ground?", options: ["Bryophyllum", "Strawberry", "Banana", "Ginger"], correct: 0, exp: "Bryophyllum leaves bear adventitious buds along their notched margins that develop into new plants upon touching moist soil." },
+    { id: 48, ref: "Ch 10 • Section 10.2, Pages 156–157", tag: "Within Chapter", q: "Which plant is grown artificially from root cuttings?", options: ["Sweet potato", "Rose", "Grapevine", "Almond"], correct: 0, exp: "Sweet potato is propagated artificially using root cuttings, whereas roses and grapevines are grown from stem cuttings." },
+    { id: 49, ref: "Ch 10 • Section 10.3, Page 160", tag: "Within Chapter", q: "How many cells make up a mature female gametophyte (embryo sac) in flowering plants?", options: ["Seven cells", "Two cells", "Four cells", "Eight cells"], correct: 0, exp: "The mature embryo sac consists of seven cells (containing eight nuclei: one egg cell, one central cell with the fusion nucleus, and five other cells)." },
+    { id: 50, ref: "Ch 10 • Section 10.3, Page 163", tag: "Within Chapter", q: "What is the development of ovaries into seedless fruits without fertilization (such as in bananas) called?", options: ["Parthenocarpy", "Pollination", "Double fertilization", "Alternation of generations"], correct: 0, exp: "Parthenocarpy is the formation of fruit from an ovary without fertilization of the ovule, producing seedless fruits like bananas and seedless grapes." }
+  ];
+
+  // =========================================================================
+  // CONSTANTS & TAMPER-PROOF CHECKSUM (TEST 2 / PAPER B)
+  // =========================================================================
+  const LOCK_STORAGE_KEY = "um_bio_hb_test2_lock";
+  const PIN_SESSION_KEY = "um9bio_t2_verifier_unlocked";
+  const TEACHER_PIN = "7046";
+  const VERIFY_SALT = "UM9BIOHBT2_2026";
+  const TOTAL_TIME_SECONDS = 1500; // 25:00
+  const LETTERS = ["A", "B", "C", "D"];
+
+  function computeVerifyCode(name, roll, score) {
+    const normName = name.trim().replace(/\s+/g, " ").toLowerCase();
+    const normRoll = roll.trim().replace(/\s+/g, " ").toLowerCase();
+    const payload = normName + "|" + normRoll + "|" + score + "|50|" + VERIFY_SALT;
+    let h1 = 5381;
+    let h2 = 2166136261;
+    for (let i = 0; i < payload.length; i++) {
+      const ch = payload.charCodeAt(i);
+      h1 = ((h1 << 5) + h1) ^ ch;
+      h2 ^= ch;
+      h2 = Math.imul(h2, 16777619);
+    }
+    const part1 = ((h1 >>> 0) % 65536).toString(16).toUpperCase().padStart(4, "0");
+    const part2 = ((h2 >>> 0) % 256).toString(16).toUpperCase().padStart(2, "0");
+    return part1 + "-" + part2;
+  }
+
+  function calculateGrade(pct) {
+    if (pct >= 90) return "A+ (Outstanding)";
+    if (pct >= 80) return "A (Excellent)";
+    if (pct >= 70) return "B (Very Good)";
+    if (pct >= 60) return "C (Good)";
+    if (pct >= 50) return "D (Satisfactory)";
+    if (pct >= 40) return "E (Pass)";
+    return "F (Needs Improvement)";
+  }
+
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const mins = String(Math.floor(s / 60)).padStart(2, "0");
+    const secs = String(s % 60).padStart(2, "0");
+    return mins + ":" + secs;
+  }
+
+  function fisherYatesShuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, function(m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    });
+  }
+
+  // =========================================================================
+  // STATE & DOM REFERENCES
+  // =========================================================================
+  let studentName = "";
+  let studentRoll = "";
+  let examQuestions = [];
+  let userAnswers = [];
+  let currentIndex = 0;
+  let remainingSeconds = TOTAL_TIME_SECONDS;
+  let timerInterval = null;
+  let isSubmitted = false;
+  let latestResultText = "";
+
+  const startScreen = document.getElementById("startScreen");
+  const examScreen = document.getElementById("examScreen");
+  const resultScreen = document.getElementById("resultScreen");
+
+  const freshAttemptForm = document.getElementById("freshAttemptForm");
+  const lockedAttemptCard = document.getElementById("lockedAttemptCard");
+  const lockName = document.getElementById("lockName");
+  const lockRoll = document.getElementById("lockRoll");
+  const lockScore = document.getElementById("lockScore");
+  const lockCode = document.getElementById("lockCode");
+  const lockWhatsappBtn = document.getElementById("lockWhatsappBtn");
+  const lockViewReviewBtn = document.getElementById("lockViewReviewBtn");
+
+  const nameInput = document.getElementById("studentName");
+  const rollInput = document.getElementById("studentRoll");
+  const nameError = document.getElementById("nameError");
+  const rollError = document.getElementById("rollError");
+  const startExamBtn = document.getElementById("startExamBtn");
+
+  // Verifier DOM
+  const toggleVerifierPanelBtn = document.getElementById("toggleVerifierPanelBtn");
+  const verifierCaret = document.getElementById("verifierCaret");
+  const verifierPanel = document.getElementById("verifierPanel");
+  const verifierLockedView = document.getElementById("verifierLockedView");
+  const verifierUnlockedView = document.getElementById("verifierUnlockedView");
+  const teacherPinInput = document.getElementById("teacherPinInput");
+  const unlockVerifierBtn = document.getElementById("unlockVerifierBtn");
+  const pinError = document.getElementById("pinError");
+  const whatsappPasteInput = document.getElementById("whatsappPasteInput");
+  const verifyResultBtn = document.getElementById("verifyResultBtn");
+  const verifyOutput = document.getElementById("verifyOutput");
+  const resetLockBtn = document.getElementById("resetLockBtn");
+
+  // Exam DOM
+  const topStudentInfo = document.getElementById("topStudentInfo");
+  const topProgressText = document.getElementById("topProgressText");
+  const timerDisplay = document.getElementById("timerDisplay");
+  const togglePaletteBtn = document.getElementById("togglePaletteBtn");
+  const paletteCard = document.getElementById("paletteCard");
+  const questionPalette = document.getElementById("questionPalette");
+  const qNumberLabel = document.getElementById("qNumberLabel");
+  const qText = document.getElementById("qText");
+  const optionsContainer = document.getElementById("optionsContainer");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const openSubmitModalBtn = document.getElementById("openSubmitModalBtn");
+
+  // Modal DOM
+  const submitModal = document.getElementById("submitModal");
+  const modalAnsweredCount = document.getElementById("modalAnsweredCount");
+  const modalUnansweredCount = document.getElementById("modalUnansweredCount");
+  const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+  const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+
+  // Result DOM
+  const resScoreBig = document.getElementById("resScoreBig");
+  const resPctText = document.getElementById("resPctText");
+  const resGradeBadge = document.getElementById("resGradeBadge");
+  const resName = document.getElementById("resName");
+  const resRoll = document.getElementById("resRoll");
+  const resTimeTaken = document.getElementById("resTimeTaken");
+  const resCorrect = document.getElementById("resCorrect");
+  const resWrong = document.getElementById("resWrong");
+  const resSkipped = document.getElementById("resSkipped");
+  const resVerifyCodeBox = document.getElementById("resVerifyCodeBox");
+  const whatsappShareBtn = document.getElementById("whatsappShareBtn");
+  const copyResultBtn = document.getElementById("copyResultBtn");
+  const toggleReviewBtn = document.getElementById("toggleReviewBtn");
+  const reviewSection = document.getElementById("reviewSection");
+  const reviewListContainer = document.getElementById("reviewListContainer");
+  const toastEl = document.getElementById("toast");
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  // =========================================================================
+  // SINGLE-ATTEMPT LOCK CHECK ON LOAD
+  // =========================================================================
+  function getSavedAttempt() {
+    try {
+      const raw = localStorage.getItem(LOCK_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applyHomeLockState() {
+    const saved = getSavedAttempt();
+    if (saved && saved.completed) {
+      freshAttemptForm.classList.add("hidden");
+      lockedAttemptCard.classList.remove("hidden");
+      lockName.textContent = saved.studentName;
+      lockRoll.textContent = saved.studentRoll;
+      lockScore.textContent = saved.score + " / 50 (" + saved.pct + "%)";
+      lockCode.textContent = saved.verifyCode;
+      lockWhatsappBtn.href = "https://wa.me/923317046561?text=" + encodeURIComponent(saved.whatsappText);
+    } else {
+      freshAttemptForm.classList.remove("hidden");
+      lockedAttemptCard.classList.add("hidden");
+    }
+  }
+
+  lockViewReviewBtn.addEventListener("click", () => {
+    const saved = getSavedAttempt();
+    if (!saved) return;
+    studentName = saved.studentName;
+    studentRoll = saved.studentRoll;
+    examQuestions = saved.examQuestions;
+    userAnswers = saved.userAnswers;
+    isSubmitted = true;
+
+    populateResultScreen(
+      saved.score,
+      saved.wrong,
+      saved.skipped,
+      saved.pct,
+      saved.timeTakenStr,
+      saved.verifyCode,
+      saved.whatsappText,
+      false
+    );
+
+    startScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+    reviewSection.classList.remove("hidden");
+    toggleReviewBtn.textContent = "Hide Test Review";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // =========================================================================
+  // TEACHER RESULT VERIFIER & DEVICE ATTEMPT LOCK RESET
+  // =========================================================================
+  toggleVerifierPanelBtn.addEventListener("click", () => {
+    const isHidden = verifierPanel.classList.toggle("hidden");
+    verifierCaret.textContent = isHidden ? "▾" : "▴";
+  });
+
+  function unlockVerifierUI() {
+    verifierLockedView.classList.add("hidden");
+    verifierUnlockedView.classList.remove("hidden");
+  }
+
+  if (sessionStorage.getItem(PIN_SESSION_KEY) === "1") {
+    unlockVerifierUI();
+  }
+
+  unlockVerifierBtn.addEventListener("click", () => {
+    if (teacherPinInput.value.trim() === TEACHER_PIN) {
+      pinError.style.display = "none";
+      sessionStorage.setItem(PIN_SESSION_KEY, "1");
+      unlockVerifierUI();
+    } else {
+      pinError.style.display = "block";
+    }
+  });
+
+  verifyResultBtn.addEventListener("click", () => {
+    const raw = whatsappPasteInput.value || "";
+    const nameMatch = raw.match(/Name:\s*(.+)/i);
+    const rollMatch = raw.match(/Roll No\.?:\s*(.+)/i);
+    const scoreMatch = raw.match(/Score:\s*(\d+)\s*\/\s*50\s*\((\d+)%\)/i);
+    const codeMatch = raw.match(/Verify Code:\s*([A-Fa-f0-9]{4}-[A-Fa-f0-9]{2})/i);
+
+    if (!nameMatch || !rollMatch || !scoreMatch || !codeMatch) {
+      verifyOutput.className = "verify-result-box invalid";
+      verifyOutput.innerHTML = "❌ <strong>INVALID / TAMPERED — Result Modified</strong><br>Missing or altered Name, Roll No., Score, or Verify Code.";
+      return;
+    }
+
+    const pName = nameMatch[1].trim();
+    const pRoll = rollMatch[1].trim();
+    const pScore = parseInt(scoreMatch[1], 10);
+    const pPct = parseInt(scoreMatch[2], 10);
+    const pCode = codeMatch[1].trim().toUpperCase();
+
+    const expectedPct = Math.round((pScore / 50) * 100);
+    const expectedCode = computeVerifyCode(pName, pRoll, pScore);
+
+    if (pPct === expectedPct && pCode === expectedCode) {
+      verifyOutput.className = "verify-result-box valid";
+      verifyOutput.innerHTML =
+        "✅ <strong>VERIFIED — Genuine Result</strong><br>" +
+        "Student: " + escapeHTML(pName) + " (" + escapeHTML(pRoll) + ")<br>" +
+        "Official Score: <strong>" + pScore + " / 50 (" + pPct + "%)</strong> • Code: <code>" + pCode + "</code>";
+    } else {
+      verifyOutput.className = "verify-result-box invalid";
+      verifyOutput.innerHTML =
+        "❌ <strong>INVALID / TAMPERED — Result Modified</strong><br>" +
+        "Verify Code does not match student name, roll number, or score.";
+    }
+  });
+
+  resetLockBtn.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(LOCK_STORAGE_KEY);
+    } catch (e) {}
+    applyHomeLockState();
+    showToast("Device attempt lock cleared!");
+  });
+
+  // =========================================================================
+  // EXAM INITIALIZATION & FISHER-YATES SHUFFLE
+  // =========================================================================
+  startExamBtn.addEventListener("click", () => {
+    const existing = getSavedAttempt();
+    if (existing && existing.completed) {
+      applyHomeLockState();
+      return;
+    }
+
+    const nVal = nameInput.value.trim();
+    const rVal = rollInput.value.trim();
+    let valid = true;
+
+    if (nVal.length < 2) {
+      nameError.style.display = "block";
+      valid = false;
+    } else {
+      nameError.style.display = "none";
+    }
+
+    if (rVal.length < 1) {
+      rollError.style.display = "block";
+      valid = false;
+    } else {
+      rollError.style.display = "none";
+    }
+
+    if (!valid) return;
+
+    studentName = nVal;
+    studentRoll = rVal;
+
+    // Shuffle all 50 questions and shuffle the 4 options inside each question
+    examQuestions = fisherYatesShuffle(QUESTION_BANK).map((item) => {
+      const indexedOptions = item.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.correct
+      }));
+      const shuffledOptions = fisherYatesShuffle(indexedOptions);
+      const newCorrectIdx = shuffledOptions.findIndex((o) => o.isCorrect);
+      return {
+        id: item.id,
+        ref: item.ref,
+        tag: item.tag,
+        q: item.q,
+        options: shuffledOptions.map((o) => o.text),
+        correct: newCorrectIdx,
+        exp: item.exp
+      };
+    });
+
+    userAnswers = new Array(50).fill(null);
+    currentIndex = 0;
+    remainingSeconds = TOTAL_TIME_SECONDS;
+    isSubmitted = false;
+
+    topStudentInfo.textContent = studentName + " • " + studentRoll;
+    startScreen.classList.add("hidden");
+    examScreen.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    buildPalette();
+    renderQuestion();
+    startTimer();
+  });
+
+  // =========================================================================
+  // 25:00 COUNTDOWN TIMER (<5 MIN AMBER, <1 MIN PULSING RED, AUTO-SUBMIT)
+  // =========================================================================
+  function startTimer() {
+    updateTimerUI();
+    timerInterval = setInterval(() => {
+      if (isSubmitted) return;
+      remainingSeconds--;
+      updateTimerUI();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        finalizeExam(true);
+      }
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    timerDisplay.textContent = formatMMSS(remainingSeconds);
+    timerDisplay.classList.remove("warning", "danger");
+    if (remainingSeconds < 60) {
+      timerDisplay.classList.add("danger");
+    } else if (remainingSeconds < 300) {
+      timerDisplay.classList.add("warning");
+    }
+  }
+
+  // =========================================================================
+  // 1-50 QUESTION PALETTE & EXAM MODE RENDERING
+  // =========================================================================
+  function buildPalette() {
+    questionPalette.innerHTML = "";
+    for (let i = 0; i < 50; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "q-num-pill";
+      btn.textContent = String(i + 1);
+      btn.addEventListener("click", () => {
+        currentIndex = i;
+        renderQuestion();
+      });
+      questionPalette.appendChild(btn);
+    }
+  }
+
+  function updatePaletteUI() {
+    const pills = questionPalette.children;
+    let answeredCount = 0;
+    for (let i = 0; i < pills.length; i++) {
+      const isAns = userAnswers[i] !== null;
+      if (isAns) answeredCount++;
+      pills[i].classList.toggle("answered", isAns);
+      pills[i].classList.toggle("current", i === currentIndex);
+    }
+    const unansweredCount = 50 - answeredCount;
+    topProgressText.textContent = "Question " + (currentIndex + 1) + " of 50 • Answered: " + answeredCount + " • Unanswered: " + unansweredCount;
+  }
+
+  togglePaletteBtn.addEventListener("click", () => {
+    paletteCard.classList.toggle("hidden");
+  });
+
+  function renderQuestion() {
+    const qObj = examQuestions[currentIndex];
+    qNumberLabel.textContent = "Question " + (currentIndex + 1) + " of 50";
+    qText.textContent = qObj.q;
+
+    optionsContainer.innerHTML = "";
+    qObj.options.forEach((optText, optIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-item" + (userAnswers[currentIndex] === optIdx ? " selected" : "");
+
+      const letterSpan = document.createElement("span");
+      letterSpan.className = "opt-badge";
+      letterSpan.textContent = LETTERS[optIdx];
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = optText;
+
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+
+      btn.addEventListener("click", () => {
+        userAnswers[currentIndex] = optIdx;
+        renderQuestion();
+      });
+
+      optionsContainer.appendChild(btn);
+    });
+
+    prevBtn.disabled = currentIndex === 0;
+    prevBtn.style.opacity = currentIndex === 0 ? "0.5" : "1";
+    nextBtn.textContent = currentIndex === 49 ? "Open 1–50 Palette" : "Next →";
+
+    updatePaletteUI();
+  }
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentIndex < 49) {
+      currentIndex++;
+      renderQuestion();
+    } else {
+      paletteCard.classList.remove("hidden");
+      paletteCard.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
+  // =========================================================================
+  // SUBMISSION MODAL & FINALIZATION
+  // =========================================================================
+  openSubmitModalBtn.addEventListener("click", () => {
+    const answered = userAnswers.filter((a) => a !== null).length;
+    modalAnsweredCount.textContent = String(answered);
+    modalUnansweredCount.textContent = String(50 - answered);
+    submitModal.classList.remove("hidden");
+  });
+
+  cancelSubmitBtn.addEventListener("click", () => {
+    submitModal.classList.add("hidden");
+  });
+
+  confirmSubmitBtn.addEventListener("click", () => {
+    submitModal.classList.add("hidden");
+    finalizeExam(false);
+  });
+
+  function populateResultScreen(correctCount, wrongCount, skippedCount, pct, timeTakenStr, verifyCode, whatsappText, autoTimeout) {
+    resScoreBig.textContent = correctCount + " / 50";
+    resPctText.textContent = pct + "% Score" + (autoTimeout ? " (Auto-Submitted on Time)" : "");
+    resGradeBadge.textContent = "Grade: " + calculateGrade(pct);
+    resName.textContent = studentName;
+    resRoll.textContent = studentRoll;
+    resTimeTaken.textContent = timeTakenStr;
+    resCorrect.textContent = String(correctCount);
+    resWrong.textContent = String(wrongCount);
+    resSkipped.textContent = String(skippedCount);
+    resVerifyCodeBox.textContent = "Verify Code: " + verifyCode;
+
+    latestResultText = whatsappText;
+    whatsappShareBtn.href = "https://wa.me/923317046561?text=" + encodeURIComponent(whatsappText);
+
+    renderReviewList("all");
+  }
+
+  function finalizeExam(autoTimeout) {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+
+    const timeUsedSec = TOTAL_TIME_SECONDS - Math.max(0, remainingSeconds);
+    const timeTakenStr = formatMMSS(timeUsedSec);
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let skippedCount = 0;
+
+    examQuestions.forEach((qObj, idx) => {
+      const ans = userAnswers[idx];
+      if (ans === null) {
+        skippedCount++;
+      } else if (ans === qObj.correct) {
+        correctCount++;
+      } else {
+        wrongCount++;
+      }
+    });
+
+    const pct = Math.round((correctCount / 50) * 100);
+    const verifyCode = computeVerifyCode(studentName, studentRoll, correctCount);
+
+    const whatsappText =
+      "*Class 9 Biology — Half-Book Test 2 (Ch 6–10)*\n" +
+      "Teacher: Usama Mustansar\n" +
+      "Name: " + studentName + "\n" +
+      "Roll No.: " + studentRoll + "\n" +
+      "Test Name: Class 9 Biology — Half-Book Test 2 (Ch 6–10)\n" +
+      "Score: " + correctCount + " / 50 (" + pct + "%)\n" +
+      "Correct: " + correctCount + " | Wrong: " + wrongCount + " | Unanswered: " + skippedCount + "\n" +
+      "Time Taken: " + timeTakenStr + "\n" +
+      "Verify Code: " + verifyCode;
+
+    try {
+      localStorage.setItem(LOCK_STORAGE_KEY, JSON.stringify({
+        completed: true,
+        studentName: studentName,
+        studentRoll: studentRoll,
+        score: correctCount,
+        wrong: wrongCount,
+        skipped: skippedCount,
+        pct: pct,
+        timeTakenStr: timeTakenStr,
+        verifyCode: verifyCode,
+        whatsappText: whatsappText,
+        examQuestions: examQuestions,
+        userAnswers: userAnswers
+      }));
+    } catch (e) {}
+
+    populateResultScreen(correctCount, wrongCount, skippedCount, pct, timeTakenStr, verifyCode, whatsappText, autoTimeout);
+
+    examScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  copyResultBtn.addEventListener("click", () => {
+    const temp = document.createElement("textarea");
+    temp.value = latestResultText;
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+      document.execCommand("copy");
+      showToast("Copied to clipboard!");
+    } catch (e) {
+      showToast("Copy failed — use WhatsApp button");
+    }
+    document.body.removeChild(temp);
+  });
+
+  // =========================================================================
+  // COLLAPSIBLE REVIEW BOX WITH ALL (50), WRONG, & UNANSWERED TABS
+  // =========================================================================
+  toggleReviewBtn.addEventListener("click", () => {
+    const isHidden = reviewSection.classList.toggle("hidden");
+    toggleReviewBtn.textContent = isHidden
+      ? "Review / See Your Test (View All 50 MCQs)"
+      : "Hide Test Review";
+  });
+
+  document.querySelectorAll(".filter-tab-btn").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".filter-tab-btn").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      renderReviewList(pill.getAttribute("data-filter"));
+    });
+  });
+
+  function renderReviewList(filterMode) {
+    reviewListContainer.innerHTML = "";
+    let renderedCount = 0;
+
+    examQuestions.forEach((qObj, idx) => {
+      const ans = userAnswers[idx];
+      let status = "skipped";
+      if (ans !== null) {
+        status = ans === qObj.correct ? "correct" : "wrong";
+      }
+
+      if (filterMode !== "all" && filterMode !== status) return;
+      renderedCount++;
+
+      const itemDiv = document.createElement("div");
+      itemDiv.className = "review-card";
+
+      const metaDiv = document.createElement("div");
+      metaDiv.className = "review-badges";
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "badge-chip";
+      numSpan.textContent = "Q" + (idx + 1);
+
+      const typeSpan = document.createElement("span");
+      typeSpan.className = "badge-chip " + (qObj.tag === "Exercise MCQ" ? "exercise" : "chapter");
+      typeSpan.textContent = qObj.tag;
+
+      const refSpan = document.createElement("span");
+      refSpan.className = "badge-chip";
+      refSpan.textContent = qObj.ref;
+
+      const statSpan = document.createElement("span");
+      if (status === "correct") {
+        statSpan.className = "badge-chip status-c";
+        statSpan.textContent = "✓ Correct";
+      } else if (status === "wrong") {
+        statSpan.className = "badge-chip status-w";
+        statSpan.textContent = "✕ Wrong";
+      } else {
+        statSpan.className = "badge-chip status-s";
+        statSpan.textContent = "• Unanswered";
+      }
+
+      metaDiv.appendChild(numSpan);
+      metaDiv.appendChild(typeSpan);
+      metaDiv.appendChild(refSpan);
+      metaDiv.appendChild(statSpan);
+
+      const qTitle = document.createElement("div");
+      qTitle.style.fontWeight = "700";
+      qTitle.style.fontSize = "15px";
+      qTitle.style.marginBottom = "10px";
+      qTitle.textContent = qObj.q;
+
+      itemDiv.appendChild(metaDiv);
+      itemDiv.appendChild(qTitle);
+
+      qObj.options.forEach((optText, optIdx) => {
+        const optDiv = document.createElement("div");
+        optDiv.className = "review-option";
+        let suffix = "";
+        if (optIdx === qObj.correct) {
+          optDiv.classList.add("is-correct");
+          suffix = "  ✓ (Correct Answer)";
+        } else if (optIdx === ans && ans !== qObj.correct) {
+          optDiv.classList.add("is-wrong");
+          suffix = "  ✕ (Your Selected Answer)";
+        }
+        optDiv.textContent = LETTERS[optIdx] + ". " + optText + suffix;
+        itemDiv.appendChild(optDiv);
+      });
+
+      const expDiv = document.createElement("div");
+      expDiv.className = "review-explanation";
+      expDiv.innerHTML = "<strong>Explanation:</strong> " + escapeHTML(qObj.exp);
+      itemDiv.appendChild(expDiv);
+
+      reviewListContainer.appendChild(itemDiv);
+    });
+
+    if (renderedCount === 0) {
+      reviewListContainer.innerHTML = '<p style="text-align:center; color:#64748b; padding:20px; font-weight:600;">No questions found in this category.</p>';
+    }
+  }
+
+  applyHomeLockState();
+})();
+</script>
+</body>
+</html>
