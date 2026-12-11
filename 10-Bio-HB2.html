@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 10 Biology — Half-Book Test 2 (Ch 5, 7–10) | Teacher: Usama Mustansar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-page: #f3f5f9;
+      --bg-card: #ffffff;
+      --border-subtle: #e2e8f0;
+      --border-input: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-indigo: #3730a3;
+      --accent-blue: #2563eb;
+      --accent-teal: #0f766e;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --shadow-btn: 0 8px 20px rgba(37, 99, 235, 0.24);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. STICKY TOP GRADIENT HEADER BAR
+       ========================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #3730a3 0%, #1d4ed8 55%, #0f766e 100%);
+      padding: 12px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .top-header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-icon-box {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .header-text-block {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-micro-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-main-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT CONTAINERS & HOME SCREEN CARD
+       ========================================================================== */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px 38px;
+    }
+
+    .home-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .home-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pill-badge-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-input);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent-blue);
+      background: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    .card-heading {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .teacher-subtitle {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2563eb;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .meta-strip {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .meta-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border-subtle);
+      margin: 20px 0;
+    }
+
+    .divider-compact {
+      border: 0;
+      border-top: 1px solid var(--border-subtle);
+      margin: 18px 0 14px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-label span {
+      color: #dc2626;
+    }
+
+    .form-input {
+      width: 100%;
+      border-radius: 12px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border-input);
+      font-size: 15px;
+      color: var(--text-primary);
+      background: #ffffff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .form-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-input:disabled {
+      background: #f8fafc;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .inline-alert {
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .inline-alert.error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .inline-alert.success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .inline-alert.lock {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .lock-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #991b1b;
+    }
+
+    .lock-details {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #78350f;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #4338ca, #2563eb);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ==========================================================================
+       4. EXPANDABLE TEACHER RESULT VERIFIER ACCORDION
+       ========================================================================== */
+    .btn-verifier-toggle {
+      width: 100%;
+      border: 1.5px solid var(--border-input);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-verifier-toggle:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .verifier-panel {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      animation: fadeSlideDown 0.18s ease-out;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .verifier-field {
+      margin-bottom: 10px;
+    }
+
+    .verifier-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .verifier-field .form-input {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      border-radius: 10px;
+    }
+
+    .verifier-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-small {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-small-teal {
+      background: var(--accent-teal);
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .btn-small-teal:hover {
+      background: #0d9488;
+    }
+
+    .btn-small-danger {
+      background: #ffffff;
+      color: #b91c1c;
+      border: 1.5px solid #fecaca;
+      margin-top: 10px;
+    }
+
+    .btn-small-danger:hover {
+      background: #fef2f2;
+    }
+
+    /* ==========================================================================
+       5. EXAM STAGE: SUB-BAR, PALETTE & QUESTION CARD
+       ========================================================================== */
+    .exam-container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .exam-subbar {
+      position: sticky;
+      top: 64px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .exam-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--text-primary);
+    }
+
+    .stat-pill.answered {
+      background: #eff6ff;
+      color: var(--accent-blue);
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #eef2ff;
+      color: var(--accent-indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    .timer-badge.warning {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .timer-badge.critical {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      animation: pulseAlert 1s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .btn-palette-toggle {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .btn-palette-toggle:hover {
+      background: #f8fafc;
+    }
+
+    .palette-drawer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .palette-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .palette-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 11.5px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .palette-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .pal-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .pal-btn.answered {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .pal-btn.current {
+      outline: 2.5px solid var(--accent-indigo);
+      outline-offset: 1px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .q-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .q-number-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .q-text {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.48;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent-blue);
+      background: #f8fafc;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent-blue);
+      background: #eff6ff;
+      color: #1e3a8a;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .exam-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-nav {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+      min-width: 106px;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-nav.next {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .btn-submit-exam {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      background: linear-gradient(90deg, #0f766e 0%, #059669 100%);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+    }
+
+    /* ==========================================================================
+       6. MODAL OVERLAY (CONFIRM SUBMIT)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .modal-stat-box {
+      padding: 10px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .modal-stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .modal-stat-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       7. POST-SUBMISSION RESULT & REVIEW SUITE
+       ========================================================================== */
+    .result-container {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .result-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .score-hero {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .score-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-top: 6px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    @media (min-width: 560px) {
+      .info-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .info-tile {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .info-tile-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .info-tile-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .verify-code-box {
+      background: #eef2ff;
+      border: 1.5px dashed #818cf8;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .verify-code-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3730a3;
+    }
+
+    .verify-code-value {
+      font-size: 17px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #1e1b4b;
+      letter-spacing: 0.04em;
+    }
+
+    .chapter-breakdown-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chap-tile {
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .chap-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-indigo);
+    }
+
+    .chap-score {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .action-buttons-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .action-buttons-row {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.24);
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-copy-result {
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy-result:hover {
+      background: #f8fafc;
+    }
+
+    /* Review Section */
+    .review-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .review-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .review-item {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .review-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .status-badge.correct {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-badge.wrong {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .status-badge.unanswered {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .review-q {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .review-ans-row {
+      font-size: 13.5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .review-ans-row.user-wrong {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .review-ans-row.right-ans {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .review-exp {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent-teal);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       STICKY TOP GRADIENT HEADER BAR
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="header-icon-box" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+        </svg>
+      </div>
+      <div class="header-text-block">
+        <div class="header-micro-label">CLASS 10 • BIOLOGY • TEACHER: USAMA MUSTANSAR</div>
+        <div class="header-main-title">Half-Book Test 2 (Ch 5, 7–10)</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <!-- ======================================================================
+         SCREEN 1: HOME SCREEN (MINIMALIST CENTERED CARD)
+         ====================================================================== -->
+    <section id="homeScreen" class="home-wrapper">
+      <div class="home-card">
+        <div class="pill-badge-wrap">
+          <span class="pill-badge">CLASS 10 • BIOLOGY</span>
+        </div>
+
+        <h1 class="card-heading">Half-Book Test 2 (Ch 5, 7–10)</h1>
+        <p class="teacher-subtitle">Teacher: Usama Mustansar</p>
+
+        <div class="meta-strip">
+          <span class="meta-chip">50 MCQs</span>
+          <span class="meta-chip">25 Minutes</span>
+          <span class="meta-chip">Punjab Smart Syllabus</span>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Device Attempt Lock Notice -->
+        <div id="deviceLockBox" class="inline-alert lock hidden" role="alert">
+          <div class="lock-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Device Locked — Test 2 Already Submitted</span>
+          </div>
+          <div id="deviceLockDetails" class="lock-details"></div>
+        </div>
+
+        <!-- Validation Error Alert -->
+        <div id="homeErrorAlert" class="inline-alert error hidden" role="alert"></div>
+
+        <form id="startTestForm" novalidate>
+          <div class="form-group">
+            <label for="studentNameInput" class="form-label">Student Full Name <span>*</span></label>
+            <input
+              type="text"
+              id="studentNameInput"
+              class="form-input"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="rollSectionInput" class="form-label">Roll Number / Section <span>*</span></label>
+            <input
+              type="text"
+              id="rollSectionInput"
+              class="form-input"
+              placeholder="e.g. 14 / Section A"
+              required
+            />
+          </div>
+
+          <button type="submit" id="startTestBtn" class="btn-primary">Start Test &rarr;</button>
+        </form>
+
+        <hr class="divider-compact" />
+
+        <!-- Expandable Teacher Result Verifier Accordion -->
+        <button type="button" id="verifierToggleBtn" class="btn-verifier-toggle" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span id="verifierToggleLabel">Teacher Result Verifier &#9662;</span>
+        </button>
+
+        <div id="verifierPanel" class="verifier-panel hidden">
+          <div class="verifier-field">
+            <label for="teacherPinInput">Teacher PIN *</label>
+            <input
+              type="password"
+              id="teacherPinInput"
+              class="form-input"
+              placeholder="Enter 4-digit Teacher PIN"
+              inputmode="numeric"
+              maxlength="8"
+            />
+          </div>
+
+          <div class="verifier-field">
+            <label for="verStudentName">Student Full Name</label>
+            <input type="text" id="verStudentName" class="form-input" placeholder="e.g. Ali Raza" />
+          </div>
+
+          <div class="verifier-grid-2">
+            <div class="verifier-field">
+              <label for="verRollSection">Roll / Section</label>
+              <input type="text" id="verRollSection" class="form-input" placeholder="e.g. 14 / Sec A" />
+            </div>
+            <div class="verifier-field">
+              <label for="verScore">Score (out of 50)</label>
+              <input type="number" id="verScore" class="form-input" placeholder="0–50" min="0" max="50" />
+            </div>
+          </div>
+
+          <div class="verifier-field">
+            <label for="verCodeInput">Verification Code</label>
+            <input type="text" id="verCodeInput" class="form-input" placeholder="e.g. T2-A1B2C3" maxlength="12" />
+          </div>
+
+          <button type="button" id="verifyAuthBtn" class="btn-small btn-small-teal">Verify Result Authenticity</button>
+          <div id="verifyResultBanner" class="inline-alert hidden" style="margin-top:10px; margin-bottom:0;"></div>
+
+          <button type="button" id="resetLockBtn" class="btn-small btn-small-danger">Reset Device Attempt Lock</button>
+          <div id="resetLockBanner" class="inline-alert hidden" style="margin-top:10px; margin-bottom:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: TIMED BOARD-EXAM ENGINE (25 MINUTES, 50 MCQs)
+         ====================================================================== -->
+    <section id="examScreen" class="exam-container hidden">
+      <div class="exam-subbar">
+        <div class="exam-stats">
+          <span id="qCounterBadge" class="stat-pill">Question 1 of 50</span>
+          <span id="answeredBadge" class="stat-pill answered">Answered: 0 / 50</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" id="paletteToggleBtn" class="btn-palette-toggle">1–50 Palette &#9662;</button>
+          <div id="timerDisplay" class="timer-badge" aria-live="polite">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="timerText">25:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible 1–50 Palette Drawer -->
+      <div id="paletteDrawer" class="palette-drawer hidden">
+        <div class="palette-header">
+          <span>Question Navigation Palette</span>
+          <div class="palette-legend">
+            <span><i class="legend-dot" style="background:#2563eb;"></i>Answered</span>
+            <span><i class="legend-dot" style="background:#ffffff; border:1px solid #cbd5e1;"></i>Unanswered</span>
+          </div>
+        </div>
+        <div id="paletteGrid" class="palette-grid"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card">
+        <div class="q-meta-row">
+          <span id="qChapterPill" class="chapter-pill">Ch 5 • Exercise</span>
+          <span id="qSubTag" class="q-number-tag">Question 1 of 50</span>
+        </div>
+
+        <div id="qTextDisplay" class="q-text"></div>
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div class="exam-nav-bar">
+          <button type="button" id="prevQBtn" class="btn-nav">&larr; Previous</button>
+          <button type="button" id="openSubmitModalBtn" class="btn-submit-exam">Submit Test</button>
+          <button type="button" id="nextQBtn" class="btn-nav next">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: POST-SUBMISSION RESULT & REVIEW SUITE
+         ====================================================================== -->
+    <section id="resultScreen" class="result-container hidden">
+      <div class="result-card">
+        <div class="result-header">
+          <span id="gradeBadge" class="grade-badge">DISTINCTION</span>
+          <div id="scoreHero" class="score-hero">0 / 50</div>
+          <div id="scorePercentSub" class="score-sub">0.0% • Completed</div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-tile">
+            <div class="info-tile-label">Student Name</div>
+            <div id="resStudentName" class="info-tile-value">—</div>
+          </div>
+          <div class="info-tile">
+            <div class="info-tile-label">Roll / Section</div>
+            <div id="resRollSection" class="info-tile-value">—</div>
+          </div>
+          <div class="info-tile">
+            <div class="info-tile-label">Time Taken</div>
+            <div id="resTimeTaken" class="info-tile-value">—</div>
+          </div>
+          <div class="info-tile">
+            <div class="info-tile-label">Attempt Breakdown</div>
+            <div id="resBreakdownSummary" class="info-tile-value">—</div>
+          </div>
+        </div>
+
+        <div class="verify-code-box">
+          <div>
+            <div class="verify-code-label">OFFICIAL VERIFICATION CODE</div>
+            <div style="font-size:11.5px; color:#4f46e5;">Share this code on WhatsApp for teacher verification</div>
+          </div>
+          <div id="resVerificationCode" class="verify-code-value">T2-000000</div>
+        </div>
+
+        <div class="chapter-breakdown-title">Chapter-Wise Performance Breakdown</div>
+        <div id="chapterBreakdownGrid" class="chapter-grid"></div>
+
+        <div class="action-buttons-row">
+          <a id="whatsappShareLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Share Result on WhatsApp</span>
+          </a>
+          <button type="button" id="copyResultBtn" class="btn-copy-result">Copy Result Text</button>
+        </div>
+        <div id="copyFeedback" class="inline-alert success hidden" style="margin-top:10px; margin-bottom:0;">Result report copied to clipboard!</div>
+      </div>
+
+      <!-- Answer Review Section -->
+      <div class="review-header-bar">
+        <h2 class="review-title">Answer Review &amp; Explanations</h2>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="all" id="tabAll">All (50)</button>
+          <button type="button" class="filter-tab" data-filter="wrong" id="tabWrong">Wrong (0)</button>
+          <button type="button" class="filter-tab" data-filter="unanswered" id="tabUnanswered">Unanswered (0)</button>
+        </div>
+      </div>
+
+      <div id="reviewListContainer"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SUBMISSION CONFIRMATION MODAL
+       ======================================================================== -->
+  <div id="submitConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle" class="modal-title">Submit Half-Book Test 2?</h3>
+      <p class="modal-body">Once submitted, your answers will be locked on this device and your official verification code will be generated.</p>
+      <div class="modal-stats">
+        <div class="modal-stat-box">
+          <div id="modalAnsweredCount" class="modal-stat-val" style="color:#1d4ed8;">0</div>
+          <div class="modal-stat-lbl">Answered</div>
+        </div>
+        <div class="modal-stat-box">
+          <div id="modalUnansweredCount" class="modal-stat-val" style="color:#b45309;">50</div>
+          <div class="modal-stat-lbl">Unanswered</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelSubmitBtn" style="border:1.5px solid #cbd5e1; background:#ffffff; color:#0f172a;">Continue Test</button>
+        <button type="button" id="confirmSubmitBtn" style="border:none; background:#059669; color:#ffffff;">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CONSTANTS & CONFIGURATION
+         ====================================================================== */
+      const LOCK_STORAGE_KEY = 'um_bio10_hb_test2_lock';
+      const TEACHER_PIN = '7046';
+      const VERIFY_SALT = 'UM10BIOHBT2_2026';
+      const TEST_TITLE = 'Class 10 Biology — Half-Book Test 2 (Ch 5, 7–10)';
+      const TOTAL_SECONDS = 25 * 60; // 25 minutes = 1500 seconds
+
+      /* ======================================================================
+         2. EXACT 50-MCQ PUNJAB SMART SYLLABUS BANK (TEST 2)
+         ====================================================================== */
+      const RAW_QUESTIONS = [
+        // --- CHAPTER 5: COORDINATION (7 Exercise + 3 Within-Chapter = 10 MCQs) ---
+        {
+          id: 1,
+          chapter: 'Ch 5',
+          source: 'Exercise',
+          page: 'Page 62',
+          question: 'Which part of the brain controls balance while riding a bicycle?',
+          options: ['Cerebellum', 'Cerebrum', 'Medulla oblongata', 'Spinal cord'],
+          correctIndex: 0,
+          explanation: 'Cerebellum in the hindbrain coordinates body balance and precise muscular movements such as riding a bicycle.'
+        },
+        {
+          id: 2,
+          chapter: 'Ch 5',
+          source: 'Exercise',
+          page: 'Page 62',
+          question: 'If a patient cannot remember things, which part of their brain may be affected?',
+          options: ['Cerebrum', 'Cerebellum', 'Medulla oblongata', 'Spinal cord'],
+          correctIndex: 0,
+          explanation: 'The temporal lobe of the cerebrum contains regions responsible for memory, learning, feelings, and hearing.'
+        },
+        {
+          id: 3,
+          chapter: 'Ch 5',
+          source: 'Exercise',
+          page: 'Page 62',
+          question: 'Why are reflex actions faster than normal actions?',
+          options: ['Brain is not involved', 'Brain processes them quickly', 'Signals move slower', 'They need thinking'],
+          correctIndex: 0,
+          explanation: 'Reflex actions are coordinated directly by the spinal cord via a reflex arc without involving conscious processing in the brain.'
+        },
+        {
+          id: 4,
+          chapter: 'Ch 5',
+          source: 'Exercise',
+          page: 'Page 62',
+          question: 'Which of these acts as exocrine as well as endocrine gland?',
+          options: ['Pancreas', 'Pituitary', 'Thyroid', 'Adrenal'],
+          correctIndex: 0,
+          explanation: 'Pancreas acts as an exocrine gland by secreting digestive enzymes via a duct and as an endocrine gland via the islets of Langerhans secreting insulin and glucagon.'
+        },
+        {
+          id: 5,
+          chapter: 'Ch 5',
+          source: 'Exercise',
+          page: 'Page 62',
+          question: 'The chemical messengers of the endocrine system are called:',
+          options: ['Hormones', 'Neurotransmitters', 'Neurons', 'Enzymes'],
+          correctIndex: 0,
+          explanation: 'Endocrine (ductless) glands secrete chemical messengers called hormones directly into the bloodstream.'
+        },
+        {
+          id: 6,
+          chapter: 'Ch 5',
+          source: 'Exercise',
+          page: 'Page 62',
+          question: 'What could happen if hormone of parathyroid gland were missing?',
+          options: ['Low calcium levels', 'High blood sugar', 'Weak muscles', 'Poor digestion'],
+          correctIndex: 0,
+          explanation: 'Parathormone transfers calcium ions from bones into blood; its deficiency causes low blood calcium levels, leading to tetany.'
+        },
+        {
+          id: 7,
+          chapter: 'Ch 5',
+          source: 'Exercise',
+          page: 'Page 62',
+          question: 'Which endocrine gland prepares the body for "fight or flight" response?',
+          options: ['Adrenal', 'Thyroid', 'Pituitary', 'Pancreas'],
+          correctIndex: 0,
+          explanation: 'The adrenal medulla secretes epinephrine (adrenaline) and norepinephrine during emergencies to trigger the "fight or flight" response.'
+        },
+        {
+          id: 8,
+          chapter: 'Ch 5',
+          source: 'Within-Chapter',
+          page: 'Page 50',
+          question: "In myelinated neurons, nerve impulses 'jump' from one gap to the next along the axon to increase conduction speed. What are these small gaps called?",
+          options: ['Nodes of Ranvier', 'Synapses', 'Ganglia', 'Ventricles'],
+          correctIndex: 0,
+          explanation: 'The myelin sheath is interrupted at intervals by small gaps called nodes of Ranvier, allowing nerve impulses to jump from node to node and travel faster.'
+        },
+        {
+          id: 9,
+          chapter: 'Ch 5',
+          source: 'Within-Chapter',
+          page: 'Page 55',
+          question: 'How many pairs of cranial nerves and spinal nerves are present in the human peripheral nervous system (PNS)?',
+          options: [
+            '12 pairs of cranial and 31 pairs of spinal nerves',
+            '31 pairs of cranial and 12 pairs of spinal nerves',
+            '10 pairs of cranial and 24 pairs of spinal nerves',
+            '12 pairs of cranial and 21 pairs of spinal nerves'
+          ],
+          correctIndex: 0,
+          explanation: 'Humans have 12 pairs of cranial nerves arising from the brain and 31 pairs of mixed spinal nerves arising from the spinal cord.'
+        },
+        {
+          id: 10,
+          chapter: 'Ch 5',
+          source: 'Within-Chapter',
+          page: 'Page 59',
+          question: 'Which hormone secreted by the thyroid gland lowers blood calcium levels by stimulating the transfer of calcium ions from blood to bone?',
+          options: ['Calcitonin', 'Parathormone', 'Thyroxine', 'Aldosterone'],
+          correctIndex: 0,
+          explanation: 'Calcitonin decreases blood calcium levels by promoting the deposition of calcium ions from blood into bone tissue.'
+        },
+
+        // --- CHAPTER 7: INHERITANCE (3 Exercise + 7 Within-Chapter = 10 MCQs) ---
+        {
+          id: 11,
+          chapter: 'Ch 7',
+          source: 'Exercise',
+          page: 'Page 83',
+          question: 'What happens during transcription?',
+          options: ['A copy of RNA is made', 'A new polypeptide is created', 'RNA is scanned by a ribosome', 'A new copy of DNA is produced'],
+          correctIndex: 0,
+          explanation: 'During transcription in the nucleus, a segment of DNA (gene) serves as a template to synthesize a complementary strand of messenger RNA (mRNA).'
+        },
+        {
+          id: 12,
+          chapter: 'Ch 7',
+          source: 'Exercise',
+          page: 'Page 83',
+          question: 'What is the role of DNA in protein synthesis?',
+          options: ['Provides the template for mRNA formation', 'Produces amino acids', 'Transports proteins', 'Stores proteins'],
+          correctIndex: 0,
+          explanation: 'DNA carries the genetic code and acts as a template during transcription to synthesize mRNA, which then guides protein synthesis at the ribosome.'
+        },
+        {
+          id: 13,
+          chapter: 'Ch 7',
+          source: 'Exercise',
+          page: 'Page 83',
+          question: 'In peas, allele for purple flower (P) is dominant over the allele for white flower (p). If a white flower (pp) is crossed with a heterozygous purple flower (Pp), what will be the ratio of offspring?',
+          options: ['50% purple & 50% white', '100% purple', '75% purple & 25% white', '100% white'],
+          correctIndex: 0,
+          explanation: 'Crossing pp × Pp produces 50% Pp (purple) and 50% pp (white) offspring.'
+        },
+        {
+          id: 14,
+          chapter: 'Ch 7',
+          source: 'Within-Chapter',
+          page: 'Page 75',
+          question: 'Which nitrogenous base is found in RNA nucleotides in place of thymine (T) of DNA?',
+          options: ['Uracil (U)', 'Adenine (A)', 'Cytosine (C)', 'Guanine (G)'],
+          correctIndex: 0,
+          explanation: 'RNA nucleotides contain ribose sugar and the nitrogenous bases adenine (A), uracil (U), cytosine (C), and guanine (G), replacing thymine (T).'
+        },
+        {
+          id: 15,
+          chapter: 'Ch 7',
+          source: 'Within-Chapter',
+          page: 'Page 75',
+          question: 'During translation, which cellular organelle attaches to mRNA and joins amino acids together to synthesize a protein?',
+          options: ['Ribosome', 'Nucleus', 'Centromere', 'Golgi apparatus'],
+          correctIndex: 0,
+          explanation: 'After mRNA moves into the cytoplasm, a ribosome attaches to it and translates the mRNA sequence by linking amino acids into a protein.'
+        },
+        {
+          id: 16,
+          chapter: 'Ch 7',
+          source: 'Within-Chapter',
+          page: 'Page 76',
+          question: 'The specific physical positions or locations of genes along a chromosome are known as:',
+          options: ['Loci (singular: locus)', 'Alleles', 'Gametes', 'Phenotypes'],
+          correctIndex: 0,
+          explanation: 'Genes are situated at specific positions on chromosomes called loci (singular: locus).'
+        },
+        {
+          id: 17,
+          chapter: 'Ch 7',
+          source: 'Within-Chapter',
+          page: 'Page 77',
+          question: "The observable physical outcome of an organism's genotype, such as being a tall or dwarf plant, is termed its:",
+          options: ['Phenotype', 'Allele', 'Locus', 'Homozygote'],
+          correctIndex: 0,
+          explanation: "Phenotype is the observable characteristic or physical expression resulting from an organism's genotype."
+        },
+        {
+          id: 18,
+          chapter: 'Ch 7',
+          source: 'Within-Chapter',
+          page: 'Page 78',
+          question: 'To perform artificial cross-pollination in garden pea flowers, Mendel first prevented self-pollination by removing which floral parts?',
+          options: ['Stamens', 'Carpels', 'Petals', 'Sepals'],
+          correctIndex: 0,
+          explanation: 'Mendel removed the stamens (pollen-producing organs) from a flower before transferring pollen from another plant onto its carpel.'
+        },
+        {
+          id: 19,
+          chapter: 'Ch 7',
+          source: 'Within-Chapter',
+          page: 'Page 80',
+          question: 'When Mendel self-pollinated heterozygous tall F1 pea plants (Tt × Tt), what was the resulting genotypic percentage in the F2 generation?',
+          options: ['25% TT, 50% Tt, and 25% tt', '50% TT and 50% tt', '75% TT and 25% tt', '100% Tt'],
+          correctIndex: 0,
+          explanation: 'Self-pollination of Tt × Tt yields 25% homozygous tall (TT), 50% heterozygous tall (Tt), and 25% homozygous short (tt).'
+        },
+        {
+          id: 20,
+          chapter: 'Ch 7',
+          source: 'Within-Chapter',
+          page: 'Page 82',
+          question: "In Mendel's dihybrid cross (RrYy × RrYy), what fraction of the F2 offspring exhibited the recessive wrinkled, green seed phenotype (rryy)?",
+          options: ['1/16', '3/16', '9/16', '1/4'],
+          correctIndex: 0,
+          explanation: 'Out of 16 F2 allele combinations in a dihybrid cross, 9/16 are round yellow, 3/16 round green, 3/16 wrinkled yellow, and 1/16 wrinkled green (rryy).'
+        },
+
+        // --- CHAPTER 8: BIOTECHNOLOGY (3 Exercise + 7 Within-Chapter = 10 MCQs) ---
+        {
+          id: 21,
+          chapter: 'Ch 8',
+          source: 'Exercise',
+          page: 'Page 94',
+          question: 'Which of these is often used as a vector in genetic engineering?',
+          options: ['Virus', 'Fungi', 'Yeast', 'Blood cell'],
+          correctIndex: 0,
+          explanation: 'Viruses that infect bacteria (bacteriophages) and bacterial plasmids are commonly used as vectors to transfer foreign genes into host cells.'
+        },
+        {
+          id: 22,
+          chapter: 'Ch 8',
+          source: 'Exercise',
+          page: 'Page 94',
+          question: 'In genetic engineering, after inserting the gene, the host cell is allowed to:',
+          options: ['Multiply and express the gene', 'Mutate randomly', 'Die naturally', 'Produce waste'],
+          correctIndex: 0,
+          explanation: 'Once recombinant DNA is introduced into a bacterium, the host cell reproduces into a colony (gene cloning) and expresses the donor gene to make the desired product.'
+        },
+        {
+          id: 23,
+          chapter: 'Ch 8',
+          source: 'Exercise',
+          page: 'Page 94',
+          question: 'Genetically modified bacteria produce the following products, except:',
+          options: ['Hepatitis B vaccine', 'Growth hormone', 'Insulin', 'Interferon'],
+          correctIndex: 0,
+          explanation: 'Insulin, human growth hormone, and interferon are produced in genetically modified bacteria, whereas the Hepatitis B vaccine is produced using genetically modified yeast cells.'
+        },
+        {
+          id: 24,
+          chapter: 'Ch 8',
+          source: 'Within-Chapter',
+          page: 'Page 88',
+          question: 'Scientists are researching gene editing to cure inherited diseases caused by abnormal genes, such as the blood disorder sickle cell anaemia and which lung disease?',
+          options: ['Cystic fibrosis', 'Tuberculosis', 'Asthma', 'Emphysema'],
+          correctIndex: 0,
+          explanation: 'Gene editing allows scientists to correct defective DNA sequences responsible for genetic disorders such as sickle cell anaemia and cystic fibrosis.'
+        },
+        {
+          id: 25,
+          chapter: 'Ch 8',
+          source: 'Within-Chapter',
+          page: 'Page 90',
+          question: 'Which anti-viral protein is produced in genetically modified bacteria to treat viral infections and boost immunity?',
+          options: ['Interferon', 'Insulin', 'Oxytocin', 'Aldosterone'],
+          correctIndex: 0,
+          explanation: 'Interferon is an anti-viral protein manufactured in genetically modified bacteria to treat viral infections and enhance immune response.'
+        },
+        {
+          id: 26,
+          chapter: 'Ch 8',
+          source: 'Within-Chapter',
+          page: 'Page 90',
+          question: "In gene therapy, genetic engineers introduce functional genes directly into a patient's cells to treat inherited blood disorders such as:",
+          options: ['Thalassaemia', 'Malaria', 'Anthrax', 'Cholera'],
+          correctIndex: 0,
+          explanation: "Gene therapy introduces healthy copies of genes into a patient's cells to treat genetic blood disorders such as thalassaemia."
+        },
+        {
+          id: 27,
+          chapter: 'Ch 8',
+          source: 'Within-Chapter',
+          page: 'Page 91',
+          question: 'In Pakistan, biotechnology researchers have successfully used tissue culture technology for the mass propagation of which high-yielding fruit crops?',
+          options: ['Mangoes and citrus', 'Apples and cherries', 'Bananas and dates', 'Grapes and peaches'],
+          correctIndex: 0,
+          explanation: 'Pakistan has advanced in applying plant tissue culture for the rapid mass propagation of high-yielding fruit crops such as mangoes and citrus.'
+        },
+        {
+          id: 28,
+          chapter: 'Ch 8',
+          source: 'Within-Chapter',
+          page: 'Page 92',
+          question: 'In environmental biotechnology, genetically modified bacteria are utilized in mining to extract valuable minerals such as:',
+          options: ['Copper and uranium', 'Gold and silver', 'Iron and zinc', 'Lead and mercury'],
+          correctIndex: 0,
+          explanation: 'Genetically modified bacteria are used in bioleaching/environmental biotechnology to extract minerals such as copper and uranium from ores.'
+        },
+        {
+          id: 29,
+          chapter: 'Ch 8',
+          source: 'Within-Chapter',
+          page: 'Page 92',
+          question: 'In marine biotechnology, an enzyme extracted from marine bacteria is commercially used to manufacture which common food sweetener?',
+          options: ['High-fructose corn syrup', 'Sucrose', 'Lactose', 'Aspartame'],
+          correctIndex: 0,
+          explanation: 'An enzyme isolated from marine bacteria is used in the food industry to produce high-fructose corn syrup.'
+        },
+        {
+          id: 30,
+          chapter: 'Ch 8',
+          source: 'Within-Chapter',
+          page: 'Page 93',
+          question: 'In industrial biotechnology, biodegradable plastic (bioplastic) is produced from fermented plant starch typically obtained from:',
+          options: ['Corn or sugarcane', 'Cotton or jute', 'Pine or eucalyptus', 'Marine sponges'],
+          correctIndex: 0,
+          explanation: 'Bioplastic is manufactured by fermenting plant starch derived from crops such as corn or sugarcane.'
+        },
+
+        // --- CHAPTER 9: DISEASES AND IMMUNITY (4 Exercise + 6 Within-Chapter = 10 MCQs) ---
+        {
+          id: 31,
+          chapter: 'Ch 9',
+          source: 'Exercise',
+          page: 'Page 104',
+          question: 'Which of the following is an example of an infectious disease?',
+          options: ['Influenza', 'Diabetes', 'Hypertension', 'Osteoporosis'],
+          correctIndex: 0,
+          explanation: 'Influenza (flu) is a communicable viral infection, whereas diabetes, hypertension, and osteoporosis are non-infectious diseases.'
+        },
+        {
+          id: 32,
+          chapter: 'Ch 9',
+          source: 'Exercise',
+          page: 'Page 104',
+          question: 'Which of the following is a vector-borne disease?',
+          options: ['Malaria', 'AIDS', 'Tuberculosis', 'Diabetes'],
+          correctIndex: 0,
+          explanation: 'Malaria is transmitted from person to person via a biological vector, the female Anopheles mosquito.'
+        },
+        {
+          id: 33,
+          chapter: 'Ch 9',
+          source: 'Exercise',
+          page: 'Page 104',
+          question: 'Skin is categorized as:',
+          options: ['Non-specific defence', 'Specific defence', 'Acquired immunity', 'Passive immunity'],
+          correctIndex: 0,
+          explanation: 'Skin forms part of the innate first line of defence, providing a non-specific physical and chemical barrier against all pathogens.'
+        },
+        {
+          id: 34,
+          chapter: 'Ch 9',
+          source: 'Exercise',
+          page: 'Page 105',
+          question: 'What triggers an allergic reaction?',
+          options: ['Allergens', 'Pathogens', 'Antigens', 'Antibodies'],
+          correctIndex: 0,
+          explanation: 'Allergies are abnormal immune responses triggered by otherwise harmless foreign substances called allergens (such as pollen, dust mites, or certain foods).'
+        },
+        {
+          id: 35,
+          chapter: 'Ch 9',
+          source: 'Within-Chapter',
+          page: 'Page 98',
+          question: 'Which zoonotic disease is caused by the bacterium Bacillus anthracis and enters humans through skin wounds, contaminated meat, or inhaled spores?',
+          options: ['Anthrax', 'Ebola', 'Bird flu', 'Dengue fever'],
+          correctIndex: 0,
+          explanation: 'Anthrax is a zoonotic bacterial disease caused by Bacillus anthracis, contracted from infected animals or contaminated animal products like wool and hides.'
+        },
+        {
+          id: 36,
+          chapter: 'Ch 9',
+          source: 'Within-Chapter',
+          page: 'Page 99',
+          question: 'Lyme disease is caused by the bacterium Borrelia burgdorferi and is transmitted to humans through the bite of which vector?',
+          options: ['Ixodes ticks', 'Anopheles mosquito', 'Aedes mosquito', 'Haemagogus mosquito'],
+          correctIndex: 0,
+          explanation: 'Lyme disease is a vector-borne bacterial infection caused by Borrelia burgdorferi and spread through Ixodes ticks.'
+        },
+        {
+          id: 37,
+          chapter: 'Ch 9',
+          source: 'Within-Chapter',
+          page: 'Page 99',
+          question: 'During an allergic reaction, the immune system responds to harmless allergens by releasing inflammatory chemicals such as:',
+          options: ['Histamine', 'Pyrogens', 'Interferon', 'Prothrombin'],
+          correctIndex: 0,
+          explanation: 'Exposure to allergens stimulates the release of inflammatory chemicals like histamine, causing symptoms across skin, airways, and blood vessels.'
+        },
+        {
+          id: 38,
+          chapter: 'Ch 9',
+          source: 'Within-Chapter',
+          page: 'Page 102',
+          question: 'Which specialized T-lymphocytes in the second line of defence detect and destroy body cells infected by pathogens as well as cancer cells?',
+          options: ['Natural killer cells', 'B-lymphocytes', 'Platelets', 'Red blood cells'],
+          correctIndex: 0,
+          explanation: 'Natural killer cells are a type of T-lymphocyte in the non-specific second line of defence that destroy virus-infected host cells and cancer cells.'
+        },
+        {
+          id: 39,
+          chapter: 'Ch 9',
+          source: 'Within-Chapter',
+          page: 'Page 102',
+          question: 'When macrophages attack invading pathogens, they release chemicals into the blood that signal the brain to raise body temperature above 37°C (fever). What are these chemicals called?',
+          options: ['Pyrogens', 'Histamines', 'Antibodies', 'Antigens'],
+          correctIndex: 0,
+          explanation: "Macrophages release pyrogens into the bloodstream, prompting the brain's temperature-regulating centre to elevate body temperature (fever) to inhibit microbial growth."
+        },
+        {
+          id: 40,
+          chapter: 'Ch 9',
+          source: 'Within-Chapter',
+          page: 'Page 103',
+          question: 'During blood clotting, which enzyme converts soluble plasma fibrinogen into insoluble fibrin strands that weave through the platelet plug?',
+          options: ['Thrombin', 'Prothrombin', 'Collagen', 'Interferon'],
+          correctIndex: 0,
+          explanation: 'Clotting factors convert prothrombin into active thrombin, which then converts soluble fibrinogen into insoluble fibrin strands to form a stable clot.'
+        },
+
+        // --- CHAPTER 10: EVOLUTION (3 Exercise + 7 Within-Chapter = 10 MCQs) ---
+        {
+          id: 41,
+          chapter: 'Ch 10',
+          source: 'Exercise',
+          page: 'Page 115',
+          question: 'Which characteristic in whales supports that their ancestors lived on land?',
+          options: ['Pelvic bones', 'Big body', 'Fins', 'Stream-lined body'],
+          correctIndex: 0,
+          explanation: 'Modern whales possess small, non-functional pelvic bones embedded inside their bodies—vestigial structures inherited from four-legged land-dwelling ancestors.'
+        },
+        {
+          id: 42,
+          chapter: 'Ch 10',
+          source: 'Exercise',
+          page: 'Page 116',
+          question: 'Which of these is a vestigial structure?',
+          options: ['Human ear muscles', 'Wings of sparrow', 'Beak of duck', 'Tail of cat'],
+          correctIndex: 0,
+          explanation: 'Ear muscles in humans are largely non-functional vestigial structures that were functional in ancestral mammals for moving ears toward sounds.'
+        },
+        {
+          id: 43,
+          chapter: 'Ch 10',
+          source: 'Exercise',
+          page: 'Page 116',
+          question: 'Human appendix is a vestigial organ because it:',
+          options: ['Is no longer useful for digestion', 'Has a major digestive function', 'Is part of the immune system', 'Helps in absorbing nutrients'],
+          correctIndex: 0,
+          explanation: 'The human appendix is a small tube attached to the cecum that no longer performs a major digestive role, though it was functional in herbivorous ancestors.'
+        },
+        {
+          id: 44,
+          chapter: 'Ch 10',
+          source: 'Within-Chapter',
+          page: 'Page 109',
+          question: 'In Darwin\'s theory of evolution by natural selection, what does the term "fittest" in "Survival of the Fittest" specifically mean?',
+          options: ['Best suited to the environment', 'Physically largest and strongest', 'Fastest runner in the predator', 'Longest lifespan'],
+          correctIndex: 0,
+          explanation: 'In evolutionary terms, "fittest" refers to individuals possessing variations best suited to survive and reproduce in their specific environment, not necessarily the strongest.'
+        },
+        {
+          id: 45,
+          chapter: 'Ch 10',
+          source: 'Within-Chapter',
+          page: 'Page 110',
+          question: 'During the Industrial Revolution in England, why did dark-coloured peppered moths become more common than light-coloured moths?',
+          options: [
+            'They blended with soot-darkened tree bark and escaped bird predation',
+            'Pollution turned light moths into dark moths directly',
+            'Dark moths ate more tree bark than light moths',
+            'Birds preferred eating dark-coloured moths'
+          ],
+          correctIndex: 0,
+          explanation: 'Industrial soot darkened tree bark, allowing dark-coloured moths to camouflage better against predatory birds, survive, and pass on their dark-colour trait.'
+        },
+        {
+          id: 46,
+          chapter: 'Ch 10',
+          source: 'Within-Chapter',
+          page: 'Page 111',
+          question: 'Why are cultivated bananas sterile and unable to reproduce sexually, requiring propagation as clones from plant cuttings?',
+          options: [
+            'They are triploid with three sets of chromosomes due to mutations',
+            'They lack DNA in their reproductive cells',
+            'They only undergo self-pollination',
+            'They have zero chromosomes'
+          ],
+          correctIndex: 0,
+          explanation: 'Many cultivated bananas carry chromosomal mutations making them triploid (three sets of chromosomes), rendering them sterile so they are propagated as clones via cuttings.'
+        },
+        {
+          id: 47,
+          chapter: 'Ch 10',
+          source: 'Within-Chapter',
+          page: 'Page 112',
+          question: 'Which source of genetic variation occurs when individuals migrate from one population to another and introduce new alleles through interbreeding?',
+          options: ['Gene flow (migration)', 'Random pairing of gametes', 'Spontaneous mutation', 'Selective breeding'],
+          correctIndex: 0,
+          explanation: 'Gene flow happens when migrating individuals or pollen introduce new genes into another population, increasing genetic variation.'
+        },
+        {
+          id: 48,
+          chapter: 'Ch 10',
+          source: 'Within-Chapter',
+          page: 'Page 112',
+          question: 'According to the vertebrate fossil record studied in palaeontology, what is the correct evolutionary sequence of vertebrate classes from earliest to latest?',
+          options: [
+            'Fishes → Amphibians → Reptiles → Birds and Mammals',
+            'Amphibians → Fishes → Reptiles → Mammals and Birds',
+            'Reptiles → Fishes → Amphibians → Birds and Mammals',
+            'Fishes → Reptiles → Amphibians → Birds and Mammals'
+          ],
+          correctIndex: 0,
+          explanation: 'The fossil record demonstrates that fishes were the earliest vertebrates, followed sequentially by amphibians, reptiles, and finally birds and mammals.'
+        },
+        {
+          id: 49,
+          chapter: 'Ch 10',
+          source: 'Within-Chapter',
+          page: 'Page 113',
+          question: 'Organs that perform the same function in different species but have different basic internal structures, such as the wings of bats, birds, and insects, are called:',
+          options: ['Analogous organs', 'Homologous organs', 'Vestigial organs', 'Rudimentary organs'],
+          correctIndex: 0,
+          explanation: 'Analogous organs (e.g., wings of bats, birds, and insects) share the same function (flight) but evolved independently with different anatomical structures.'
+        },
+        {
+          id: 50,
+          chapter: 'Ch 10',
+          source: 'Within-Chapter',
+          page: 'Page 114',
+          question: 'In selective breeding, selectively bred animal groups are called breeds, whereas selectively bred plant varieties are known as:',
+          options: ['Cultivars', 'Hybrids', 'Clones', 'Mutants'],
+          correctIndex: 0,
+          explanation: 'Humans selectively breed animals into distinct breeds and plants into improved varieties known as cultivars (such as wheat, rice, potato, and apple cultivars).'
+        }
+      ];
+
+      /* ======================================================================
+         3. APPLICATION STATE
+         ====================================================================== */
+      const state = {
+        studentName: '',
+        rollSection: '',
+        questions: [],
+        currentIndex: 0,
+        answers: {},
+        remainingSeconds: TOTAL_SECONDS,
+        timerInterval: null,
+        isSubmitted: false,
+        activeReviewFilter: 'all',
+        lastWhatsAppMessage: ''
+      };
+
+      /* ======================================================================
+         4. DETERMINISTIC FNV-1a VERIFICATION ENGINE (SALT: UM10BIOHBT2_2026)
+         ====================================================================== */
+      function normalizeField(str) {
+        return String(str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      }
+
+      function computeVerificationCode(name, rollSection, score) {
+        const canonical = [
+          VERIFY_SALT,
+          normalizeField(name),
+          normalizeField(rollSection),
+          String(Number(score)),
+          '50'
+        ].join('|');
+
+        let hash = 0x811c9dc5;
+        for (let i = 0; i < canonical.length; i++) {
+          hash ^= canonical.charCodeAt(i);
+          hash = Math.imul(hash, 0x01000193);
+        }
+        const hex = (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+        return 'T2-' + hex.slice(0, 6);
+      }
+
+      /* ======================================================================
+         5. FISHER-YATES SHUFFLE FOR QUESTIONS & OPTIONS
+         ====================================================================== */
+      function fisherYatesShuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function prepareRandomizedExam() {
+        const shuffledQuestions = fisherYatesShuffle(RAW_QUESTIONS);
+        return shuffledQuestions.map((q) => {
+          const correctText = q.options[q.correctIndex];
+          const shuffledOptions = fisherYatesShuffle(q.options);
+          const newCorrectIndex = shuffledOptions.indexOf(correctText);
+          return {
+            ...q,
+            shuffledOptions,
+            correctText,
+            shuffledCorrectIndex: newCorrectIndex
+          };
+        });
+      }
+
+      /* ======================================================================
+         6. DOM REFERENCES
+         ====================================================================== */
+      const homeScreen = document.getElementById('homeScreen');
+      const examScreen = document.getElementById('examScreen');
+      const resultScreen = document.getElementById('resultScreen');
+
+      const deviceLockBox = document.getElementById('deviceLockBox');
+      const deviceLockDetails = document.getElementById('deviceLockDetails');
+      const homeErrorAlert = document.getElementById('homeErrorAlert');
+      const startTestForm = document.getElementById('startTestForm');
+      const studentNameInput = document.getElementById('studentNameInput');
+      const rollSectionInput = document.getElementById('rollSectionInput');
+      const startTestBtn = document.getElementById('startTestBtn');
+
+      // Teacher Verifier Accordion Elements
+      const verifierToggleBtn = document.getElementById('verifierToggleBtn');
+      const verifierToggleLabel = document.getElementById('verifierToggleLabel');
+      const verifierPanel = document.getElementById('verifierPanel');
+      const teacherPinInput = document.getElementById('teacherPinInput');
+      const verStudentName = document.getElementById('verStudentName');
+      const verRollSection = document.getElementById('verRollSection');
+      const verScore = document.getElementById('verScore');
+      const verCodeInput = document.getElementById('verCodeInput');
+      const verifyAuthBtn = document.getElementById('verifyAuthBtn');
+      const verifyResultBanner = document.getElementById('verifyResultBanner');
+      const resetLockBtn = document.getElementById('resetLockBtn');
+      const resetLockBanner = document.getElementById('resetLockBanner');
+
+      // Exam Elements
+      const qCounterBadge = document.getElementById('qCounterBadge');
+      const answeredBadge = document.getElementById('answeredBadge');
+      const paletteToggleBtn = document.getElementById('paletteToggleBtn');
+      const paletteDrawer = document.getElementById('paletteDrawer');
+      const paletteGrid = document.getElementById('paletteGrid');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerText = document.getElementById('timerText');
+      const qChapterPill = document.getElementById('qChapterPill');
+      const qSubTag = document.getElementById('qSubTag');
+      const qTextDisplay = document.getElementById('qTextDisplay');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const prevQBtn = document.getElementById('prevQBtn');
+      const nextQBtn = document.getElementById('nextQBtn');
+      const openSubmitModalBtn = document.getElementById('openSubmitModalBtn');
+
+      // Modal Elements
+      const submitConfirmModal = document.getElementById('submitConfirmModal');
+      const modalAnsweredCount = document.getElementById('modalAnsweredCount');
+      const modalUnansweredCount = document.getElementById('modalUnansweredCount');
+      const cancelSubmitBtn = document.getElementById('cancelSubmitBtn');
+      const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+      // Result Elements
+      const gradeBadge = document.getElementById('gradeBadge');
+      const scoreHero = document.getElementById('scoreHero');
+      const scorePercentSub = document.getElementById('scorePercentSub');
+      const resStudentName = document.getElementById('resStudentName');
+      const resRollSection = document.getElementById('resRollSection');
+      const resTimeTaken = document.getElementById('resTimeTaken');
+      const resBreakdownSummary = document.getElementById('resBreakdownSummary');
+      const resVerificationCode = document.getElementById('resVerificationCode');
+      const chapterBreakdownGrid = document.getElementById('chapterBreakdownGrid');
+      const whatsappShareLink = document.getElementById('whatsappShareLink');
+      const copyResultBtn = document.getElementById('copyResultBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+      const reviewListContainer = document.getElementById('reviewListContainer');
+      const tabAll = document.getElementById('tabAll');
+      const tabWrong = document.getElementById('tabWrong');
+      const tabUnanswered = document.getElementById('tabUnanswered');
+
+      /* ======================================================================
+         7. DEVICE ATTEMPT LOCK MANAGEMENT
+         ====================================================================== */
+      function checkDeviceLock() {
+        try {
+          const raw = localStorage.getItem(LOCK_STORAGE_KEY);
+          if (!raw) {
+            deviceLockBox.classList.add('hidden');
+            studentNameInput.disabled = false;
+            rollSectionInput.disabled = false;
+            startTestBtn.disabled = false;
+            return false;
+          }
+
+          const lock = JSON.parse(raw);
+          deviceLockDetails.innerHTML =
+            '<strong>Student:</strong> ' + escapeHtml(lock.name) +
+            ' &bull; <strong>Roll/Sec:</strong> ' + escapeHtml(lock.roll) + '<br>' +
+            '<strong>Score:</strong> ' + escapeHtml(String(lock.score)) + ' / 50' +
+            ' (' + escapeHtml(String(lock.percentage)) + '%) &bull; ' +
+            '<strong>Code:</strong> <code>' + escapeHtml(lock.code) + '</code><br>' +
+            '<em>Ask Teacher Usama Mustansar to unlock via Teacher Result Verifier below.</em>';
+
+          deviceLockBox.classList.remove('hidden');
+          studentNameInput.disabled = true;
+          rollSectionInput.disabled = true;
+          startTestBtn.disabled = true;
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      /* ======================================================================
+         8. TEACHER RESULT VERIFIER & DEVICE UNLOCK LOGIC
+         ====================================================================== */
+      verifierToggleBtn.addEventListener('click', function () {
+        const isHidden = verifierPanel.classList.contains('hidden');
+        if (isHidden) {
+          verifierPanel.classList.remove('hidden');
+          verifierToggleBtn.setAttribute('aria-expanded', 'true');
+          verifierToggleLabel.innerHTML = 'Teacher Result Verifier &#9652;';
+        } else {
+          verifierPanel.classList.add('hidden');
+          verifierToggleBtn.setAttribute('aria-expanded', 'false');
+          verifierToggleLabel.innerHTML = 'Teacher Result Verifier &#9662;';
+        }
+      });
+
+      verifyAuthBtn.addEventListener('click', function () {
+        const pin = teacherPinInput.value.trim();
+        if (pin !== TEACHER_PIN) {
+          showVerifyBanner(false, 'Invalid Teacher PIN. Enter PIN 7046 to verify results.');
+          return;
+        }
+
+        const name = verStudentName.value.trim();
+        const roll = verRollSection.value.trim();
+        const scoreVal = verScore.value.trim();
+        const codeVal = verCodeInput.value.trim().toUpperCase();
+
+        if (!name || !roll || scoreVal === '' || !codeVal) {
+          showVerifyBanner(false, 'Please fill in Student Name, Roll/Section, Score, and Verification Code.');
+          return;
+        }
+
+        const numScore = Number(scoreVal);
+        if (isNaN(numScore) || numScore < 0 || numScore > 50 || !Number.isInteger(numScore)) {
+          showVerifyBanner(false, 'Score must be an integer between 0 and 50.');
+          return;
+        }
+
+        const expectedCode = computeVerificationCode(name, roll, numScore);
+        if (codeVal === expectedCode) {
+          const pct = ((numScore / 50) * 100).toFixed(1);
+          showVerifyBanner(
+            true,
+            'AUTHENTIC RESULT VERIFIED — Code ' + expectedCode + ' matches ' +
+            name + ' (' + roll + ') with Score ' + numScore + '/50 (' + pct + '%).'
+          );
+        } else {
+          showVerifyBanner(
+            false,
+            'TAMPERED / INVALID CODE — Verification code does not match the student details and score.'
+          );
+        }
+      });
+
+      function showVerifyBanner(isValid, message) {
+        verifyResultBanner.className = 'inline-alert ' + (isValid ? 'success' : 'error');
+        verifyResultBanner.textContent = message;
+        verifyResultBanner.classList.remove('hidden');
+      }
+
+      resetLockBtn.addEventListener('click', function () {
+        const pin = teacherPinInput.value.trim();
+        if (pin !== TEACHER_PIN) {
+          resetLockBanner.className = 'inline-alert error';
+          resetLockBanner.textContent = 'Enter valid Teacher PIN (7046) above before resetting device lock.';
+          resetLockBanner.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          localStorage.removeItem(LOCK_STORAGE_KEY);
+        } catch (err) {}
+
+        checkDeviceLock();
+        resetLockBanner.className = 'inline-alert success';
+        resetLockBanner.textContent = 'Device attempt lock cleared! Another student can now start Test 2.';
+        resetLockBanner.classList.remove('hidden');
+      });
+
+      /* ======================================================================
+         9. EXAM START & LIVE COUNTDOWN TIMER
+         ====================================================================== */
+      startTestForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (checkDeviceLock()) return;
+
+        const nameVal = studentNameInput.value.trim();
+        const rollVal = rollSectionInput.value.trim();
+
+        if (!nameVal || !rollVal) {
+          homeErrorAlert.textContent = 'Please enter both Student Full Name and Roll Number / Section to start.';
+          homeErrorAlert.classList.remove('hidden');
+          return;
+        }
+
+        homeErrorAlert.classList.add('hidden');
+        state.studentName = nameVal;
+        state.rollSection = rollVal;
+        state.questions = prepareRandomizedExam();
+        state.currentIndex = 0;
+        state.answers = {};
+        state.remainingSeconds = TOTAL_SECONDS;
+        state.isSubmitted = false;
+
+        homeScreen.classList.add('hidden');
+        resultScreen.classList.add('hidden');
+        examScreen.classList.remove('hidden');
+
+        buildPaletteGrid();
+        renderCurrentQuestion();
+        startCountdownTimer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function startCountdownTimer() {
+        updateTimerUI();
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+        }
+        state.timerInterval = setInterval(function () {
+          state.remainingSeconds--;
+          if (state.remainingSeconds <= 0) {
+            state.remainingSeconds = 0;
+            updateTimerUI();
+            clearInterval(state.timerInterval);
+            finalizeAndSubmitExam(true);
+            return;
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        const mins = Math.floor(state.remainingSeconds / 60);
+        const secs = state.remainingSeconds % 60;
+        timerText.textContent =
+          String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+
+        timerDisplay.classList.remove('warning', 'critical');
+        if (state.remainingSeconds <= 60) {
+          timerDisplay.classList.add('critical');
+        } else if (state.remainingSeconds <= 300) {
+          timerDisplay.classList.add('warning');
+        }
+      }
+
+      /* ======================================================================
+         10. QUESTION RENDERING & 1–50 PALETTE NAVIGATION
+         ====================================================================== */
+      function buildPaletteGrid() {
+        paletteGrid.innerHTML = '';
+        for (let i = 0; i < state.questions.length; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pal-btn';
+          btn.textContent = String(i + 1);
+          btn.addEventListener('click', function () {
+            state.currentIndex = i;
+            renderCurrentQuestion();
+          });
+          paletteGrid.appendChild(btn);
+        }
+      }
+
+      function updatePaletteStates() {
+        const buttons = paletteGrid.querySelectorAll('.pal-btn');
+        buttons.forEach((btn, idx) => {
+          btn.classList.toggle('answered', state.answers[idx] !== undefined);
+          btn.classList.toggle('current', idx === state.currentIndex);
+        });
+      }
+
+      paletteToggleBtn.addEventListener('click', function () {
+        const isHidden = paletteDrawer.classList.contains('hidden');
+        paletteDrawer.classList.toggle('hidden');
+        paletteToggleBtn.innerHTML = isHidden ? '1–50 Palette &#9652;' : '1–50 Palette &#9662;';
+      });
+
+      function renderCurrentQuestion() {
+        const idx = state.currentIndex;
+        const q = state.questions[idx];
+        const total = state.questions.length;
+        const answeredCount = Object.keys(state.answers).length;
+
+        qCounterBadge.textContent = 'Question ' + (idx + 1) + ' of ' + total;
+        answeredBadge.textContent = 'Answered: ' + answeredCount + ' / ' + total;
+        qChapterPill.textContent = q.chapter + ' • ' + q.source;
+        qSubTag.textContent = 'Question ' + (idx + 1) + ' of ' + total;
+        qTextDisplay.textContent = (idx + 1) + '. ' + q.question;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        optionsContainer.innerHTML = '';
+
+        q.shuffledOptions.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (state.answers[idx] === optIdx ? ' selected' : '');
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'option-letter';
+          letterSpan.textContent = letters[optIdx];
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+
+          btn.addEventListener('click', function () {
+            state.answers[idx] = optIdx;
+            renderCurrentQuestion();
+          });
+
+          optionsContainer.appendChild(btn);
+        });
+
+        prevQBtn.disabled = idx === 0;
+        nextQBtn.disabled = idx === total - 1;
+        updatePaletteStates();
+      }
+
+      prevQBtn.addEventListener('click', function () {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderCurrentQuestion();
+        }
+      });
+
+      nextQBtn.addEventListener('click', function () {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderCurrentQuestion();
+        }
+      });
+
+      /* ======================================================================
+         11. SUBMISSION CONFIRMATION MODAL & GRADING ENGINE
+         ====================================================================== */
+      openSubmitModalBtn.addEventListener('click', function () {
+        const answered = Object.keys(state.answers).length;
+        const unanswered = state.questions.length - answered;
+        modalAnsweredCount.textContent = String(answered);
+        modalUnansweredCount.textContent = String(unanswered);
+        submitConfirmModal.classList.remove('hidden');
+      });
+
+      cancelSubmitBtn.addEventListener('click', function () {
+        submitConfirmModal.classList.add('hidden');
+      });
+
+      confirmSubmitBtn.addEventListener('click', function () {
+        submitConfirmModal.classList.add('hidden');
+        finalizeAndSubmitExam(false);
+      });
+
+      function formatDuration(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return mins + 'm ' + String(secs).padStart(2, '0') + 's';
+      }
+
+      function computeGradeInfo(pct) {
+        if (pct >= 85) return { label: 'DISTINCTION • EXCELLENT', bg: '#ecfdf5', color: '#065f46', border: '#a7f3d0' };
+        if (pct >= 70) return { label: 'FIRST DIVISION • VERY GOOD', bg: '#eff6ff', color: '#1e40af', border: '#bfdbfe' };
+        if (pct >= 50) return { label: 'PASS • GOOD EFFORT', bg: '#eef2ff', color: '#3730a3', border: '#c7d2fe' };
+        if (pct >= 40) return { label: 'PASS • KEEP PRACTICING', bg: '#fffbeb', color: '#92400e', border: '#fde68a' };
+        return { label: 'NEEDS IMPROVEMENT', bg: '#fef2f2', color: '#991b1b', border: '#fecaca' };
+      }
+
+      function finalizeAndSubmitExam(isAutoTimeout) {
+        if (state.isSubmitted) return;
+        state.isSubmitted = true;
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+        }
+
+        const elapsedSeconds = isAutoTimeout
+          ? TOTAL_SECONDS
+          : Math.min(TOTAL_SECONDS, Math.max(1, TOTAL_SECONDS - state.remainingSeconds));
+        const timeTakenStr = formatDuration(elapsedSeconds);
+
+        let score = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+
+        const chapterStats = {
+          'Ch 5': { correct: 0, total: 0 },
+          'Ch 7': { correct: 0, total: 0 },
+          'Ch 8': { correct: 0, total: 0 },
+          'Ch 9': { correct: 0, total: 0 },
+          'Ch 10': { correct: 0, total: 0 }
+        };
+
+        state.questions.forEach((q, idx) => {
+          chapterStats[q.chapter].total++;
+          const userOptIdx = state.answers[idx];
+          if (userOptIdx === undefined) {
+            unansweredCount++;
+          } else if (userOptIdx === q.shuffledCorrectIndex) {
+            score++;
+            chapterStats[q.chapter].correct++;
+          } else {
+            wrongCount++;
+          }
+        });
+
+        const total = state.questions.length;
+        const pctStr = ((score / total) * 100).toFixed(1);
+        const gradeInfo = computeGradeInfo(parseFloat(pctStr));
+        const verificationCode = computeVerificationCode(state.studentName, state.rollSection, score);
+
+        try {
+          localStorage.setItem(
+            LOCK_STORAGE_KEY,
+            JSON.stringify({
+              name: state.studentName,
+              roll: state.rollSection,
+              score: score,
+              total: total,
+              percentage: pctStr,
+              timeTaken: timeTakenStr,
+              code: verificationCode,
+              submittedAt: new Date().toISOString()
+            })
+          );
+        } catch (err) {}
+
+        gradeBadge.textContent = gradeInfo.label;
+        gradeBadge.style.background = gradeInfo.bg;
+        gradeBadge.style.color = gradeInfo.color;
+        gradeBadge.style.border = '1px solid ' + gradeInfo.border;
+
+        scoreHero.textContent = score + ' / ' + total;
+        scorePercentSub.textContent =
+          pctStr + '% • ' + (isAutoTimeout ? 'Time Expired (Auto-Submitted)' : 'Submitted Successfully');
+
+        resStudentName.textContent = state.studentName;
+        resRollSection.textContent = state.rollSection;
+        resTimeTaken.textContent = timeTakenStr;
+        resBreakdownSummary.textContent = score + ' Right, ' + wrongCount + ' Wrong, ' + unansweredCount + ' Blank';
+        resVerificationCode.textContent = verificationCode;
+
+        chapterBreakdownGrid.innerHTML = '';
+        Object.keys(chapterStats).forEach((chKey) => {
+          const item = chapterStats[chKey];
+          const tile = document.createElement('div');
+          tile.className = 'chap-tile';
+          tile.innerHTML =
+            '<div class="chap-name">' + escapeHtml(chKey) + '</div>' +
+            '<div class="chap-score">' + item.correct + ' / ' + item.total + '</div>';
+          chapterBreakdownGrid.appendChild(tile);
+        });
+
+        const waText = [
+          '*' + TEST_TITLE + '*',
+          'Teacher: Usama Mustansar',
+          '------------------------',
+          'Student Name: ' + state.studentName,
+          'Roll / Section: ' + state.rollSection,
+          'Score: ' + score + ' / ' + total,
+          'Percentage: ' + pctStr + '%',
+          'Time Taken: ' + timeTakenStr,
+          'Verification Code: ' + verificationCode
+        ].join('\n');
+
+        state.lastWhatsAppMessage = waText;
+        whatsappShareLink.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
+
+        tabAll.textContent = 'All (' + total + ')';
+        tabWrong.textContent = 'Wrong (' + wrongCount + ')';
+        tabUnanswered.textContent = 'Unanswered (' + unansweredCount + ')';
+
+        state.activeReviewFilter = 'all';
+        renderReviewList();
+
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ======================================================================
+         12. CLIPBOARD COPY & ANSWER REVIEW FILTER TABS
+         ====================================================================== */
+      copyResultBtn.addEventListener('click', function () {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = state.lastWhatsAppMessage;
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          copyFeedback.classList.remove('hidden');
+          setTimeout(() => copyFeedback.classList.add('hidden'), 3000);
+        } catch (err) {}
+        document.body.removeChild(tempArea);
+      });
+
+      [tabAll, tabWrong, tabUnanswered].forEach((tabBtn) => {
+        tabBtn.addEventListener('click', function () {
+          [tabAll, tabWrong, tabUnanswered].forEach((t) => t.classList.remove('active'));
+          tabBtn.classList.add('active');
+          state.activeReviewFilter = tabBtn.dataset.filter;
+          renderReviewList();
+        });
+      });
+
+      function renderReviewList() {
+        reviewListContainer.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        let renderedCount = 0;
+
+        state.questions.forEach((q, idx) => {
+          const userOptIdx = state.answers[idx];
+          const isUnanswered = userOptIdx === undefined;
+          const isCorrect = !isUnanswered && userOptIdx === q.shuffledCorrectIndex;
+          const isWrong = !isUnanswered && !isCorrect;
+
+          if (state.activeReviewFilter === 'wrong' && !isWrong) return;
+          if (state.activeReviewFilter === 'unanswered' && !isUnanswered) return;
+
+          renderedCount++;
+
+          const itemDiv = document.createElement('div');
+          itemDiv.className = 'review-item';
+
+          let badgeClass = 'correct';
+          let badgeText = '✓ Correct';
+          if (isWrong) {
+            badgeClass = 'wrong';
+            badgeText = '✕ Wrong';
+          } else if (isUnanswered) {
+            badgeClass = 'unanswered';
+            badgeText = '• Unanswered';
+          }
+
+          let userSelectionHtml = '';
+          if (isWrong) {
+            userSelectionHtml =
+              '<div class="review-ans-row user-wrong">Your Answer: (' +
+              letters[userOptIdx] + ') ' + escapeHtml(q.shuffledOptions[userOptIdx]) +
+              '</div>';
+          } else if (isUnanswered) {
+            userSelectionHtml =
+              '<div class="review-ans-row" style="background:#fffbeb; color:#92400e; border:1px solid #fde68a;">Your Answer: Not Attempted</div>';
+          }
+
+          itemDiv.innerHTML =
+            '<div class="review-item-top">' +
+              '<span class="chapter-pill">' + escapeHtml(q.chapter) + ' &bull; ' + escapeHtml(q.source) + ' &bull; ' + escapeHtml(q.page) + '</span>' +
+              '<span class="status-badge ' + badgeClass + '">' + badgeText + '</span>' +
+            '</div>' +
+            '<div class="review-q">Q' + (idx + 1) + '. ' + escapeHtml(q.question) + '</div>' +
+            userSelectionHtml +
+            '<div class="review-ans-row right-ans">Correct Answer: (' +
+              letters[q.shuffledCorrectIndex] + ') ' + escapeHtml(q.correctText) +
+            '</div>' +
+            '<div class="review-exp"><strong>Explanation (' + escapeHtml(q.page) + '):</strong> ' + escapeHtml(q.explanation) + '</div>';
+
+          reviewListContainer.appendChild(itemDiv);
+        });
+
+        if (renderedCount === 0) {
+          const emptyMsg = document.createElement('div');
+          emptyMsg.className = 'review-item';
+          emptyMsg.style.textAlign = 'center';
+          emptyMsg.style.color = '#64748b';
+          emptyMsg.style.fontWeight = '600';
+          emptyMsg.textContent = 'No questions found in this filter category.';
+          reviewListContainer.appendChild(emptyMsg);
+        }
+      }
+
+      /* ======================================================================
+         13. HTML ESCAPING & BOOTSTRAP
+         ====================================================================== */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      checkDeviceLock();
+    })();
+  </script>
+</body>
+</html>
