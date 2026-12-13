@@ -1,0 +1,327 @@
+<!-- ... existing code ... -->
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-btn: 0 6px 18px rgba(67, 56, 202, 0.25);
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+<!-- ... existing code ... -->
+    .home-card {
+      width: 100%;
+      max-width: 460px;
+      margin: 18px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow-card);
+    }
+<!-- ... existing code ... -->
+      <!-- Active Exam Right Controls (Timer + 1-50 Palette Toggle) -->
+      <div id="headerExamControls" class="header-exam-controls hidden">
+        <button type="button" id="paletteToggleBtn" class="header-palette-btn">1–50 Palette &#9662;</button>
+        <div id="timerDisplay" class="header-timer-pill" aria-live="polite">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="timerText">30:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+<!-- ... existing code ... -->
+        <h1 class="card-heading">Chapter 1: States of Matter and Phase Changes</h1>
+        <p class="teacher-subtitle">Teacher: Usama Mustansar</p>
+
+        <div class="meta-strip">
+          <span class="meta-chip">50 MCQs &bull; 30 Minutes &bull; Single Attempt</span>
+        </div>
+
+        <hr class="divider" />
+<!-- ... existing code ... -->
+          <button type="submit" id="startTestBtn" class="btn-primary">Start Quiz &rarr;</button>
+        </form>
+<!-- ... existing code ... -->
+  <!-- ========================================================================
+       SUBMISSION CONFIRMATION MODAL
+       ======================================================================== -->
+  <div id="submitConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<!-- ... existing code ... -->
+      /* ======================================================================
+         1. CONSTANTS & CONFIGURATION
+         ====================================================================== */
+      const LOCK_STORAGE_KEY = 'um_chem9_ch1_lock';
+      const TEACHER_PIN = '7046';
+      const VERIFY_SALT = 'UM9CHEMCH1_2026';
+      const TOTAL_SECONDS = 30 * 60; // 30 minutes = 1800 seconds
+
+      /* ======================================================================
+         2. COMPLETE 50-MCQ QUESTION BANK (10 EXERCISE + 40 WITHIN-CHAPTER)
+         ====================================================================== */
+      const RAW_QUESTIONS = [
+        // --- PART A: ALL 10 EXERCISE MCQs (Pages 14–15) ---
+        {
+          id: 1,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(i) • Page 14',
+          question: 'Matter is present in neon signs in the state of:',
+          options: ['Plasma', 'Supercritical fluid', 'Gas', 'Liquid crystal'],
+          correctIndex: 0,
+          explanation: 'Neon signs, fluorescent tubes, lightning, and welding arcs contain ionized gas in the plasma state.'
+        },
+        {
+          id: 2,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(ii) • Page 14',
+          question: 'Hazardous effects of shopping bags are studied in:',
+          options: ['Environmental Chemistry', 'Geochemistry', 'Inorganic Chemistry', 'Analytical Chemistry'],
+          correctIndex: 0,
+          explanation: 'Environmental chemistry studies chemical species, pollution causes, effects, and solutions in air, soil, and water.'
+        },
+        {
+          id: 3,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(iii) • Page 14',
+          question: 'The man-made polymer is:',
+          options: ['Polystyrene', 'Starch', 'Protein', 'Cellulose'],
+          correctIndex: 0,
+          explanation: 'Starch, proteins, and cellulose are naturally occurring biological polymers, whereas polystyrene is a synthetic (man-made) polymer.'
+        },
+        {
+          id: 4,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(iv) • Page 14',
+          question: 'The crystals of which substance has rhombic shape?',
+          options: ['Sulphur', 'Brass', 'Graphite', 'Bronze'],
+          correctIndex: 0,
+          explanation: 'Element sulphur exists in two crystalline allotropic forms: rhombic sulphur and monoclinic sulphur.'
+        },
+        {
+          id: 5,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(v) • Page 14',
+          question: 'Which liquid among the following is a colloidal solution?',
+          options: ['Milk', 'Slaked lime used for white wash', 'Vinegar solution', 'Mixture of AgCl in water'],
+          correctIndex: 0,
+          explanation: 'Milk is a colloidal dispersion whose particles do not settle on standing and pass through filter paper, unlike suspensions (slaked lime, AgCl in water) or true solutions (vinegar).'
+        },
+        {
+          id: 6,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(vi) • Page 14',
+          question: 'Which of the following is a heterogeneous mixture?',
+          options: ['Concrete mixture', 'A solution of calcium hydroxide in water', 'A solution of potassium nitrate in water', 'Hot chocolate'],
+          correctIndex: 0,
+          explanation: 'Concrete has non-uniform composition with distinct visible components, making it a heterogeneous mixture.'
+        },
+        {
+          id: 7,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(vii) • Page 14',
+          question: 'A state of matter whose properties are between those of liquids and crystalline solids:',
+          options: ['Liquid crystal', 'Supercritical fluid', 'Plasma', 'Dark matter'],
+          correctIndex: 0,
+          explanation: 'Liquid crystals exhibit intermediate properties between conventional liquids and crystalline solids and are used in digital displays.'
+        },
+        {
+          id: 8,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(viii) • Page 14',
+          question: 'When the tiny visible particles of a substance are dispersed through a medium, the mixture is named as:',
+          options: ['Suspension', 'True solution', 'Colloid', 'Saturated solution'],
+          correctIndex: 0,
+          explanation: 'In a suspension, insoluble solute particles remain large enough to be seen with the naked eye and settle down on standing.'
+        },
+        {
+          id: 9,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(ix) • Page 15',
+          question: 'A solution of KClO3 has a solubility of about 13.2g per 100 cm³ at 40°C. How its solubility will be affected, if you decrease the temperature?',
+          options: [
+            'The solubility will decrease',
+            'The solubility will increase',
+            'The solubility will remain the same',
+            'The solubility will first increase with temperature and then it will decrease'
+          ],
+          correctIndex: 0,
+          explanation: 'According to the solubility curve (Fig 1.6), KClO3 solubility rises steeply with temperature; therefore, cooling decreases its solubility.'
+        },
+        {
+          id: 10,
+          category: 'Exercise',
+          tag: '[Exercise] Q1(x) • Page 15',
+          question: 'You are studying the rate of hydrolysis of starch under different conditions of temperature. In which branch of chemistry this topic will fall?',
+          options: ['Physical Chemistry', 'Organic Chemistry', 'Analytical Chemistry', 'Biochemistry'],
+          correctIndex: 0,
+          explanation: 'Physical chemistry investigates reaction rates and the effect of physical conditions such as temperature on chemical reactions.'
+        },
+
+        // --- PART B: 40 WITHIN-CHAPTER MCQs (Sections 1.1 – 1.8, Pages 1–13) ---
+<!-- ... existing code ... -->
+      function checkDeviceLock() {
+        try {
+          const raw = localStorage.getItem(LOCK_STORAGE_KEY);
+          if (!raw) {
+            deviceLockBox.classList.add('hidden');
+            studentNameInput.disabled = false;
+            rollSectionInput.disabled = false;
+            startTestBtn.disabled = false;
+            return false;
+          }
+
+          const lock = JSON.parse(raw);
+          let summaryHtml =
+            '<strong>Student:</strong> ' + escapeHtml(lock.name) +
+            ' &bull; <strong>Roll/Sec:</strong> ' + escapeHtml(lock.roll) + '<br>';
+
+          if (lock.status === 'submitted') {
+            summaryHtml +=
+              '<strong>Score:</strong> ' + escapeHtml(String(lock.score)) + ' / 50' +
+              ' (' + escapeHtml(String(lock.percentage)) + '%) &bull; ' +
+              '<strong>Code:</strong> <code>' + escapeHtml(lock.code) + '</code><br>' +
+              '<div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">' +
+                '<button type="button" id="viewLockedReceiptBtn" style="padding:7px 12px; border-radius:9px; border:none; background:#16a34a; color:#ffffff; font-size:12px; font-weight:700; cursor:pointer;">View Result &amp; Share on WhatsApp</button>' +
+              '</div>';
+          } else {
+            summaryHtml +=
+              '<strong>Status:</strong> Attempt already started/locked on this browser.<br>';
+          }
+
+          summaryHtml += '<div style="margin-top:6px;"><em>Teacher Unlock (PIN): Open Teacher Result Verifier below and click Reset Device Attempt Lock.</em></div>';
+
+          deviceLockDetails.innerHTML = summaryHtml;
+          deviceLockBox.classList.remove('hidden');
+          studentNameInput.disabled = true;
+          rollSectionInput.disabled = true;
+          startTestBtn.disabled = true;
+
+          const receiptBtn = document.getElementById('viewLockedReceiptBtn');
+          if (receiptBtn && lock.status === 'submitted') {
+            receiptBtn.addEventListener('click', function () {
+              restoreSubmittedReceipt(lock);
+            });
+          }
+
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function restoreSubmittedReceipt(lock) {
+        state.studentName = lock.name;
+        state.rollSection = lock.roll;
+        state.isSubmitted = true;
+
+        const total = 50;
+        const score = Number(lock.score) || 0;
+        const pctStr = lock.percentage || ((score / total) * 100).toFixed(1);
+        const timeTakenStr = lock.timeTaken || '00:00 / 30:00';
+        const verificationCode = lock.code || computeVerificationCode(state.studentName, state.rollSection, score);
+        const gradeInfo = computeGradeInfo(parseFloat(pctStr));
+
+        gradeBadge.textContent = gradeInfo.label;
+        gradeBadge.style.background = gradeInfo.bg;
+        gradeBadge.style.color = gradeInfo.color;
+        gradeBadge.style.border = '1px solid ' + gradeInfo.border;
+
+        scoreHero.textContent = score + ' / ' + total;
+        scorePercentSub.textContent = pctStr + '% • Recorded Attempt';
+
+        resStudentName.textContent = state.studentName;
+        resRollSection.textContent = state.rollSection;
+        resTimeTaken.textContent = timeTakenStr;
+        resBreakdownSummary.textContent =
+          lock.breakdownSummary || (score + ' Right out of 50');
+        resVerificationCode.textContent = verificationCode;
+
+        sectionBreakdownGrid.innerHTML = '';
+        if (lock.sectionStats) {
+          Object.keys(lock.sectionStats).forEach((secKey) => {
+            const item = lock.sectionStats[secKey];
+            const tile = document.createElement('div');
+            tile.className = 'sec-tile';
+            tile.innerHTML =
+              '<div class="sec-name">' + escapeHtml(secKey) + '</div>' +
+              '<div class="sec-score">' + item.correct + ' / ' + item.total + '</div>';
+            sectionBreakdownGrid.appendChild(tile);
+          });
+        }
+
+        const waText = [
+          'Pre-9th / Class 9 Chemistry - Ch 1 Test Result',
+          'Teacher: Usama Mustansar',
+          'Student: ' + state.studentName,
+          'Roll/Section: ' + state.rollSection,
+          'Score: ' + score + '/50 (' + pctStr + '%)',
+          'Time Taken: ' + timeTakenStr,
+          'Verification Code: ' + verificationCode
+        ].join('\n');
+
+        state.lastWhatsAppMessage = waText;
+        whatsappShareLink.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
+
+        if (Array.isArray(lock.savedQuestions) && lock.savedQuestions.length > 0) {
+          state.questions = lock.savedQuestions;
+          state.answers = lock.savedAnswers || {};
+          tabAll.textContent = 'All (' + total + ')';
+          tabWrong.textContent = 'Wrong (' + (lock.wrongCount || 0) + ')';
+          tabUnanswered.textContent = 'Unanswered (' + (lock.unansweredCount || 0) + ')';
+          state.activeReviewFilter = 'all';
+          renderReviewList();
+        } else {
+          reviewListContainer.innerHTML =
+            '<div class="review-item" style="text-align:center; color:#64748b; font-weight:600;">Detailed question log was recorded on submission.</div>';
+        }
+
+        homeScreen.classList.add('hidden');
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+<!-- ... existing code ... -->
+      paletteToggleBtn.addEventListener('click', function () {
+        const isHidden = paletteDrawer.classList.contains('hidden');
+        paletteDrawer.classList.toggle('hidden');
+        paletteToggleBtn.innerHTML = isHidden ? '1–50 Palette &#9652;' : '1–50 Palette &#9662;';
+      });
+<!-- ... existing code ... -->
+      function formatDuration(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0') + ' / 30:00';
+      }
+<!-- ... existing code ... -->
+        // Update device lock with final submission record
+        try {
+          localStorage.setItem(
+            LOCK_STORAGE_KEY,
+            JSON.stringify({
+              status: 'submitted',
+              name: state.studentName,
+              roll: state.rollSection,
+              score: score,
+              total: total,
+              percentage: pctStr,
+              timeTaken: timeTakenStr,
+              breakdownSummary: score + ' Right, ' + wrongCount + ' Wrong, ' + unansweredCount + ' Blank',
+              wrongCount: wrongCount,
+              unansweredCount: unansweredCount,
+              sectionStats: sectionStats,
+              savedQuestions: state.questions,
+              savedAnswers: state.answers,
+              code: verificationCode,
+              submittedAt: new Date().toISOString()
+            })
+          );
+        } catch (err) {}
+<!-- ... existing code ... -->
+        const waText = [
+          'Pre-9th / Class 9 Chemistry - Ch 1 Test Result',
+          'Teacher: Usama Mustansar',
+          'Student: ' + state.studentName,
+          'Roll/Section: ' + state.rollSection,
+          'Score: ' + score + '/50 (' + pctStr + '%)',
+          'Time Taken: ' + timeTakenStr,
+          'Verification Code: ' + verificationCode
+        ].join('\n');
+<!-- ... existing code ... -->
