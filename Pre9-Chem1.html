@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-9th / Class 9 Chemistry — Chapter 1 Test | Teacher: Usama Mustansar</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-page: #f3f5f9;
+      --bg-card: #ffffff;
+      --border-subtle: #e2e8f0;
+      --border-input: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-indigo: #3730a3;
+      --accent-blue: #2563eb;
+      --accent-teal: #0f766e;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-btn: 0 6px 18px rgba(67, 56, 202, 0.25);
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. STICKY TOP GRADIENT HEADER BAR
+       ========================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #3730a3 0%, #1d4ed8 55%, #0f766e 100%);
+      padding: 12px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .top-header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-icon-box {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .header-text-block {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-micro-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-main-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       3. HOME SCREEN CARD & FORMS
+       ========================================================================== */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 16px 40px;
+    }
+
+    .home-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .home-card {
+      width: 100%;
+      max-width: 460px;
+      margin: 28px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pill-badge-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-input);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent-blue);
+      background: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    .card-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    .teacher-subtitle {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2563eb;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .meta-strip {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .meta-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f1f5f9;
+      padding: 5px 12px;
+      border-radius: 9px;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border-subtle);
+      margin: 20px 0;
+    }
+
+    .divider-compact {
+      border: 0;
+      border-top: 1px solid var(--border-subtle);
+      margin: 18px 0 14px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-label span {
+      color: #dc2626;
+    }
+
+    .form-input {
+      width: 100%;
+      border-radius: 12px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border-input);
+      font-size: 15px;
+      color: var(--text-primary);
+      background: #ffffff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .form-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-input:disabled {
+      background: #f8fafc;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .inline-alert {
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .inline-alert.error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .inline-alert.success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .inline-alert.lock {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .lock-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #991b1b;
+    }
+
+    .lock-details {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #78350f;
+    }
+
+    .lock-code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid #fcd34d;
+      font-weight: 700;
+    }
+
+    .btn-locked-receipt {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-locked-receipt:hover {
+      background: #15803d;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(90deg, #4338ca, #2563eb);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ==========================================================================
+       4. TEACHER RESULT VERIFIER ACCORDION
+       ========================================================================== */
+    .btn-verifier-toggle {
+      width: 100%;
+      border: 1.5px solid var(--border-input);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-verifier-toggle:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .verifier-panel {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      animation: fadeSlideDown 0.18s ease-out;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .verifier-field {
+      margin-bottom: 10px;
+    }
+
+    .verifier-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .verifier-field .form-input {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      border-radius: 10px;
+    }
+
+    .verifier-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-small {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-small-teal {
+      background: var(--accent-teal);
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .btn-small-teal:hover {
+      background: #0d9488;
+    }
+
+    .btn-small-danger {
+      background: #ffffff;
+      color: #b91c1c;
+      border: 1.5px solid #fecaca;
+      margin-top: 10px;
+    }
+
+    .btn-small-danger:hover {
+      background: #fef2f2;
+    }
+
+    /* ==========================================================================
+       5. EXAM SCREEN: TOP STICKY BAR, 1-50 PALETTE & QUESTION CARD
+       ========================================================================== */
+    .exam-container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .exam-sticky-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .exam-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--text-primary);
+    }
+
+    .stat-pill.answered {
+      background: #eff6ff;
+      color: var(--accent-blue);
+    }
+
+    .exam-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-palette-toggle {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .btn-palette-toggle:hover {
+      background: #f8fafc;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #eef2ff;
+      color: var(--accent-indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    .timer-pill.warning {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      animation: pulseAlert 1s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .palette-drawer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .palette-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .palette-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 11.5px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .palette-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .pal-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-input);
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .pal-btn.answered {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .pal-btn.current {
+      outline: 2.5px solid var(--accent-blue);
+      outline-offset: 1px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .q-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .source-pill.exercise {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .q-number-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .q-text {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.48;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent-blue);
+      background: #f8fafc;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent-blue);
+      background: #eff6ff;
+      color: #1e3a8a;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .exam-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-nav {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+      min-width: 104px;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-nav.next {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .btn-submit-exam {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      background: linear-gradient(90deg, #0f766e 0%, #059669 100%);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+    }
+
+    /* ==========================================================================
+       6. MODAL OVERLAY (CONFIRM SUBMIT)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .modal-stat-box {
+      padding: 10px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .modal-stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .modal-stat-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       7. POST-SUBMISSION RESULT & ANSWER REVIEW SUITE
+       ========================================================================== */
+    .result-container {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .result-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .score-hero {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .score-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-top: 6px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    @media (min-width: 560px) {
+      .info-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .info-tile {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .info-tile-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .info-tile-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .verify-code-box {
+      background: #eef2ff;
+      border: 1.5px dashed #818cf8;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .verify-code-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3730a3;
+    }
+
+    .verify-code-value {
+      font-size: 17px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #1e1b4b;
+      letter-spacing: 0.04em;
+    }
+
+    .section-breakdown-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .sec-tile {
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .sec-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-indigo);
+    }
+
+    .sec-score {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    .action-buttons-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .action-buttons-row {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.24);
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-copy-result {
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy-result:hover {
+      background: #f8fafc;
+    }
+
+    .review-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .review-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-input);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #ffffff;
+    }
+
+    .review-item {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .review-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .status-badge.correct {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-badge.wrong {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .status-badge.unanswered {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .review-q {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .review-ans-row {
+      font-size: 13.5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .review-ans-row.user-wrong {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .review-ans-row.right-ans {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .review-ans-row.unattempted {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .review-exp {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent-teal);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .empty-review-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       STICKY TOP GRADIENT HEADER BAR
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="header-brand">
+        <div class="header-icon-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"></path>
+            <path d="M10 3v6.5a2 2 0 0 1-.4 1.2L5 17a3 3 0 0 0 2.4 4.8h9.2A3 3 0 0 0 19 17l-4.6-6.3a2 2 0 0 1-.4-1.2V3"></path>
+            <path d="M7.5 15h9"></path>
+          </svg>
+        </div>
+        <div class="header-text-block">
+          <div class="header-micro-label">PRE-9TH / CLASS 9 • CHEMISTRY • TEACHER: USAMA MUSTANSAR</div>
+          <div class="header-main-title">Chapter 1: States of Matter and Phase Changes</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <!-- ======================================================================
+         SCREEN 1: HOME SCREEN (MINIMALIST CENTERED CARD)
+         ====================================================================== -->
+    <section id="homeScreen" class="home-wrapper">
+      <div class="home-card">
+        <div class="pill-badge-wrap">
+          <span class="pill-badge">PRE-9TH / CLASS 9 • CHEMISTRY</span>
+        </div>
+
+        <h1 class="card-heading">Chapter 1: States of Matter and Phase Changes</h1>
+        <p class="teacher-subtitle">Teacher: Usama Mustansar</p>
+
+        <div class="meta-strip">
+          <span class="meta-chip">50 MCQs &bull; 30 Minutes &bull; Single Attempt</span>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Single-Attempt Browser Lock Notice -->
+        <div id="deviceLockBox" class="inline-alert lock hidden" role="alert">
+          <div class="lock-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Device Locked — Chapter 1 Attempt Recorded</span>
+          </div>
+          <div id="deviceLockDetails" class="lock-details"></div>
+        </div>
+
+        <!-- Validation Error Alert -->
+        <div id="homeErrorAlert" class="inline-alert error hidden" role="alert"></div>
+
+        <form id="startTestForm" novalidate>
+          <div class="form-group">
+            <label for="studentNameInput" class="form-label">Student Full Name <span>*</span></label>
+            <input
+              type="text"
+              id="studentNameInput"
+              class="form-input"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="rollSectionInput" class="form-label">Roll Number / Section <span>*</span></label>
+            <input
+              type="text"
+              id="rollSectionInput"
+              class="form-input"
+              placeholder="e.g. 14 / Section A"
+              required
+            />
+          </div>
+
+          <button type="submit" id="startTestBtn" class="btn-primary">Start Quiz &rarr;</button>
+        </form>
+
+        <hr class="divider-compact" />
+
+        <!-- Expandable Teacher Result Verifier Accordion -->
+        <button type="button" id="verifierToggleBtn" class="btn-verifier-toggle" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span id="verifierToggleLabel">Teacher Result Verifier &#9662;</span>
+        </button>
+
+        <div id="verifierPanel" class="verifier-panel hidden">
+          <div class="verifier-field">
+            <label for="teacherPinInput">Teacher PIN *</label>
+            <input
+              type="password"
+              id="teacherPinInput"
+              class="form-input"
+              placeholder="Enter 4-digit Teacher PIN"
+              inputmode="numeric"
+              maxlength="8"
+            />
+          </div>
+
+          <div class="verifier-field">
+            <label for="verStudentName">Student Full Name</label>
+            <input type="text" id="verStudentName" class="form-input" placeholder="e.g. Ali Raza" />
+          </div>
+
+          <div class="verifier-grid-2">
+            <div class="verifier-field">
+              <label for="verRollSection">Roll / Section</label>
+              <input type="text" id="verRollSection" class="form-input" placeholder="e.g. 14 / Sec A" />
+            </div>
+            <div class="verifier-field">
+              <label for="verScore">Score (out of 50)</label>
+              <input type="number" id="verScore" class="form-input" placeholder="0–50" min="0" max="50" />
+            </div>
+          </div>
+
+          <div class="verifier-field">
+            <label for="verCodeInput">Verification Code</label>
+            <input type="text" id="verCodeInput" class="form-input" placeholder="e.g. C1-A1B2C3" maxlength="12" />
+          </div>
+
+          <button type="button" id="verifyAuthBtn" class="btn-small btn-small-teal">Verify Result Authenticity</button>
+          <div id="verifyResultBanner" class="inline-alert hidden" style="margin-top:10px; margin-bottom:0;"></div>
+
+          <button type="button" id="resetLockBtn" class="btn-small btn-small-danger">Reset Device Attempt Lock</button>
+          <div id="resetLockBanner" class="inline-alert hidden" style="margin-top:10px; margin-bottom:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: TIMED BOARD-EXAM ENGINE (30 MINUTES, 50 MCQs)
+         ====================================================================== -->
+    <section id="examScreen" class="exam-container hidden">
+      <div class="exam-sticky-bar">
+        <div class="exam-stats">
+          <span id="qCounterBadge" class="stat-pill">Question 1 of 50</span>
+          <span id="answeredBadge" class="stat-pill answered">Answered: 0/50</span>
+        </div>
+
+        <div class="exam-right-controls">
+          <button type="button" id="paletteToggleBtn" class="btn-palette-toggle">1–50 Palette &#9662;</button>
+          <div id="timerDisplay" class="timer-pill" aria-live="polite">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="timerText">30:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible 1–50 Palette Drawer -->
+      <div id="paletteDrawer" class="palette-drawer hidden">
+        <div class="palette-header">
+          <span>Question Navigation Palette (1–50)</span>
+          <div class="palette-legend">
+            <span><i class="legend-dot" style="background:#3730a3;"></i>Answered</span>
+            <span><i class="legend-dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></i>Unanswered</span>
+          </div>
+        </div>
+        <div id="paletteGrid" class="palette-grid"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card">
+        <div class="q-meta-row">
+          <span id="qSourcePill" class="source-pill">Exercise</span>
+          <span id="qSubTag" class="q-number-tag">Question 1 of 50</span>
+        </div>
+
+        <div id="qTextDisplay" class="q-text"></div>
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div class="exam-nav-bar">
+          <button type="button" id="prevQBtn" class="btn-nav">&larr; Previous</button>
+          <button type="button" id="openSubmitModalBtn" class="btn-submit-exam">Submit Test</button>
+          <button type="button" id="nextQBtn" class="btn-nav next">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: POST-SUBMISSION RESULT & ANSWER REVIEW SUITE
+         ====================================================================== -->
+    <section id="resultScreen" class="result-container hidden">
+      <div class="result-card">
+        <div class="result-header">
+          <span id="gradeBadge" class="grade-badge">DISTINCTION</span>
+          <div id="scoreHero" class="score-hero">0 / 50</div>
+          <div id="scorePercentSub" class="score-sub">0.0% • Completed</div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-tile">
+            <div class="info-tile-label">Student Name</div>
+            <div id="resStudentName" class="info-tile-value">—</div>
+          </div>
+          <div class="info-tile">
+            <div class="info-tile-label">Roll / Section</div>
+            <div id="resRollSection" class="info-tile-value">—</div>
+          </div>
+          <div class="info-tile">
+            <div class="info-tile-label">Time Taken</div>
+            <div id="resTimeTaken" class="info-tile-value">—</div>
+          </div>
+          <div class="info-tile">
+            <div class="info-tile-label">Attempt Breakdown</div>
+            <div id="resBreakdownSummary" class="info-tile-value">—</div>
+          </div>
+        </div>
+
+        <div class="verify-code-box">
+          <div>
+            <div class="verify-code-label">OFFICIAL VERIFICATION CODE</div>
+            <div style="font-size:11.5px; color:#4f46e5;">Share this result on WhatsApp for teacher verification</div>
+          </div>
+          <div id="resVerificationCode" class="verify-code-value">C1-000000</div>
+        </div>
+
+        <div class="section-breakdown-title">Section-Wise Performance Breakdown</div>
+        <div id="sectionBreakdownGrid" class="section-grid"></div>
+
+        <div class="action-buttons-row">
+          <a id="whatsappShareLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Share Result on WhatsApp</span>
+          </a>
+          <button type="button" id="copyResultBtn" class="btn-copy-result">Copy Result Text</button>
+        </div>
+        <div id="copyFeedback" class="inline-alert success hidden" style="margin-top:10px; margin-bottom:0;">Result report copied to clipboard!</div>
+      </div>
+
+      <!-- Answer Review Section -->
+      <div class="review-header-bar">
+        <h2 class="review-title">Answer Review &amp; Textbook Explanations</h2>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="all" id="tabAll">All (50)</button>
+          <button type="button" class="filter-tab" data-filter="wrong" id="tabWrong">Wrong (0)</button>
+          <button type="button" class="filter-tab" data-filter="unanswered" id="tabUnanswered">Unanswered (0)</button>
+        </div>
+      </div>
+
+      <div id="reviewListContainer"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SUBMISSION CONFIRMATION MODAL
+       ======================================================================== -->
+  <div id="submitConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle" class="modal-title">Submit Chapter 1 Chemistry Test?</h3>
+      <p class="modal-body">Once submitted, your attempt will be locked on this device and your official verification code will be generated.</p>
+      <div class="modal-stats">
+        <div class="modal-stat-box">
+          <div id="modalAnsweredCount" class="modal-stat-val" style="color:#1d4ed8;">0</div>
+          <div class="modal-stat-lbl">Answered</div>
+        </div>
+        <div class="modal-stat-box">
+          <div id="modalUnansweredCount" class="modal-stat-val" style="color:#b45309;">50</div>
+          <div class="modal-stat-lbl">Unanswered</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelSubmitBtn" style="border:1.5px solid #cbd5e1; background:#ffffff; color:#0f172a;">Continue Test</button>
+        <button type="button" id="confirmSubmitBtn" style="border:none; background:#059669; color:#ffffff;">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CONSTANTS & CONFIGURATION
+         ====================================================================== */
+      const LOCK_STORAGE_KEY = 'um_chem9_ch1_lock';
+      const TEACHER_PIN = '7046';
+      const VERIFY_SALT = 'UM9CHEMCH1_2026';
+      const TOTAL_SECONDS = 30 * 60; // 30 minutes = 1800 seconds
+
+      /* ======================================================================
+         2. SAFE STORAGE HELPERS (SANDBOX-SAFE)
+         ====================================================================== */
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function safeRemoveStorage(key) {
+        try {
+          window.localStorage.removeItem(key);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      /* ======================================================================
+         3. COMPLETE 50-MCQ QUESTION BANK (10 EXERCISE + 40 WITHIN-CHAPTER)
+         ====================================================================== */
+      const RAW_QUESTIONS = [
+        // --- PART A: ALL 10 EXERCISE MCQs (Pages 14–15) ---
+        {
+          id: 1,
+          category: 'Exercise',
+          tag: 'Exercise • Page 14 (Q1-i)',
+          question: 'Matter is present in neon signs in the state of:',
+          options: ['Plasma', 'Supercritical fluid', 'Gas', 'Liquid crystal'],
+          correctIndex: 0,
+          explanation: 'Neon signs, fluorescent tubes, lightning, and welding arcs contain ionized gas in the plasma state.'
+        },
+        {
+          id: 2,
+          category: 'Exercise',
+          tag: 'Exercise • Page 14 (Q1-ii)',
+          question: 'Hazardous effects of shopping bags are studied in:',
+          options: ['Environmental Chemistry', 'Geochemistry', 'Inorganic Chemistry', 'Analytical Chemistry'],
+          correctIndex: 0,
+          explanation: 'Environmental chemistry studies chemical pollutants, their sources, effects, and solutions in air, soil, and water.'
+        },
+        {
+          id: 3,
+          category: 'Exercise',
+          tag: 'Exercise • Page 14 (Q1-iii)',
+          question: 'The man-made polymer is:',
+          options: ['Polystyrene', 'Starch', 'Protein', 'Cellulose'],
+          correctIndex: 0,
+          explanation: 'Starch, proteins, and cellulose are naturally occurring polymers, whereas polystyrene is a synthetic (man-made) polymer.'
+        },
+        {
+          id: 4,
+          category: 'Exercise',
+          tag: 'Exercise • Page 14 (Q1-iv)',
+          question: 'The crystals of which substance has rhombic shape?',
+          options: ['Sulphur', 'Brass', 'Graphite', 'Bronze'],
+          correctIndex: 0,
+          explanation: 'Element sulphur exists in two crystalline allotropic forms: rhombic sulphur (more stable) and monoclinic sulphur.'
+        },
+        {
+          id: 5,
+          category: 'Exercise',
+          tag: 'Exercise • Page 14 (Q1-v)',
+          question: 'Which liquid among the following is a colloidal solution?',
+          options: ['Milk', 'Slaked lime used for white wash', 'Vinegar solution', 'Mixture of AgCl in water'],
+          correctIndex: 0,
+          explanation: 'Milk is a colloidal solution in which dispersed particles do not settle down and pass through filter paper.'
+        },
+        {
+          id: 6,
+          category: 'Exercise',
+          tag: 'Exercise • Page 14 (Q1-vi)',
+          question: 'Which of the following is a heterogeneous mixture?',
+          options: ['Concrete mixture', 'A solution of calcium hydroxide in water', 'A solution of potassium nitrate in water', 'Hot chocolate'],
+          correctIndex: 0,
+          explanation: 'Concrete has non-uniform composition with visibly distinct components, making it a heterogeneous mixture.'
+        },
+        {
+          id: 7,
+          category: 'Exercise',
+          tag: 'Exercise • Page 14 (Q1-vii)',
+          question: 'A state of matter whose properties are between those of liquids and crystalline solids:',
+          options: ['Liquid crystal', 'Supercritical fluid', 'Plasma', 'Dark matter'],
+          correctIndex: 0,
+          explanation: 'Liquid crystals exhibit intermediate properties between conventional liquids and crystalline solids and are used in displays.'
+        },
+        {
+          id: 8,
+          category: 'Exercise',
+          tag: 'Exercise • Page 14 (Q1-viii)',
+          question: 'When the tiny visible particles of a substance are dispersed through a medium, the mixture is named as:',
+          options: ['Suspension', 'True solution', 'Colloid', 'Saturated solution'],
+          correctIndex: 0,
+          explanation: 'In a suspension, insoluble solute particles are large enough to be seen by the naked eye and settle down on standing.'
+        },
+        {
+          id: 9,
+          category: 'Exercise',
+          tag: 'Exercise • Page 15 (Q1-ix)',
+          question: 'A solution of KClO3 has a solubility of about 13.2g per 100 cm³ at 40°C. How its solubility will be affected, if you decrease the temperature?',
+          options: [
+            'The solubility will decrease',
+            'The solubility will increase',
+            'The solubility will remain the same',
+            'The solubility will first increase with temperature and then it will decrease'
+          ],
+          correctIndex: 0,
+          explanation: 'According to the solubility curve, the solubility of KClO3 rises with temperature; therefore, decreasing temperature reduces its solubility.'
+        },
+        {
+          id: 10,
+          category: 'Exercise',
+          tag: 'Exercise • Page 15 (Q1-x)',
+          question: 'You are studying the rate of hydrolysis of starch under different conditions of temperature. In which branch of chemistry this topic will fall?',
+          options: ['Physical Chemistry', 'Organic Chemistry', 'Analytical Chemistry', 'Biochemistry'],
+          correctIndex: 0,
+          explanation: 'Physical chemistry investigates reaction rates and the effect of physical factors like temperature on chemical reactions.'
+        },
+
+        // --- PART B: 40 WITHIN-CHAPTER MCQs (Pages 1–13) ---
+        {
+          id: 11,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 2 (Sec 1.1)',
+          question: 'Which branch of chemistry investigates how substances behave at atomic and molecular levels and predicts reaction rates?',
+          options: ['Physical Chemistry', 'Inorganic Chemistry', 'Geochemistry', 'Medicinal Chemistry'],
+          correctIndex: 0,
+          explanation: 'Physical chemistry studies atomic/molecular behavior and optimizes reaction rates for industrial processes.'
+        },
+        {
+          id: 12,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 2 (Sec 1.1)',
+          question: 'The study of elements and compounds containing little or no carbon, such as metals, salts, acids, and bases, is called:',
+          options: ['Inorganic Chemistry', 'Organic Chemistry', 'Polymer Chemistry', 'Biochemistry'],
+          correctIndex: 0,
+          explanation: 'Inorganic chemistry deals with elements and compounds containing little or no carbon, including metals, salts, acids, and bases.'
+        },
+        {
+          id: 13,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 2 (Sec 1.1)',
+          question: 'Organic chemistry deals with hydrocarbons and their derivatives OTHER than simple carbon salts such as:',
+          options: [
+            'Carbonates, bicarbonates, oxides, and carbides',
+            'Alcohols, esters, and carboxylic acids',
+            'Carbohydrates, proteins, and lipids',
+            'Alkanes, alkenes, and alkynes'
+          ],
+          correctIndex: 0,
+          explanation: 'Simple carbon compounds like carbonates, bicarbonates, oxides, and carbides are excluded from organic chemistry and studied in inorganic chemistry.'
+        },
+        {
+          id: 14,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 3 (Sec 1.1)',
+          question: 'Which branch of chemistry involves separation, identification, and determination of the concentration of components in a sample using sophisticated instruments?',
+          options: ['Analytical Chemistry', 'Nuclear Chemistry', 'Astrochemistry', 'Polymer Chemistry'],
+          correctIndex: 0,
+          explanation: 'Analytical chemistry focuses on separating, identifying, and measuring the concentration of sample components using modern instruments.'
+        },
+        {
+          id: 15,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 3 (Sec 1.1)',
+          question: 'Which branch of chemistry deals with chemical substances and vital processes occurring in living organisms such as proteins and nucleic acids?',
+          options: ['Biochemistry', 'Geochemistry', 'Inorganic Chemistry', 'Nuclear Chemistry'],
+          correctIndex: 0,
+          explanation: 'Biochemistry studies the chemistry of living organisms and biomolecules such as proteins, carbohydrates, lipids, and nucleic acids.'
+        },
+        {
+          id: 16,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 3 (Sec 1.1)',
+          question: 'Radioactivity, nuclear processes, and transformations occurring inside the nucleus of an atom are studied in:',
+          options: ['Nuclear Chemistry', 'Physical Chemistry', 'Astrochemistry', 'Environmental Chemistry'],
+          correctIndex: 0,
+          explanation: 'Nuclear chemistry deals with reactions taking place inside atomic nuclei, including radioactivity and nuclear transformations.'
+        },
+        {
+          id: 17,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 3 (Sec 1.1)',
+          question: 'Which branch of chemistry focuses on large macromolecules formed by linking together repeating building blocks?',
+          options: ['Polymer Chemistry', 'Medicinal Chemistry', 'Geochemistry', 'Analytical Chemistry'],
+          correctIndex: 0,
+          explanation: 'Polymer chemistry studies the synthesis, structure, and properties of polymers and macromolecules.'
+        },
+        {
+          id: 18,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 3 (Sec 1.1)',
+          question: 'The study of the chemical composition of the Earth, its minerals, and geochemical mapping belongs to:',
+          options: ['Geochemistry', 'Astrochemistry', 'Biochemistry', 'Nuclear Chemistry'],
+          correctIndex: 0,
+          explanation: 'Geochemistry investigates the chemical composition of Earth, its rocks, and mineral resources.'
+        },
+        {
+          id: 19,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 4 (Sec 1.1)',
+          question: 'Which branch of chemistry focuses on designing, synthesizing, delivering, and studying the metabolism of drugs in the human body?',
+          options: ['Medicinal Chemistry', 'Polymer Chemistry', 'Geochemistry', 'Astrochemistry'],
+          correctIndex: 0,
+          explanation: 'Medicinal chemistry covers the discovery, design, synthesis, delivery, and metabolism of pharmaceutical drugs.'
+        },
+        {
+          id: 20,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 4 (Sec 1.1)',
+          question: 'The study of the abundance and reactions of atoms, molecules, and ions in space and interstellar space is known as:',
+          options: ['Astrochemistry', 'Nuclear Chemistry', 'Geochemistry', 'Environmental Chemistry'],
+          correctIndex: 0,
+          explanation: 'Astrochemistry examines atoms, molecules, and ions in space and interstellar space and their interaction with radiation.'
+        },
+        {
+          id: 21,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 4 (Sec 1.1)',
+          question: 'A geothermal heat pump uses underground water to heat buildings in winter and cool them in:',
+          options: ['Summer', 'Autumn', 'Spring', 'Monsoon only'],
+          correctIndex: 0,
+          explanation: 'Geothermal heat pumps circulate underground water to warm buildings during winter and cool them during summer.'
+        },
+        {
+          id: 22,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 4 (Sec 1.2)',
+          question: 'Anything other than energy that carries weight (mass) and occupies volume (space) is called:',
+          options: ['Matter', 'Radiation', 'Plasma light', 'Vacuum'],
+          correctIndex: 0,
+          explanation: 'Matter is defined as anything other than energy that has mass/weight and occupies volume.'
+        },
+        {
+          id: 23,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 5 (Sec 1.2)',
+          question: 'Why are gases easily compressible and of very low density?',
+          options: [
+            'Their molecules are widely apart with very weak intermolecular forces',
+            'Their particles are tightly packed in fixed positions',
+            'They possess extremely strong ionic bonds',
+            'Their particles only vibrate about mean positions'
+          ],
+          correctIndex: 0,
+          explanation: 'Gas molecules have large empty spaces between them and very weak intermolecular attractions, giving low density and high compressibility.'
+        },
+        {
+          id: 24,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 5 (Sec 1.2)',
+          question: 'Which state of matter does NOT require any container to be stored because it has a definite shape and fixed volume?',
+          options: ['Solid', 'Liquid', 'Gas', 'Plasma'],
+          correctIndex: 0,
+          explanation: 'Solids have a definite shape and fixed volume due to tightly packed particles, so they do not need a container.'
+        },
+        {
+          id: 25,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 5 (Sec 1.2)',
+          question: 'Plasma is best described as a partially ionized gas containing high-kinetic-energy:',
+          options: ['Electrons, ions, and photons', 'Neutral atoms only', 'Solid crystal lattices', 'Unionized macromolecules'],
+          correctIndex: 0,
+          explanation: 'Plasma is composed of particles with very high kinetic energy and acts as a partially ionized gas of electrons, ions, and photons.'
+        },
+        {
+          id: 26,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 5 (Sec 1.2)',
+          question: 'Which intermediate state of matter is highly compressed and shows properties of both gases and liquids (e.g., supercritical CO2)?',
+          options: ['Supercritical fluid', 'Bose-Einstein condensate', 'Liquid crystal', 'Quantum spin liquid'],
+          correctIndex: 0,
+          explanation: 'Supercritical fluids exist at the borderline of liquid and gas and exhibit properties of both phases.'
+        },
+        {
+          id: 27,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 6 (Sec 1.2)',
+          question: 'Liquid crystals are widely used in:',
+          options: [
+            'Computer monitors, clocks, watches, and navigation displays',
+            'Welding arcs and lightning rods',
+            'Nuclear reactors and particle accelerators',
+            'Cutting and drilling diamond tools'
+          ],
+          correctIndex: 0,
+          explanation: 'Liquid crystals are used in display devices including computer monitors, clocks, watches, and navigation systems.'
+        },
+        {
+          id: 28,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 6 (Sec 1.2)',
+          question: 'Graphene is an example of a two-dimensional crystal consisting of a single layer of carbon atoms arranged in a:',
+          options: ['Hexagonal pattern', 'Cubic lattice', 'Pentagonal ring only', 'Tetrahedral chain'],
+          correctIndex: 0,
+          explanation: 'Graphene is a single-atom-thick 2D sheet of carbon atoms arranged in a hexagonal honeycomb pattern.'
+        },
+        {
+          id: 29,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 6 (Sec 1.2)',
+          question: 'Which of the following is classified as an exotic state of matter not commonly encountered in everyday life?',
+          options: ['Bose-Einstein condensate', 'Liquid crystal', 'Supercritical fluid', 'Plasma'],
+          correctIndex: 0,
+          explanation: 'Exotic states of matter include Bose-Einstein condensate, dark matter, nuclear matter, and quantum spin liquid.'
+        },
+        {
+          id: 30,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 6 (Sec 1.3)',
+          question: 'Most of the elements found in the world exist in which physical state?',
+          options: ['Solid', 'Liquid', 'Gas', 'Plasma'],
+          correctIndex: 0,
+          explanation: 'Most known elements exist in the solid state at room temperature, whereas liquid and gaseous elements are relatively few.'
+        },
+        {
+          id: 31,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 7 (Sec 1.3)',
+          question: 'Which element was the first artificial element created by scientists in the laboratory?',
+          options: ['Technetium', 'Uranium', 'Gold', 'Silicon'],
+          correctIndex: 0,
+          explanation: 'Technetium was the first synthetic element created artificially by scientists in a laboratory.'
+        },
+        {
+          id: 32,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 6 (Sec 1.3)',
+          question: 'A pure substance made up of two or more different elements chemically combined in a fixed ratio is called a:',
+          options: ['Compound', 'Element', 'Homogeneous mixture', 'Heterogeneous mixture'],
+          correctIndex: 0,
+          explanation: 'A compound is a pure substance formed when two or more different elements combine chemically in a fixed ratio.'
+        },
+        {
+          id: 33,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 9 (Sec 1.5)',
+          question: 'In pure water (H2O), hydrogen and oxygen are always combined in a fixed ratio by weight of:',
+          options: ['1 : 8', '2 : 1', '1 : 16', '8 : 1'],
+          correctIndex: 0,
+          explanation: 'In water (H2O), hydrogen and oxygen combine in a fixed ratio of 2:16, which simplifies to 1:8 by weight.'
+        },
+        {
+          id: 34,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 10 (Sec 1.5)',
+          question: 'Which of the following is an example of a covalent network compound?',
+          options: ['Sand (SiO2)', 'Sodium chloride (NaCl)', 'Ammonia (NH3)', 'Hydrogen chloride (HCl)'],
+          correctIndex: 0,
+          explanation: 'Sand (SiO2) exists as a continuous covalent network of atoms, whereas NaCl is an ionic network and NH3/HCl are discrete molecules.'
+        },
+        {
+          id: 35,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 9 (Sec 1.5)',
+          question: 'Noble gases such as helium (He) and argon (Ar) exist in nature as:',
+          options: ['Monoatomic molecules', 'Diatomic molecules', 'Triatomic molecules', 'Giant ionic lattices'],
+          correctIndex: 0,
+          explanation: 'Unlike diatomic gaseous elements (N2, O2, Cl2), noble gases exist as independent monoatomic molecules.'
+        },
+        {
+          id: 36,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 9 (Sec 1.5)',
+          question: 'Which statement correctly describes the components of a mixture?',
+          options: [
+            'They are not chemically bound and can be separated by physical methods',
+            'They combine in a fixed ratio by weight',
+            'They lose their individual properties completely',
+            'They can only be separated by nuclear reactions'
+          ],
+          correctIndex: 0,
+          explanation: 'Components of a mixture are mixed physically in any ratio without chemical bonding and can be separated by physical methods.'
+        },
+        {
+          id: 37,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 8 (Sec 1.4)',
+          question: 'The existence of an element in more than one structural form having different physical and chemical properties is called:',
+          options: ['Allotropy', 'Isomerism', 'Crystallization', 'Polymerization'],
+          correctIndex: 0,
+          explanation: 'Allotropy is the existence of an element in multiple structural forms (allotropes) with distinct properties.'
+        },
+        {
+          id: 38,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 8 (Sec 1.4)',
+          question: 'Oxygen exists in two allotropic forms, namely:',
+          options: ['Oxygen (O2) and Ozone (O3)', 'Oxygen (O2) and Water (H2O)', 'Ozone (O3) and Carbon dioxide (CO2)', 'Monoclinic and Rhombic oxygen'],
+          correctIndex: 0,
+          explanation: 'Element oxygen occurs in two allotropic forms: dioxygen (O2) and ozone (O3).'
+        },
+        {
+          id: 39,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 8 (Sec 1.4)',
+          question: 'Buckminsterfullerene (C60) has a cage-like spherical structure composed of carbon atoms arranged in:',
+          options: ['Pentagons and hexagons', 'Triangles and squares', 'Hexagons only', 'Octagons and triangles'],
+          correctIndex: 0,
+          explanation: 'Buckminsterfullerene (C60) consists of hollow spheres made of carbon atoms arranged in pentagons and hexagons.'
+        },
+        {
+          id: 40,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 8 (Sec 1.4)',
+          question: 'Which statement is TRUE about Buckminsterfullerene (C60)?',
+          options: [
+            'It has a low melting point, is soft, and cannot conduct electricity',
+            'It is the hardest known natural substance',
+            'It conducts electricity better than copper',
+            'It is insoluble in all organic solvents'
+          ],
+          correctIndex: 0,
+          explanation: 'Fullerene C60 is covalent, soluble in organic solvents, soft, has a low melting point, and cannot conduct electricity.'
+        },
+        {
+          id: 41,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 8 (Sec 1.4)',
+          question: 'Between the two crystalline allotropic forms of sulphur, which one is more stable?',
+          options: ['Rhombic sulphur', 'Monoclinic sulphur', 'Plastic sulphur', 'Colloidal sulphur'],
+          correctIndex: 0,
+          explanation: 'Sulphur exists in rhombic and monoclinic crystalline forms, with rhombic sulphur being the more stable form.'
+        },
+        {
+          id: 42,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 10 (Sec 1.6)',
+          question: 'Which mixture has solute particles completely homogenized with the solvent that pass through filter paper without leaving any residue?',
+          options: ['True solution', 'Suspension', 'Coarse rock mixture', 'Chalk in water'],
+          correctIndex: 0,
+          explanation: 'In a true solution (e.g., NaCl in water), solute particles are completely homogenized and pass through filter paper with no residue.'
+        },
+        {
+          id: 43,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 11 (Sec 1.6)',
+          question: 'Starch solution and white of an egg are common examples of a:',
+          options: ['Colloidal solution', 'True solution', 'Suspension', 'Pure compound'],
+          correctIndex: 0,
+          explanation: 'Starch solution and egg white are colloidal solutions whose particles do not settle on standing and pass through filter paper.'
+        },
+        {
+          id: 44,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 10 (Sec 1.6)',
+          question: 'What happens when a mixture of chalk in water (a suspension) is left undisturbed for some time?',
+          options: [
+            'The insoluble chalk particles settle down at the bottom',
+            'The particles dissolve completely to form a clear solution',
+            'The particles evaporate into gas',
+            'The particles pass through filter paper without residue'
+          ],
+          correctIndex: 0,
+          explanation: 'In a suspension like chalk in water, large insoluble particles settle down upon standing and are retained on filter paper.'
+        },
+        {
+          id: 45,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 11 (Sec 1.7)',
+          question: 'A solution that can still dissolve more amount of a solute at a particular temperature is called a:',
+          options: ['Unsaturated solution', 'Saturated solution', 'Supersaturated solution', 'Suspension'],
+          correctIndex: 0,
+          explanation: 'An unsaturated solution contains less solute than the maximum capacity at that temperature and can dissolve additional solute.'
+        },
+        {
+          id: 46,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 11 (Sec 1.7)',
+          question: 'At 20°C, how much sodium chloride (NaCl) can dissolve in 100 g of water to form a saturated solution?',
+          options: ['36 g', '203.9 g', '13.2 g', '100 g'],
+          correctIndex: 0,
+          explanation: 'At 20°C, 36 g of NaCl dissolves in 100 g of water to produce a saturated solution.'
+        },
+        {
+          id: 47,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 11 (Sec 1.7)',
+          question: 'Why is the solubility of table sugar (203.9 g per 100 g water at 20°C) much greater than that of sodium chloride?',
+          options: [
+            'Sugar molecules are larger, allowing more water molecules to surround each molecule',
+            'Sugar forms stronger ionic bonds than salt',
+            'Sugar is a gas at room temperature',
+            'Water repels sodium and chloride ions'
+          ],
+          correctIndex: 0,
+          explanation: 'Sugar molecules are larger than salt ions, so more water molecules surround each sugar molecule, enabling greater dissolution.'
+        },
+        {
+          id: 48,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 12 (Sec 1.8)',
+          question: "Which compound's solubility in water does NOT increase appreciably with an increase in temperature?",
+          options: ['Sodium chloride (NaCl)', 'Potassium nitrate (KNO3)', 'Silver nitrate (AgNO3)', 'Sodium nitrate (NaNO3)'],
+          correctIndex: 0,
+          explanation: 'The solubility curve of NaCl is nearly flat, showing almost no appreciable increase as temperature rises.'
+        },
+        {
+          id: 49,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 12 (Sec 1.8)',
+          question: 'The solubility of which of the following compounds DECREASES with an increase in temperature?',
+          options: [
+            'Lithium carbonate (Li2CO3) and Calcium chromate (CaCrO4)',
+            'Potassium nitrate (KNO3) and Potassium chloride (KCl)',
+            'Copper sulphate and Sodium nitrate',
+            'Silver nitrate and Ammonium chloride'
+          ],
+          correctIndex: 0,
+          explanation: 'Compounds such as Li2CO3, CaCrO4, and Ca(OH)2 exhibit decreasing solubility in water as temperature increases.'
+        },
+        {
+          id: 50,
+          category: 'Within Chapter',
+          tag: 'Within Chapter • Page 13 (Sec 1.8)',
+          question: 'Why are soda water bottles stored in a refrigerator?',
+          options: [
+            'Carbon dioxide gas is more soluble in water at low temperature',
+            'High temperature increases gas solubility in water',
+            'Low temperature turns water into a supercritical fluid',
+            'Refrigeration prevents sugar from crystallizing out'
+          ],
+          correctIndex: 0,
+          explanation: 'Gas solubility in water decreases when heated; storing soda bottles in a refrigerator keeps CO2 dissolved longer.'
+        }
+      ];
+
+      /* ======================================================================
+         4. APPLICATION STATE
+         ====================================================================== */
+      const state = {
+        studentName: '',
+        rollSection: '',
+        questions: [],
+        currentIndex: 0,
+        answers: {},
+        remainingSeconds: TOTAL_SECONDS,
+        timerInterval: null,
+        isSubmitted: false,
+        activeReviewFilter: 'all',
+        lastWhatsAppMessage: ''
+      };
+
+      /* ======================================================================
+         5. DETERMINISTIC FNV-1a VERIFICATION ENGINE (SALT: UM9CHEMCH1_2026)
+         ====================================================================== */
+      function normalizeField(str) {
+        return String(str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      }
+
+      function computeVerificationCode(name, rollSection, score) {
+        const canonical = [
+          VERIFY_SALT,
+          normalizeField(name),
+          normalizeField(rollSection),
+          String(Number(score)),
+          '50'
+        ].join('|');
+
+        let hash = 0x811c9dc5;
+        for (let i = 0; i < canonical.length; i++) {
+          hash ^= canonical.charCodeAt(i);
+          hash = Math.imul(hash, 0x01000193);
+        }
+        const hex = (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+        return 'C1-' + hex.slice(0, 6);
+      }
+
+      /* ======================================================================
+         6. FISHER-YATES SHUFFLE FOR QUESTIONS & OPTIONS
+         ====================================================================== */
+      function fisherYatesShuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function prepareRandomizedExam() {
+        const shuffledQuestions = fisherYatesShuffle(RAW_QUESTIONS);
+        return shuffledQuestions.map((q) => {
+          const correctText = q.options[q.correctIndex];
+          const shuffledOptions = fisherYatesShuffle(q.options);
+          const newCorrectIndex = shuffledOptions.indexOf(correctText);
+          return {
+            ...q,
+            shuffledOptions,
+            correctText,
+            shuffledCorrectIndex: newCorrectIndex
+          };
+        });
+      }
+
+      /* ======================================================================
+         7. DOM REFERENCES
+         ====================================================================== */
+      const homeScreen = document.getElementById('homeScreen');
+      const examScreen = document.getElementById('examScreen');
+      const resultScreen = document.getElementById('resultScreen');
+
+      const deviceLockBox = document.getElementById('deviceLockBox');
+      const deviceLockDetails = document.getElementById('deviceLockDetails');
+      const homeErrorAlert = document.getElementById('homeErrorAlert');
+      const startTestForm = document.getElementById('startTestForm');
+      const studentNameInput = document.getElementById('studentNameInput');
+      const rollSectionInput = document.getElementById('rollSectionInput');
+      const startTestBtn = document.getElementById('startTestBtn');
+
+      // Teacher Verifier Accordion Elements
+      const verifierToggleBtn = document.getElementById('verifierToggleBtn');
+      const verifierToggleLabel = document.getElementById('verifierToggleLabel');
+      const verifierPanel = document.getElementById('verifierPanel');
+      const teacherPinInput = document.getElementById('teacherPinInput');
+      const verStudentName = document.getElementById('verStudentName');
+      const verRollSection = document.getElementById('verRollSection');
+      const verScore = document.getElementById('verScore');
+      const verCodeInput = document.getElementById('verCodeInput');
+      const verifyAuthBtn = document.getElementById('verifyAuthBtn');
+      const verifyResultBanner = document.getElementById('verifyResultBanner');
+      const resetLockBtn = document.getElementById('resetLockBtn');
+      const resetLockBanner = document.getElementById('resetLockBanner');
+
+      // Exam Elements
+      const qCounterBadge = document.getElementById('qCounterBadge');
+      const answeredBadge = document.getElementById('answeredBadge');
+      const paletteToggleBtn = document.getElementById('paletteToggleBtn');
+      const paletteDrawer = document.getElementById('paletteDrawer');
+      const paletteGrid = document.getElementById('paletteGrid');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerText = document.getElementById('timerText');
+      const qSourcePill = document.getElementById('qSourcePill');
+      const qSubTag = document.getElementById('qSubTag');
+      const qTextDisplay = document.getElementById('qTextDisplay');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const prevQBtn = document.getElementById('prevQBtn');
+      const nextQBtn = document.getElementById('nextQBtn');
+      const openSubmitModalBtn = document.getElementById('openSubmitModalBtn');
+
+      // Modal Elements
+      const submitConfirmModal = document.getElementById('submitConfirmModal');
+      const modalAnsweredCount = document.getElementById('modalAnsweredCount');
+      const modalUnansweredCount = document.getElementById('modalUnansweredCount');
+      const cancelSubmitBtn = document.getElementById('cancelSubmitBtn');
+      const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+      // Result Elements
+      const gradeBadge = document.getElementById('gradeBadge');
+      const scoreHero = document.getElementById('scoreHero');
+      const scorePercentSub = document.getElementById('scorePercentSub');
+      const resStudentName = document.getElementById('resStudentName');
+      const resRollSection = document.getElementById('resRollSection');
+      const resTimeTaken = document.getElementById('resTimeTaken');
+      const resBreakdownSummary = document.getElementById('resBreakdownSummary');
+      const resVerificationCode = document.getElementById('resVerificationCode');
+      const sectionBreakdownGrid = document.getElementById('sectionBreakdownGrid');
+      const whatsappShareLink = document.getElementById('whatsappShareLink');
+      const copyResultBtn = document.getElementById('copyResultBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+      const reviewListContainer = document.getElementById('reviewListContainer');
+      const tabAll = document.getElementById('tabAll');
+      const tabWrong = document.getElementById('tabWrong');
+      const tabUnanswered = document.getElementById('tabUnanswered');
+
+      /* ======================================================================
+         8. SINGLE-ATTEMPT DEVICE LOCK MANAGEMENT (PURE DOM API)
+         ====================================================================== */
+      function checkDeviceLock() {
+        const raw = safeGetStorage(LOCK_STORAGE_KEY);
+        if (!raw) {
+          deviceLockBox.classList.add('hidden');
+          studentNameInput.disabled = false;
+          rollSectionInput.disabled = false;
+          startTestBtn.disabled = false;
+          return false;
+        }
+
+        let lock;
+        try {
+          lock = JSON.parse(raw);
+        } catch (err) {
+          return false;
+        }
+
+        deviceLockDetails.textContent = '';
+
+        const line1 = document.createElement('div');
+        const b1 = document.createElement('strong');
+        b1.textContent = 'Student: ';
+        const b2 = document.createElement('strong');
+        b2.textContent = ' • Roll/Sec: ';
+        line1.appendChild(b1);
+        line1.appendChild(document.createTextNode(String(lock.name || '')));
+        line1.appendChild(b2);
+        line1.appendChild(document.createTextNode(String(lock.roll || '')));
+        deviceLockDetails.appendChild(line1);
+
+        const line2 = document.createElement('div');
+        if (lock.status === 'submitted') {
+          const b3 = document.createElement('strong');
+          b3.textContent = 'Score: ';
+          const b4 = document.createElement('strong');
+          b4.textContent = ' • Code: ';
+          const codeEl = document.createElement('span');
+          codeEl.className = 'lock-code-tag';
+          codeEl.textContent = String(lock.code || '');
+
+          line2.appendChild(b3);
+          line2.appendChild(document.createTextNode(String(lock.score) + ' / 50 (' + String(lock.percentage) + '%)'));
+          line2.appendChild(b4);
+          line2.appendChild(codeEl);
+          deviceLockDetails.appendChild(line2);
+
+          const receiptBtn = document.createElement('button');
+          receiptBtn.type = 'button';
+          receiptBtn.className = 'btn-locked-receipt';
+          receiptBtn.textContent = 'View Result & Share on WhatsApp';
+          receiptBtn.addEventListener('click', function () {
+            restoreSubmittedReceipt(lock);
+          });
+          deviceLockDetails.appendChild(receiptBtn);
+        } else {
+          const b3 = document.createElement('strong');
+          b3.textContent = 'Status: ';
+          line2.appendChild(b3);
+          line2.appendChild(document.createTextNode('Attempt already started and locked on this browser.'));
+          deviceLockDetails.appendChild(line2);
+        }
+
+        const line3 = document.createElement('div');
+        line3.style.marginTop = '6px';
+        const emEl = document.createElement('em');
+        emEl.textContent = 'Teacher Unlock (PIN): Open Teacher Result Verifier below and click Reset Device Attempt Lock.';
+        line3.appendChild(emEl);
+        deviceLockDetails.appendChild(line3);
+
+        deviceLockBox.classList.remove('hidden');
+        studentNameInput.disabled = true;
+        rollSectionInput.disabled = true;
+        startTestBtn.disabled = true;
+        return true;
+      }
+
+      function restoreSubmittedReceipt(lock) {
+        state.studentName = lock.name;
+        state.rollSection = lock.roll;
+        state.isSubmitted = true;
+
+        const total = 50;
+        const score = Number(lock.score) || 0;
+        const pctStr = lock.percentage || ((score / total) * 100).toFixed(1);
+        const timeTakenStr = lock.timeTaken || '00:00 / 30:00';
+        const verificationCode = lock.code || computeVerificationCode(state.studentName, state.rollSection, score);
+        const gradeInfo = computeGradeInfo(parseFloat(pctStr));
+
+        gradeBadge.textContent = gradeInfo.label;
+        gradeBadge.style.background = gradeInfo.bg;
+        gradeBadge.style.color = gradeInfo.color;
+        gradeBadge.style.border = '1px solid ' + gradeInfo.border;
+
+        scoreHero.textContent = score + ' / ' + total;
+        scorePercentSub.textContent = pctStr + '% • Recorded Attempt';
+
+        resStudentName.textContent = state.studentName;
+        resRollSection.textContent = state.rollSection;
+        resTimeTaken.textContent = timeTakenStr;
+        resBreakdownSummary.textContent = lock.breakdownSummary || (score + ' Right out of 50');
+        resVerificationCode.textContent = verificationCode;
+
+        sectionBreakdownGrid.textContent = '';
+        if (lock.sectionStats) {
+          Object.keys(lock.sectionStats).forEach((secKey) => {
+            const item = lock.sectionStats[secKey];
+            const tile = document.createElement('div');
+            tile.className = 'sec-tile';
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'sec-name';
+            nameDiv.textContent = secKey;
+            const scoreDiv = document.createElement('div');
+            scoreDiv.className = 'sec-score';
+            scoreDiv.textContent = item.correct + ' / ' + item.total;
+            tile.appendChild(nameDiv);
+            tile.appendChild(scoreDiv);
+            sectionBreakdownGrid.appendChild(tile);
+          });
+        }
+
+        const waText = [
+          'Pre-9th / Class 9 Chemistry - Ch 1 Test Result',
+          'Teacher: Usama Mustansar',
+          'Student: ' + state.studentName,
+          'Roll/Section: ' + state.rollSection,
+          'Score: ' + score + '/50 (' + pctStr + '%)',
+          'Time Taken: ' + timeTakenStr,
+          'Verification Code: ' + verificationCode
+        ].join('\n');
+
+        state.lastWhatsAppMessage = waText;
+        whatsappShareLink.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
+
+        if (Array.isArray(lock.savedQuestions) && lock.savedQuestions.length > 0) {
+          state.questions = lock.savedQuestions;
+          state.answers = lock.savedAnswers || {};
+          tabAll.textContent = 'All (' + total + ')';
+          tabWrong.textContent = 'Wrong (' + (lock.wrongCount || 0) + ')';
+          tabUnanswered.textContent = 'Unanswered (' + (lock.unansweredCount || 0) + ')';
+          state.activeReviewFilter = 'all';
+          renderReviewList();
+        } else {
+          reviewListContainer.textContent = '';
+          const msgDiv = document.createElement('div');
+          msgDiv.className = 'review-item empty-review-msg';
+          msgDiv.textContent = 'Detailed question log was recorded on submission.';
+          reviewListContainer.appendChild(msgDiv);
+        }
+
+        homeScreen.classList.add('hidden');
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ======================================================================
+         9. TEACHER RESULT VERIFIER & DEVICE UNLOCK LOGIC
+         ====================================================================== */
+      verifierToggleBtn.addEventListener('click', function () {
+        const isHidden = verifierPanel.classList.contains('hidden');
+        if (isHidden) {
+          verifierPanel.classList.remove('hidden');
+          verifierToggleBtn.setAttribute('aria-expanded', 'true');
+          verifierToggleLabel.textContent = 'Teacher Result Verifier ▴';
+        } else {
+          verifierPanel.classList.add('hidden');
+          verifierToggleBtn.setAttribute('aria-expanded', 'false');
+          verifierToggleLabel.textContent = 'Teacher Result Verifier ▾';
+        }
+      });
+
+      verifyAuthBtn.addEventListener('click', function () {
+        const pin = teacherPinInput.value.trim();
+        if (pin !== TEACHER_PIN) {
+          showVerifyBanner(false, 'Invalid Teacher PIN. Enter PIN 7046 to verify results.');
+          return;
+        }
+
+        const name = verStudentName.value.trim();
+        const roll = verRollSection.value.trim();
+        const scoreVal = verScore.value.trim();
+        const codeVal = verCodeInput.value.trim().toUpperCase();
+
+        if (!name || !roll || scoreVal === '' || !codeVal) {
+          showVerifyBanner(false, 'Please fill in Student Name, Roll/Section, Score, and Verification Code.');
+          return;
+        }
+
+        const numScore = Number(scoreVal);
+        if (isNaN(numScore) || numScore < 0 || numScore > 50 || !Number.isInteger(numScore)) {
+          showVerifyBanner(false, 'Score must be an integer between 0 and 50.');
+          return;
+        }
+
+        const expectedCode = computeVerificationCode(name, roll, numScore);
+        if (codeVal === expectedCode) {
+          const pct = ((numScore / 50) * 100).toFixed(1);
+          showVerifyBanner(
+            true,
+            'AUTHENTIC RESULT VERIFIED — Code ' + expectedCode + ' matches ' +
+            name + ' (' + roll + ') with Score ' + numScore + '/50 (' + pct + '%).'
+          );
+        } else {
+          showVerifyBanner(
+            false,
+            'TAMPERED / INVALID CODE — Verification code does not match the student details and score.'
+          );
+        }
+      });
+
+      function showVerifyBanner(isValid, message) {
+        verifyResultBanner.className = 'inline-alert ' + (isValid ? 'success' : 'error');
+        verifyResultBanner.textContent = message;
+        verifyResultBanner.classList.remove('hidden');
+      }
+
+      resetLockBtn.addEventListener('click', function () {
+        const pin = teacherPinInput.value.trim();
+        if (pin !== TEACHER_PIN) {
+          resetLockBanner.className = 'inline-alert error';
+          resetLockBanner.textContent = 'Enter valid Teacher PIN (7046) above before resetting device lock.';
+          resetLockBanner.classList.remove('hidden');
+          return;
+        }
+
+        safeRemoveStorage(LOCK_STORAGE_KEY);
+        checkDeviceLock();
+        resetLockBanner.className = 'inline-alert success';
+        resetLockBanner.textContent = 'Device attempt lock cleared! Another student can now start Chapter 1 Test.';
+        resetLockBanner.classList.remove('hidden');
+      });
+
+      /* ======================================================================
+         10. EXAM START & LIVE 30-MINUTE COUNTDOWN TIMER
+         ====================================================================== */
+      startTestForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (checkDeviceLock()) return;
+
+        const nameVal = studentNameInput.value.trim();
+        const rollVal = rollSectionInput.value.trim();
+
+        if (!nameVal || !rollVal) {
+          homeErrorAlert.textContent = 'Please enter both Student Full Name and Roll Number / Section to start.';
+          homeErrorAlert.classList.remove('hidden');
+          return;
+        }
+
+        homeErrorAlert.classList.add('hidden');
+        state.studentName = nameVal;
+        state.rollSection = rollVal;
+        state.questions = prepareRandomizedExam();
+        state.currentIndex = 0;
+        state.answers = {};
+        state.remainingSeconds = TOTAL_SECONDS;
+        state.isSubmitted = false;
+
+        safeSetStorage(
+          LOCK_STORAGE_KEY,
+          JSON.stringify({
+            status: 'in_progress',
+            name: state.studentName,
+            roll: state.rollSection,
+            startedAt: new Date().toISOString()
+          })
+        );
+
+        homeScreen.classList.add('hidden');
+        resultScreen.classList.add('hidden');
+        examScreen.classList.remove('hidden');
+
+        buildPaletteGrid();
+        renderCurrentQuestion();
+        startCountdownTimer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function startCountdownTimer() {
+        updateTimerUI();
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+        }
+        state.timerInterval = setInterval(function () {
+          state.remainingSeconds--;
+          if (state.remainingSeconds <= 0) {
+            state.remainingSeconds = 0;
+            updateTimerUI();
+            clearInterval(state.timerInterval);
+            finalizeAndSubmitExam(true);
+            return;
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        const mins = Math.floor(state.remainingSeconds / 60);
+        const secs = state.remainingSeconds % 60;
+        timerText.textContent =
+          String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+
+        timerDisplay.classList.toggle('warning', state.remainingSeconds <= 180);
+      }
+
+      /* ======================================================================
+         11. QUESTION RENDERING & 1–50 PALETTE NAVIGATION
+         ====================================================================== */
+      function buildPaletteGrid() {
+        paletteGrid.textContent = '';
+        for (let i = 0; i < state.questions.length; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pal-btn';
+          btn.textContent = String(i + 1);
+          btn.addEventListener('click', function () {
+            state.currentIndex = i;
+            renderCurrentQuestion();
+          });
+          paletteGrid.appendChild(btn);
+        }
+      }
+
+      function updatePaletteStates() {
+        const buttons = paletteGrid.querySelectorAll('.pal-btn');
+        buttons.forEach((btn, idx) => {
+          btn.classList.toggle('answered', state.answers[idx] !== undefined);
+          btn.classList.toggle('current', idx === state.currentIndex);
+        });
+      }
+
+      paletteToggleBtn.addEventListener('click', function () {
+        const isHidden = paletteDrawer.classList.contains('hidden');
+        paletteDrawer.classList.toggle('hidden');
+        paletteToggleBtn.textContent = isHidden ? '1–50 Palette ▴' : '1–50 Palette ▾';
+      });
+
+      function renderCurrentQuestion() {
+        const idx = state.currentIndex;
+        const q = state.questions[idx];
+        const total = state.questions.length;
+        const answeredCount = Object.keys(state.answers).length;
+
+        qCounterBadge.textContent = 'Question ' + (idx + 1) + ' of ' + total;
+        answeredBadge.textContent = 'Answered: ' + answeredCount + '/' + total;
+
+        qSourcePill.textContent = q.tag;
+        qSourcePill.className = 'source-pill' + (q.category === 'Exercise' ? ' exercise' : '');
+        qSubTag.textContent = 'Question ' + (idx + 1) + ' of ' + total;
+        qTextDisplay.textContent = (idx + 1) + '. ' + q.question;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        optionsContainer.textContent = '';
+
+        q.shuffledOptions.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (state.answers[idx] === optIdx ? ' selected' : '');
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'option-letter';
+          letterSpan.textContent = letters[optIdx];
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+
+          btn.addEventListener('click', function () {
+            state.answers[idx] = optIdx;
+            renderCurrentQuestion();
+          });
+
+          optionsContainer.appendChild(btn);
+        });
+
+        prevQBtn.disabled = idx === 0;
+        nextQBtn.disabled = idx === total - 1;
+        updatePaletteStates();
+      }
+
+      prevQBtn.addEventListener('click', function () {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderCurrentQuestion();
+        }
+      });
+
+      nextQBtn.addEventListener('click', function () {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderCurrentQuestion();
+        }
+      });
+
+      /* ======================================================================
+         12. SUBMISSION CONFIRMATION MODAL & GRADING ENGINE
+         ====================================================================== */
+      openSubmitModalBtn.addEventListener('click', function () {
+        const answered = Object.keys(state.answers).length;
+        const unanswered = state.questions.length - answered;
+        modalAnsweredCount.textContent = String(answered);
+        modalUnansweredCount.textContent = String(unanswered);
+        submitConfirmModal.classList.remove('hidden');
+      });
+
+      cancelSubmitBtn.addEventListener('click', function () {
+        submitConfirmModal.classList.add('hidden');
+      });
+
+      confirmSubmitBtn.addEventListener('click', function () {
+        submitConfirmModal.classList.add('hidden');
+        finalizeAndSubmitExam(false);
+      });
+
+      function formatDuration(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0') + ' / 30:00';
+      }
+
+      function computeGradeInfo(pct) {
+        if (pct >= 85) return { label: 'DISTINCTION • EXCELLENT', bg: '#ecfdf5', color: '#065f46', border: '#a7f3d0' };
+        if (pct >= 70) return { label: 'FIRST DIVISION • VERY GOOD', bg: '#eff6ff', color: '#1e40af', border: '#bfdbfe' };
+        if (pct >= 50) return { label: 'PASS • GOOD EFFORT', bg: '#eef2ff', color: '#3730a3', border: '#c7d2fe' };
+        if (pct >= 40) return { label: 'PASS • KEEP PRACTICING', bg: '#fffbeb', color: '#92400e', border: '#fde68a' };
+        return { label: 'NEEDS IMPROVEMENT', bg: '#fef2f2', color: '#991b1b', border: '#fecaca' };
+      }
+
+      function finalizeAndSubmitExam(isAutoTimeout) {
+        if (state.isSubmitted) return;
+        state.isSubmitted = true;
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+        }
+
+        const elapsedSeconds = isAutoTimeout
+          ? TOTAL_SECONDS
+          : Math.min(TOTAL_SECONDS, Math.max(1, TOTAL_SECONDS - state.remainingSeconds));
+        const timeTakenStr = formatDuration(elapsedSeconds);
+
+        let score = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+
+        const sectionStats = {
+          'Exercise MCQs': { correct: 0, total: 0 },
+          'Within-Chapter MCQs': { correct: 0, total: 0 }
+        };
+
+        state.questions.forEach((q, idx) => {
+          const secKey = q.category === 'Exercise' ? 'Exercise MCQs' : 'Within-Chapter MCQs';
+          sectionStats[secKey].total++;
+
+          const userOptIdx = state.answers[idx];
+          if (userOptIdx === undefined) {
+            unansweredCount++;
+          } else if (userOptIdx === q.shuffledCorrectIndex) {
+            score++;
+            sectionStats[secKey].correct++;
+          } else {
+            wrongCount++;
+          }
+        });
+
+        const total = state.questions.length;
+        const pctStr = ((score / total) * 100).toFixed(1);
+        const gradeInfo = computeGradeInfo(parseFloat(pctStr));
+        const verificationCode = computeVerificationCode(state.studentName, state.rollSection, score);
+
+        safeSetStorage(
+          LOCK_STORAGE_KEY,
+          JSON.stringify({
+            status: 'submitted',
+            name: state.studentName,
+            roll: state.rollSection,
+            score: score,
+            total: total,
+            percentage: pctStr,
+            timeTaken: timeTakenStr,
+            breakdownSummary: score + ' Right, ' + wrongCount + ' Wrong, ' + unansweredCount + ' Blank',
+            wrongCount: wrongCount,
+            unansweredCount: unansweredCount,
+            sectionStats: sectionStats,
+            savedQuestions: state.questions,
+            savedAnswers: state.answers,
+            code: verificationCode,
+            submittedAt: new Date().toISOString()
+          })
+        );
+
+        gradeBadge.textContent = gradeInfo.label;
+        gradeBadge.style.background = gradeInfo.bg;
+        gradeBadge.style.color = gradeInfo.color;
+        gradeBadge.style.border = '1px solid ' + gradeInfo.border;
+
+        scoreHero.textContent = score + ' / ' + total;
+        scorePercentSub.textContent =
+          pctStr + '% • ' + (isAutoTimeout ? 'Time Expired (Auto-Submitted)' : 'Submitted Successfully');
+
+        resStudentName.textContent = state.studentName;
+        resRollSection.textContent = state.rollSection;
+        resTimeTaken.textContent = timeTakenStr;
+        resBreakdownSummary.textContent = score + ' Right, ' + wrongCount + ' Wrong, ' + unansweredCount + ' Blank';
+        resVerificationCode.textContent = verificationCode;
+
+        sectionBreakdownGrid.textContent = '';
+        Object.keys(sectionStats).forEach((secKey) => {
+          const item = sectionStats[secKey];
+          const tile = document.createElement('div');
+          tile.className = 'sec-tile';
+          const nameDiv = document.createElement('div');
+          nameDiv.className = 'sec-name';
+          nameDiv.textContent = secKey;
+          const scoreDiv = document.createElement('div');
+          scoreDiv.className = 'sec-score';
+          scoreDiv.textContent = item.correct + ' / ' + item.total;
+          tile.appendChild(nameDiv);
+          tile.appendChild(scoreDiv);
+          sectionBreakdownGrid.appendChild(tile);
+        });
+
+        const waText = [
+          'Pre-9th / Class 9 Chemistry - Ch 1 Test Result',
+          'Teacher: Usama Mustansar',
+          'Student: ' + state.studentName,
+          'Roll/Section: ' + state.rollSection,
+          'Score: ' + score + '/50 (' + pctStr + '%)',
+          'Time Taken: ' + timeTakenStr,
+          'Verification Code: ' + verificationCode
+        ].join('\n');
+
+        state.lastWhatsAppMessage = waText;
+        whatsappShareLink.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
+
+        tabAll.textContent = 'All (' + total + ')';
+        tabWrong.textContent = 'Wrong (' + wrongCount + ')';
+        tabUnanswered.textContent = 'Unanswered (' + unansweredCount + ')';
+
+        state.activeReviewFilter = 'all';
+        renderReviewList();
+
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ======================================================================
+         13. CLIPBOARD COPY & ANSWER REVIEW FILTER TABS (PURE DOM API)
+         ====================================================================== */
+      copyResultBtn.addEventListener('click', function () {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = state.lastWhatsAppMessage;
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          copyFeedback.classList.remove('hidden');
+          setTimeout(() => copyFeedback.classList.add('hidden'), 3000);
+        } catch (err) {}
+        document.body.removeChild(tempArea);
+      });
+
+      [tabAll, tabWrong, tabUnanswered].forEach((tabBtn) => {
+        tabBtn.addEventListener('click', function () {
+          [tabAll, tabWrong, tabUnanswered].forEach((t) => t.classList.remove('active'));
+          tabBtn.classList.add('active');
+          state.activeReviewFilter = tabBtn.dataset.filter;
+          renderReviewList();
+        });
+      });
+
+      function renderReviewList() {
+        reviewListContainer.textContent = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        let renderedCount = 0;
+
+        state.questions.forEach((q, idx) => {
+          const userOptIdx = state.answers[idx];
+          const isUnanswered = userOptIdx === undefined;
+          const isCorrect = !isUnanswered && userOptIdx === q.shuffledCorrectIndex;
+          const isWrong = !isUnanswered && !isCorrect;
+
+          if (state.activeReviewFilter === 'wrong' && !isWrong) return;
+          if (state.activeReviewFilter === 'unanswered' && !isUnanswered) return;
+
+          renderedCount++;
+
+          const itemDiv = document.createElement('div');
+          itemDiv.className = 'review-item';
+
+          const topDiv = document.createElement('div');
+          topDiv.className = 'review-item-top';
+
+          const tagSpan = document.createElement('span');
+          tagSpan.className = q.category === 'Exercise' ? 'source-pill exercise' : 'source-pill';
+          tagSpan.textContent = q.tag;
+
+          const statusSpan = document.createElement('span');
+          if (isWrong) {
+            statusSpan.className = 'status-badge wrong';
+            statusSpan.textContent = '✕ Wrong';
+          } else if (isUnanswered) {
+            statusSpan.className = 'status-badge unanswered';
+            statusSpan.textContent = '• Unanswered';
+          } else {
+            statusSpan.className = 'status-badge correct';
+            statusSpan.textContent = '✓ Correct';
+          }
+
+          topDiv.appendChild(tagSpan);
+          topDiv.appendChild(statusSpan);
+          itemDiv.appendChild(topDiv);
+
+          const qDiv = document.createElement('div');
+          qDiv.className = 'review-q';
+          qDiv.textContent = 'Q' + (idx + 1) + '. ' + q.question;
+          itemDiv.appendChild(qDiv);
+
+          if (isWrong) {
+            const wrongDiv = document.createElement('div');
+            wrongDiv.className = 'review-ans-row user-wrong';
+            wrongDiv.textContent = 'Your Answer: (' + letters[userOptIdx] + ') ' + q.shuffledOptions[userOptIdx];
+            itemDiv.appendChild(wrongDiv);
+          } else if (isUnanswered) {
+            const unansDiv = document.createElement('div');
+            unansDiv.className = 'review-ans-row unattempted';
+            unansDiv.textContent = 'Your Answer: Not Attempted';
+            itemDiv.appendChild(unansDiv);
+          }
+
+          const rightDiv = document.createElement('div');
+          rightDiv.className = 'review-ans-row right-ans';
+          rightDiv.textContent = 'Correct Answer: (' + letters[q.shuffledCorrectIndex] + ') ' + q.correctText;
+          itemDiv.appendChild(rightDiv);
+
+          const expDiv = document.createElement('div');
+          expDiv.className = 'review-exp';
+          const expBold = document.createElement('strong');
+          expBold.textContent = 'Explanation: ';
+          expDiv.appendChild(expBold);
+          expDiv.appendChild(document.createTextNode(q.explanation));
+          itemDiv.appendChild(expDiv);
+
+          reviewListContainer.appendChild(itemDiv);
+        });
+
+        if (renderedCount === 0) {
+          const emptyMsg = document.createElement('div');
+          emptyMsg.className = 'review-item empty-review-msg';
+          emptyMsg.textContent = 'No questions found in this filter category.';
+          reviewListContainer.appendChild(emptyMsg);
+        }
+      }
+
+      /* ======================================================================
+         14. BOOTSTRAP
+         ====================================================================== */
+      checkDeviceLock();
+    })();
+  </script>
+</body>
+</html>
