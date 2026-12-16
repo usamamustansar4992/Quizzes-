@@ -1,0 +1,3145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-9th / Class 9 Urdu — Test 1: Authors, Poets &amp; Terms | Teacher: Usama Mustansar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --navy-dark: #0f172a;
+      --indigo-deep: #3730a3;
+      --indigo-btn: #4338ca;
+      --blue-primary: #1d4ed8;
+      --teal-primary: #0d9488;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-input: #cbd5e1;
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .urdu-rtl {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-urdu);
+    }
+
+    /* ==========================================================================
+       2. STICKY TOP GRADIENT HEADER BAR (VISIBLE ACROSS ALL SCREENS)
+       ========================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #3730a3 0%, #1d4ed8 52%, #0d9488 100%);
+      padding: 13px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+    }
+
+    .top-header-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-icon-box {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .header-text-stack {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-micro-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-main-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       3. SCREEN 1: HOME SCREEN (UNLOCKED & LOCKED STATES + TEACHER VERIFIER)
+       ========================================================================== */
+    .screen-container {
+      padding: 0 14px 32px;
+      width: 100%;
+    }
+
+    .home-card {
+      width: 100%;
+      max-width: 460px;
+      margin: 20px auto 14px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pill-badge-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .card-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      text-align: center;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    .card-heading-ur {
+      font-family: var(--font-urdu);
+      direction: rtl;
+      font-size: 16px;
+      font-weight: 700;
+      color: #334155;
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.9;
+    }
+
+    .teacher-subtitle {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .meta-pill-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .meta-pill {
+      display: inline-block;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      margin: 20px 0;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 7px;
+    }
+
+    .form-label span {
+      color: #dc2626;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      border-radius: 14px;
+      padding: 13px 15px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 15px;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .form-input:read-only {
+      background: #f8fafc;
+      color: #334155;
+      border-color: #94a3b8;
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: #4338ca;
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
+    }
+
+    .btn-primary-start {
+      width: 100%;
+      background: linear-gradient(135deg, #3730a3 0%, #1d4ed8 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-primary-start:hover {
+      transform: translateY(-1px);
+    }
+
+    /* AMBER DEVICE LOCK BOX */
+    .device-lock-box {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+      margin-bottom: 4px;
+    }
+
+    .lock-card-heading {
+      font-size: 18px;
+      font-weight: 800;
+      color: #78350f;
+      line-height: 1.3;
+    }
+
+    .lock-card-subtext {
+      font-size: 13.5px;
+      color: #92400e;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .lock-inner-summary {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 10px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .lock-stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .lock-stat-value {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .btn-lock-whatsapp {
+      display: block;
+      width: 100%;
+      background: #22c55e;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-lock-whatsapp:hover {
+      background: #16a34a;
+    }
+
+    .btn-lock-review {
+      display: block;
+      width: 100%;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .btn-lock-review:hover {
+      background: #1e293b;
+    }
+
+    /* STUDENT-SPECIFIC ONE-TIME RE-ATTEMPT BOX INSIDE AMBER CARD */
+    .reattempt-divider {
+      border: 0;
+      border-top: 1px dashed #f59e0b;
+      margin: 15px 0 12px;
+    }
+
+    .reattempt-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #78350f;
+      margin-bottom: 7px;
+    }
+
+    .reattempt-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .reattempt-input {
+      flex: 1;
+      min-width: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #f59e0b;
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .reattempt-input:focus {
+      outline: none;
+      border-color: #b45309;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+    }
+
+    .btn-reattempt-unlock {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #b45309;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-reattempt-unlock:hover {
+      background: #92400e;
+    }
+
+    /* EXPANDABLE TEACHER RESULT VERIFIER CARD DIRECTLY BELOW MAIN CARD */
+    .verifier-outer-card {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-verifier-toggle {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-verifier-toggle:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .verifier-panel {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .verifier-step-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .pin-unlock-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pin-input {
+      text-align: center;
+      letter-spacing: 0.25em;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 11px 12px;
+    }
+
+    .btn-navy-unlock {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 12px;
+    }
+
+    .btn-navy-unlock:hover {
+      background: #1e293b;
+    }
+
+    .form-textarea {
+      min-height: 105px;
+      resize: vertical;
+      font-size: 13.5px;
+      line-height: 1.45;
+      border-radius: 12px;
+    }
+
+    .btn-indigo-verify {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: #4338ca;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-indigo-verify:hover {
+      background: #3730a3;
+    }
+
+    .verifier-divider {
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      margin: 16px 0;
+    }
+
+    .teacher-subcard-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .teacher-subcard-desc {
+      font-size: 12.5px;
+      color: #475569;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .teacher-mini-field {
+      margin-bottom: 8px;
+    }
+
+    .teacher-mini-field .form-input,
+    .teacher-mini-field .form-select {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      border-radius: 11px;
+    }
+
+    .btn-teal-gen {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: #0d9488;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-teal-gen:hover {
+      background: #0f766e;
+    }
+
+    .generated-code-box {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .generated-code-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #065f46;
+      letter-spacing: 0.06em;
+    }
+
+    .btn-mini-copy {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #10b981;
+      background: #ffffff;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset-lock {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #fecaca;
+      background: #ffffff;
+      color: #b91c1c;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .btn-reset-lock:hover {
+      background: #fef2f2;
+    }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .alert-box.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .alert-box.success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    /* ==========================================================================
+       4. SCREEN 2: ACTIVE EXAM SCREEN (10 MINUTES, 25 URDU MCQs)
+       ========================================================================== */
+    .exam-subheader {
+      width: 100%;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 68px;
+      z-index: 45;
+    }
+
+    .exam-subheader-inner {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .exam-student-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .exam-student-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .exam-student-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .reattempt-amber-pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .exam-progress-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .exam-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-palette {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 8px 12px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .timer-badge {
+      background: #4338ca;
+      border-radius: 12px;
+      padding: 8px 13px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .timer-badge.critical {
+      background: #dc2626;
+      animation: pulseTimer 1s infinite;
+    }
+
+    @keyframes pulseTimer {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .palette-drawer {
+      max-width: 540px;
+      margin: 14px auto 0;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #e2e8f0;
+    }
+
+    .palette-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .pal-cell {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pal-cell.attempted {
+      background: #4338ca;
+      border-color: #4338ca;
+      color: #ffffff;
+    }
+
+    .pal-cell.active {
+      outline: 2.5px solid #1d4ed8;
+      outline-offset: 1px;
+    }
+
+    .question-card {
+      width: 100%;
+      max-width: 540px;
+      margin: 18px auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .q-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #4338ca;
+      margin-bottom: 12px;
+    }
+
+    .q-title-text-urdu {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-urdu);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 2.1;
+      margin-bottom: 20px;
+      padding: 6px 2px;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-card-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .opt-card-btn:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .opt-card-btn.selected {
+      border-color: #4338ca;
+      background: #eef2ff;
+    }
+
+    .opt-letter-box {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-card-btn.selected .opt-letter-box {
+      background: #4338ca;
+      border-color: #4338ca;
+      color: #ffffff;
+    }
+
+    .opt-urdu-text {
+      flex: 1;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-urdu);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 2.0;
+    }
+
+    .nav-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn-prev {
+      padding: 13px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-prev:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-next-skip {
+      padding: 13px 12px;
+      border-radius: 14px;
+      border: none;
+      background: #4338ca;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-next-skip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-submit-full {
+      width: 100%;
+      margin-top: 12px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    /* ==========================================================================
+       5. CONFIRMATION MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-heading {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .modal-counts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .modal-count-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .modal-count-num {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .modal-count-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       6. SCREEN 3 & 4: OFFICIAL RESULT & FILTERABLE TEST REVIEW
+       ========================================================================== */
+    .result-banner-card {
+      width: 100%;
+      max-width: 540px;
+      margin: 18px auto 14px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #3730a3 0%, #1d4ed8 52%, #0d9488 100%);
+      padding: 28px 20px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: var(--shadow-card);
+    }
+
+    .result-banner-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .result-banner-score {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.12;
+      margin: 10px 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .result-banner-pct {
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 16px;
+    }
+
+    .result-grade-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .result-details-card {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto 14px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .meta-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .meta-box-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+    }
+
+    .meta-box-value {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    .stats-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat-tile {
+      border-radius: 12px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .stat-tile.correct {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .stat-tile.wrong {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .stat-tile.skipped {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .stat-tile-num {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .stat-tile-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    .verify-code-bar {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .btn-whatsapp-direct {
+      display: block;
+      width: 100%;
+      background: #22c55e;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-whatsapp-direct:hover {
+      background: #16a34a;
+    }
+
+    .btn-copy-clipboard {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-copy-clipboard:hover {
+      background: #f8fafc;
+    }
+
+    /* SCREEN 4: TEST REVIEW DRAWER */
+    .review-outer-card {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto 28px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-review-toggle {
+      width: 100%;
+      background: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .review-drawer {
+      margin-top: 14px;
+    }
+
+    .review-filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .rev-filter-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rev-filter-pill.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .rev-q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .rev-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .rev-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .rev-badge.qnum {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .rev-badge.cat-author {
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-family: var(--font-urdu);
+      font-size: 11.5px;
+      line-height: 1.7;
+    }
+
+    .rev-badge.cat-term {
+      background: #ccfbf1;
+      color: #0f766e;
+      font-family: var(--font-urdu);
+      font-size: 11.5px;
+      line-height: 1.7;
+    }
+
+    .rev-badge.source-ref {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-family: var(--font-urdu);
+      font-size: 11.5px;
+      line-height: 1.7;
+    }
+
+    .rev-badge.status-correct {
+      background: #dcfce7;
+      color: #166534;
+      margin-left: auto;
+    }
+
+    .rev-badge.status-wrong {
+      background: #fee2e2;
+      color: #991b1b;
+      margin-left: auto;
+    }
+
+    .rev-badge.status-skipped {
+      background: #fef3c7;
+      color: #b45309;
+      margin-left: auto;
+    }
+
+    .rev-q-text-urdu {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-urdu);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+      line-height: 2.05;
+    }
+
+    .rev-opt-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .rev-opt-line.correct-opt {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .rev-opt-line.wrong-opt {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    .rev-opt-tag {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .rev-opt-urdu {
+      flex: 1;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-urdu);
+      font-size: 0.98rem;
+      line-height: 1.95;
+    }
+
+    .rev-explanation-box {
+      margin-top: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-urdu);
+      font-size: 0.94rem;
+      color: #334155;
+      line-height: 2.0;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       STICKY TOP GRADIENT HEADER BAR (ACROSS ALL SCREENS)
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="header-icon-box" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+          <path d="M8 7h6"></path>
+          <path d="M8 11h8"></path>
+        </svg>
+      </div>
+      <div class="header-text-stack">
+        <div class="header-micro-label">PRE-9TH / CLASS 9 • URDU • TEACHER: USAMA MUSTANSAR</div>
+        <div class="header-main-title">Urdu Test 1: Authors, Poets &amp; Poetic Terms</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SCREEN 1: HOME SCREEN & EXPANDABLE TEACHER VERIFIER CARD
+       ======================================================================== -->
+  <main id="homeScreen" class="screen-container">
+    <div class="home-card">
+      <div class="pill-badge-wrap">
+        <span class="pill-badge">PRE-9TH / CLASS 9 • URDU</span>
+      </div>
+
+      <h1 class="card-heading">Urdu Test 1: Authors, Poets &amp; Terms</h1>
+      <p class="card-heading-ur" lang="ur">تعارفِ مصنفین، شعرا اور شعری اصطلاحات</p>
+      <p class="teacher-subtitle">Teacher: Usama Mustansar</p>
+      <div class="meta-pill-wrap">
+        <span class="meta-pill">25 MCQs • 10 Minutes • Single Attempt</span>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Re-Attempt Unlocked Success Notice -->
+      <div id="reattemptSuccessAlert" class="alert-box success hidden" role="status"></div>
+
+      <!-- AMBER DEVICE LOCK BOX -->
+      <div id="deviceLockBox" class="device-lock-box hidden" role="region" aria-label="Device Attempt Lock Notice">
+        <h2 id="lockCardHeading" class="lock-card-heading">Test Already Submitted on This Device</h2>
+        <p id="lockCardSubtext" class="lock-card-subtext">Single-attempt lock is active. Your official submission is saved below.</p>
+
+        <div class="lock-inner-summary">
+          <div>
+            <div class="lock-stat-label">STUDENT NAME</div>
+            <div id="lockStudentName" class="lock-stat-value">—</div>
+          </div>
+          <div>
+            <div class="lock-stat-label">ROLL NUMBER</div>
+            <div id="lockRollNumber" class="lock-stat-value">—</div>
+          </div>
+          <div>
+            <div id="lockThirdLabel" class="lock-stat-label">SAVED SCORE</div>
+            <div id="lockThirdValue" class="lock-stat-value">—</div>
+          </div>
+          <div>
+            <div id="lockFourthLabel" class="lock-stat-label">VERIFY CODE</div>
+            <div id="lockFourthValue" class="lock-stat-value">—</div>
+          </div>
+        </div>
+
+        <a
+          id="lockWhatsappBtn"
+          href="https://wa.me/923317046561"
+          target="_blank"
+          rel="noopener"
+          class="btn-lock-whatsapp"
+        >Send Result on WhatsApp</a>
+
+        <button type="button" id="lockReviewBtn" class="btn-lock-review">Review / See Your Test</button>
+
+        <!-- Student-Specific One-Time Re-Attempt Box -->
+        <hr class="reattempt-divider" />
+        <label for="studentReattemptInput" class="reattempt-label">Teacher Re-Attempt Code:</label>
+        <div class="reattempt-row">
+          <input
+            type="text"
+            id="studentReattemptInput"
+            class="reattempt-input"
+            placeholder="e.g. R2-XXXX"
+            maxlength="10"
+          />
+          <button type="button" id="studentReattemptBtn" class="btn-reattempt-unlock">Unlock</button>
+        </div>
+        <div id="reattemptErrorAlert" class="alert-box error hidden" style="margin-top:8px; margin-bottom:0;"></div>
+      </div>
+
+      <!-- UNLOCKED STUDENT ENTRY FORM -->
+      <div id="entryFormSection">
+        <div id="homeErrorAlert" class="alert-box error hidden" role="alert"></div>
+
+        <form id="startTestForm" novalidate>
+          <div class="form-group">
+            <label for="studentNameInput" class="form-label">Student Full Name <span>*</span></label>
+            <input
+              type="text"
+              id="studentNameInput"
+              class="form-input"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="rollSectionInput" class="form-label">Roll Number / Section <span>*</span></label>
+            <input
+              type="text"
+              id="rollSectionInput"
+              class="form-input"
+              placeholder="e.g. 14 / Section A"
+              required
+            />
+          </div>
+
+          <button type="submit" id="startTestBtn" class="btn-primary-start">Start Test &rarr;</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- EXPANDABLE TEACHER RESULT VERIFIER CARD DIRECTLY BELOW MAIN CARD -->
+    <div class="verifier-outer-card">
+      <button type="button" id="verifierToggleBtn" class="btn-verifier-toggle" aria-expanded="false">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3730a3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <span id="verifierToggleLabel">Teacher Result Verifier &#9662;</span>
+      </button>
+
+      <div id="verifierPanel" class="verifier-panel hidden">
+        <!-- STEP 1: HASHED PIN UNLOCK GATE -->
+        <div id="verifierStep1">
+          <label for="teacherPinInput" class="verifier-step-label">Enter 4-digit Teacher PIN to unlock verification and lock controls:</label>
+          <div class="pin-unlock-row">
+            <input
+              type="password"
+              id="teacherPinInput"
+              class="form-input pin-input"
+              placeholder="••••"
+              inputmode="numeric"
+              maxlength="4"
+            />
+            <button type="button" id="pinUnlockBtn" class="btn-navy-unlock">Unlock</button>
+          </div>
+          <div id="pinErrorAlert" class="alert-box error hidden" style="margin-top:10px; margin-bottom:0;"></div>
+        </div>
+
+        <!-- STEP 2: UNLOCKED TEACHER CONTROLS -->
+        <div id="verifierStep2" class="hidden">
+          <!-- Section A: Single-Box Result Verifier -->
+          <label for="pasteResultTextarea" class="verifier-step-label">Paste a student's WhatsApp result message to validate its Verify Code:</label>
+          <textarea
+            id="pasteResultTextarea"
+            class="form-textarea"
+            rows="4"
+            placeholder="Paste WhatsApp result message here..."
+          ></textarea>
+          <button type="button" id="verifyResultBtn" class="btn-indigo-verify">Verify Result</button>
+          <div id="verifyResultBanner" class="alert-box hidden" style="margin-top:10px; margin-bottom:0;"></div>
+
+          <hr class="verifier-divider" />
+
+          <!-- Section B: Student-Specific Re-Attempt Code Generator -->
+          <div class="teacher-subcard-title">Allow Specific Student Re-Attempt</div>
+          <p class="teacher-subcard-desc">Generate a single-use code bound to one student's Name &amp; Roll Number:</p>
+          <div class="teacher-mini-field">
+            <input type="text" id="genStudentName" class="form-input" placeholder="Student Full Name" />
+          </div>
+          <div class="teacher-mini-field">
+            <input type="text" id="genRollSection" class="form-input" placeholder="Roll / Section" />
+          </div>
+          <div class="teacher-mini-field">
+            <select id="genAttemptSelect" class="form-select">
+              <option value="2">Attempt #2</option>
+              <option value="3">Attempt #3</option>
+              <option value="4">Attempt #4</option>
+            </select>
+          </div>
+          <button type="button" id="genReattemptBtn" class="btn-teal-gen">Generate Re-Attempt Code</button>
+          <div id="genCodeError" class="alert-box error hidden" style="margin-top:8px; margin-bottom:0;"></div>
+          <div id="generatedCodeBox" class="generated-code-box hidden">
+            <span id="generatedCodeText" class="generated-code-text">R2-0000</span>
+            <button type="button" id="copyGenCodeBtn" class="btn-mini-copy">Copy Code</button>
+          </div>
+
+          <!-- Section C: Local Device Lock Reset -->
+          <button type="button" id="resetLockBtn" class="btn-reset-lock">Reset Device Attempt Lock</button>
+          <div id="resetLockBanner" class="alert-box hidden" style="margin-top:10px; margin-bottom:0;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       SCREEN 2: ACTIVE EXAM SCREEN (10 MINUTES, 25 URDU MCQs)
+       ======================================================================== -->
+  <section id="examScreen" class="hidden">
+    <div class="exam-subheader">
+      <div class="exam-subheader-inner">
+        <div class="exam-student-info">
+          <div class="exam-student-row">
+            <div id="examStudentHeader" class="exam-student-title">Student • Roll</div>
+            <span id="examReattemptBadge" class="reattempt-amber-pill hidden">Re-Attempt #2</span>
+          </div>
+          <div id="examProgressText" class="exam-progress-sub">Question 1 of 25 • Attempted: 0 • Remaining: 25</div>
+        </div>
+        <div class="exam-controls-right">
+          <button type="button" id="paletteToggleBtn" class="btn-palette">Palette</button>
+          <div id="timerDisplay" class="timer-badge" aria-live="polite">10:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-container">
+      <!-- Collapsible 1–25 Question Palette -->
+      <div id="paletteDrawer" class="palette-drawer hidden">
+        <div class="palette-top-row">
+          <span>Question Navigator (1–25)</span>
+          <span style="color:#4338ca;">Indigo = Attempted</span>
+        </div>
+        <div id="paletteGrid" class="palette-grid"></div>
+      </div>
+
+      <!-- White Question Card -->
+      <div class="question-card">
+        <div id="qEyebrowText" class="q-eyebrow">QUESTION 1 OF 25</div>
+        <div id="qTitleText" class="q-title-text-urdu" dir="rtl" lang="ur"></div>
+        <div id="optionsContainer" class="options-stack"></div>
+
+        <div class="nav-two-col">
+          <button type="button" id="prevQBtn" class="btn-prev">&larr; Previous</button>
+          <button type="button" id="nextQBtn" class="btn-next-skip">Next / Skip &rarr;</button>
+        </div>
+
+        <button type="button" id="openSubmitModalBtn" class="btn-submit-full">Submit Test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCREEN 3 & 4: OFFICIAL RESULT & FILTERABLE TEST REVIEW PANEL
+       ======================================================================== -->
+  <section id="resultScreen" class="screen-container hidden">
+    <!-- Top Gradient Banner -->
+    <div class="result-banner-card">
+      <div id="resBannerEyebrow" class="result-banner-eyebrow">OFFICIAL EXAM RESULT • URDU TEST 1</div>
+      <div id="resScoreHero" class="result-banner-score">0 / 25</div>
+      <div id="resPercentText" class="result-banner-pct">0% Score</div>
+      <div id="resGradePill" class="result-grade-pill">Grade: F (Needs Improvement)</div>
+    </div>
+
+    <!-- White Summary Card -->
+    <div class="result-details-card">
+      <div class="meta-grid-2x2">
+        <div class="meta-box">
+          <div class="meta-box-label">STUDENT NAME</div>
+          <div id="resStudentName" class="meta-box-value">—</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box-label">ROLL NUMBER</div>
+          <div id="resRollSection" class="meta-box-value">—</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box-label">SUBJECT &amp; TEST</div>
+          <div class="meta-box-value">Class 9 Urdu (Authors &amp; Terms)</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box-label">TIME TAKEN</div>
+          <div id="resTimeTaken" class="meta-box-value">00:00 / 10:00</div>
+        </div>
+      </div>
+
+      <div class="stats-grid-3">
+        <div class="stat-tile correct">
+          <div id="resCorrectCount" class="stat-tile-num">0</div>
+          <div class="stat-tile-lbl">CORRECT</div>
+        </div>
+        <div class="stat-tile wrong">
+          <div id="resWrongCount" class="stat-tile-num">0</div>
+          <div class="stat-tile-lbl">WRONG</div>
+        </div>
+        <div class="stat-tile skipped">
+          <div id="resSkippedCount" class="stat-tile-num">0</div>
+          <div class="stat-tile-lbl">SKIPPED</div>
+        </div>
+      </div>
+
+      <div id="resVerifyCodeBar" class="verify-code-bar">Verify Code: U1-0000</div>
+
+      <a
+        id="whatsappShareLink"
+        href="https://wa.me/923317046561"
+        target="_blank"
+        rel="noopener"
+        class="btn-whatsapp-direct"
+      >Send Result on WhatsApp</a>
+
+      <button type="button" id="copyResultBtn" class="btn-copy-clipboard">Copy Result to Clipboard</button>
+      <div id="copyFeedback" class="alert-box success hidden" style="margin-top:10px; margin-bottom:0; text-align:center;">Copied!</div>
+    </div>
+
+    <!-- Screen 4: Separate Bottom Card for Filterable Test Review -->
+    <div class="review-outer-card">
+      <button type="button" id="reviewToggleBtn" class="btn-review-toggle">Review / See Your Test (View All 25 MCQs)</button>
+
+      <div id="reviewDrawer" class="review-drawer hidden">
+        <div class="review-filter-row" role="tablist">
+          <button type="button" class="rev-filter-pill active" data-filter="all" id="filterAllBtn">All 25</button>
+          <button type="button" class="rev-filter-pill" data-filter="wrong" id="filterWrongBtn">Wrong (0)</button>
+          <button type="button" class="rev-filter-pill" data-filter="skipped" id="filterSkippedBtn">Skipped (25)</button>
+          <button type="button" class="rev-filter-pill" data-filter="correct" id="filterCorrectBtn">Correct (0)</button>
+        </div>
+        <div id="reviewCardsContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SUBMISSION CONFIRMATION MODAL
+       ======================================================================== -->
+  <div id="submitConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-dialog">
+      <h3 id="modalHeading" class="modal-heading">Submit Urdu Test 1?</h3>
+      <p class="modal-desc">Once submitted, your answers will be locked on this device and your official verification code will be generated.</p>
+      <div class="modal-counts">
+        <div class="modal-count-box">
+          <div id="modalAttemptedNum" class="modal-count-num" style="color:#4338ca;">0</div>
+          <div class="modal-count-lbl">Attempted</div>
+        </div>
+        <div class="modal-count-box">
+          <div id="modalSkippedNum" class="modal-count-num" style="color:#b45309;">25</div>
+          <div class="modal-count-lbl">Unanswered</div>
+        </div>
+      </div>
+      <div class="modal-btn-row">
+        <button type="button" id="cancelSubmitBtn" class="btn-prev">Continue Test</button>
+        <button type="button" id="confirmSubmitBtn" class="btn-next-skip" style="background:#22c55e;">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       LOCK RESET CONFIRMATION MODAL (NO NATIVE confirm() USED)
+       ======================================================================== -->
+  <div id="resetConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalHeading">
+    <div class="modal-dialog">
+      <h3 id="resetModalHeading" class="modal-heading">Reset Device Attempt Lock?</h3>
+      <p class="modal-desc">This will clear the saved submission lock on this browser so a new student can take the test.</p>
+      <div class="modal-btn-row">
+        <button type="button" id="cancelResetBtn" class="btn-prev">Cancel</button>
+        <button type="button" id="confirmResetBtn" class="btn-next-skip" style="background:#dc2626;">Yes, Reset Lock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CONSTANTS & HASH CONFIGURATION
+         ====================================================================== */
+      const LOCK_STORAGE_KEY = 'um_urdu9_intros_t1_lock';
+      const USED_CODES_KEY = 'um_urdu9_intros_t1_used_codes';
+      const PIN_SALT = 'UM_SEC_PIN_2026:';
+      const EXPECTED_PIN_HASH = '8027ceca';
+      const VERIFY_SALT = 'UM9URDUINTROS1_2026';
+      const REATTEMPT_SALT = 'UM9URDUINTROS1_REATTEMPT_2026';
+      const WHATSAPP_NUMBER = '923317046561';
+      const TOTAL_QUESTIONS = 25;
+      const TOTAL_SECONDS = 10 * 60; // 10 minutes = 600 seconds
+
+      /* ======================================================================
+         2. SAFE LOCALSTORAGE HELPERS
+         ====================================================================== */
+      function getStoredItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function setStoredItem(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function removeStoredItem(key) {
+        try {
+          window.localStorage.removeItem(key);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      /* ======================================================================
+         3. 32-BIT FNV-1a HASHING, PIN VERIFICATION & RE-ATTEMPT CODES
+         ====================================================================== */
+      function fnv1aHex(str) {
+        let hash = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 0x01000193);
+        }
+        return (hash >>> 0).toString(16).toLowerCase().padStart(8, '0');
+      }
+
+      function normalizeField(str) {
+        return String(str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      }
+
+      function verifyTeacherPinHash(enteredPin) {
+        return fnv1aHex(PIN_SALT + String(enteredPin || '').trim()) === EXPECTED_PIN_HASH;
+      }
+
+      function computeResultVerifyCode(name, rollSection, score, attemptNum) {
+        const attempt = Number(attemptNum) || 1;
+        const canonical = [
+          VERIFY_SALT,
+          normalizeField(name),
+          normalizeField(rollSection),
+          String(Number(score)),
+          String(TOTAL_QUESTIONS),
+          'ATT' + attempt
+        ].join('|');
+        const hex = fnv1aHex(canonical).toUpperCase();
+        return 'U1-' + hex.slice(0, 4);
+      }
+
+      function computeStudentReattemptCode(name, rollSection, targetAttempt) {
+        const att = Number(targetAttempt) || 2;
+        const payload = [
+          REATTEMPT_SALT,
+          normalizeField(name),
+          normalizeField(rollSection),
+          String(att)
+        ].join('|');
+        const hex = fnv1aHex(payload).toUpperCase();
+        return 'R' + att + '-' + hex.slice(0, 4);
+      }
+
+      function getUsedCodesList() {
+        const raw = getStoredItem(USED_CODES_KEY);
+        if (!raw) return [];
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function markCodeAsUsed(code) {
+        const list = getUsedCodesList();
+        const upper = String(code || '').trim().toUpperCase();
+        if (upper && !list.includes(upper)) {
+          list.push(upper);
+          setStoredItem(USED_CODES_KEY, JSON.stringify(list));
+        }
+      }
+
+      /* ======================================================================
+         4. COMPLETE 25-MCQ URDU QUESTION BANK (FROM ATTACHED PDF)
+         ====================================================================== */
+      const RAW_QUESTIONS = [
+        {
+          id: 1,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'مولانا ظفر علی خاں • صفحہ 6',
+          question: 'مولانا ظفر علی خان کی جائے ولادت کون سا گاؤں ہے؟',
+          options: ['کوٹ مہرتھ', 'کرم آباد', 'وزیر آباد', 'پٹیالہ'],
+          correctIndex: 0,
+          explanation: 'کرم آباد کے قریب ایک چھوٹے سے گاؤں ”کوٹ مہرتھ“ میں مولانا ظفر علی خاں پیدا ہوئے (صفحہ 6)۔'
+        },
+        {
+          id: 2,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'مولانا ظفر علی خاں • صفحہ 6',
+          question: 'مولانا ظفر علی خان کے دادا کا نام کیا تھا جن کے نام پر گاؤں ”کرم آباد“ منسوب ہے؟',
+          options: ['کرم الٰہی', 'سراج الدین احمد', 'چراغ دین', 'غلام قادر'],
+          correctIndex: 0,
+          explanation: 'کرم الٰہی مولانا ظفر علی خان کے دادا کا نام تھا اور کرم آباد انھی کے نام سے منسوب ہے (صفحہ 6)۔'
+        },
+        {
+          id: 3,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'مولانا ظفر علی خاں • صفحہ 6',
+          question: 'مولانا ظفر علی خان نے گریجویشن کس تعلیمی ادارے سے کی؟',
+          options: ['ایم اے او کالج علی گڑھ', 'مشن ہائی سکول وزیر آباد', 'گورنمنٹ ہائی سکول پٹیالہ', 'دارالعلوم ندوۃ العلماء لکھنؤ'],
+          correctIndex: 0,
+          explanation: 'آپ نے ابتدائی تعلیم وزیر آباد، میٹرک پٹیالہ اور گریجویشن ایم اے او کالج علی گڑھ سے کی (صفحہ 6)۔'
+        },
+        {
+          id: 4,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'مولانا ظفر علی خاں • صفحہ 6',
+          question: 'اخبار ”زمیندار“ کا اجرا سب سے پہلے کس نے اور کہاں سے کیا؟',
+          options: ['سراج الدین احمد نے کرم آباد سے', 'مولانا ظفر علی خان نے لاہور سے', 'سر سید احمد خاں نے علی گڑھ سے', 'علامہ شبلی نعمانی نے لکھنؤ سے'],
+          correctIndex: 0,
+          explanation: 'مولانا ظفر علی خان کے والد سراج الدین احمد نے سبک دوشی کے بعد کرم آباد سے اخبار ”زمیندار“ نکالنا شروع کیا (صفحہ 6)۔'
+        },
+        {
+          id: 5,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'مولانا ظفر علی خاں • صفحہ 6',
+          question: 'عوام نے مولانا ظفر علی خان کو ان کی صحافتی خدمات کے اعتراف میں کیا لقب دیا؟',
+          options: ['بابائے صحافت', 'خدائے سخن', 'شاعرِ مشرق', 'لسان العصر'],
+          correctIndex: 0,
+          explanation: 'اخبار ”زمیندار“ کی مقبولیت اور بے باک صحافت پر عوام نے انھیں ”بابائے صحافت“ کا لقب دیا (صفحہ 6)۔'
+        },
+        {
+          id: 6,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'میر تقی میر • صفحہ 118',
+          question: 'میر تقی میر کا اصل نام کیا تھا؟',
+          options: ['میر محمد تقی', 'میر علی متقی', 'سراج الدین خان', 'محمد مظفر الدین'],
+          correctIndex: 0,
+          explanation: 'میر تقی میر کا اصل نام میر محمد تقی تھا اور وہ ”میر“ تخلص کرتے تھے (صفحہ 118)۔'
+        },
+        {
+          id: 7,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'میر تقی میر • صفحہ 118',
+          question: 'میر تقی میر کی خود نوشت سوانح عمری کا نام کیا ہے؟',
+          options: ['ذکرِ میر', 'حیاتِ جاوید', 'نقوشِ سلیمانی', 'آثار الصنادید'],
+          correctIndex: 0,
+          explanation: 'میر تقی میر نے اپنی خود نوشت سوانح عمری ”ذکرِ میر“ کے نام سے لکھی (صفحہ 118)۔'
+        },
+        {
+          id: 8,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'میر تقی میر • صفحہ 118',
+          question: 'جب میر تقی میر کے والد میر علی متقی کا انتقال ہوا تو میر کی عمر کتنی تھی؟',
+          options: ['گیارہ سال', 'سات سال', 'پندرہ سال', 'بیس سال'],
+          correctIndex: 0,
+          explanation: 'والد کا سایہ اُس وقت سر سے اُٹھ گیا جب میر کی عمر فقط گیارہ سال تھی (صفحہ 118)۔'
+        },
+        {
+          id: 9,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'میر تقی میر • صفحہ 118',
+          question: 'میر تقی میر دلی کی تباہی و بربادی کے بعد کس شہر ہجرت کر گئے اور وہیں وفات پائی؟',
+          options: ['لکھنؤ', 'آگرہ', 'حیدر آباد دکن', 'کراچی'],
+          correctIndex: 0,
+          explanation: 'دلی پر بیرونی حملوں سے عاجز آ کر میر تقی میر لکھنؤ چلے گئے اور باقی زندگی وہیں گزاری (صفحہ 118)۔'
+        },
+        {
+          id: 10,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'میر تقی میر • صفحہ 118',
+          question: 'اُردو شاعری میں کس عظیم شاعر کو ”خدائے سخن“ کہا جاتا ہے؟',
+          options: ['میر تقی میر', 'مرزا غالب', 'مولانا ظفر علی خان', 'مظفر وارثی'],
+          correctIndex: 0,
+          explanation: 'غزل میں منفرد مقام اور تاثیر کی بدولت میر تقی میر کو ”خدائے سخن“ کہا جاتا ہے (صفحہ 118)۔'
+        },
+        {
+          id: 11,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'سر سید احمد خاں • صفحہ 19',
+          question: 'سر سید احمد خاں محکمہ انصاف میں ترقی کر کے کس اعلیٰ عہدے پر فائز ہوئے؟',
+          options: ['صدر الصدور (منصفِ اعلیٰ)', 'پوسٹ ماسٹر جنرل', 'وزیرِ تعلیم', 'سفیرِ ہند'],
+          correctIndex: 0,
+          explanation: 'اپنی خداداد صلاحیتوں کی بنا پر وہ محکمہ انصاف میں ترقی کر کے صدر الصدور (منصفِ اعلیٰ) کے عہدے پر فائز ہوئے (صفحہ 19)۔'
+        },
+        {
+          id: 12,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'سر سید احمد خاں • صفحہ 19',
+          question: 'سر سید احمد خاں نے علی گڑھ میں جو انگریزی طرز کا سکول قائم کیا، اسے کس سن میں کالج کا درجہ دیا گیا؟',
+          options: ['۱۸۷۷ء', '۱۸۵۷ء', '۱۸۷۰ء', '۱۸۹۸ء'],
+          correctIndex: 0,
+          explanation: 'علی گڑھ میں قائم کیے گئے سکول کو ۱۸۷۷ء میں کالج کا درجہ دیا گیا (صفحہ 19)۔'
+        },
+        {
+          id: 13,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'سر سید احمد خاں • صفحہ 19',
+          question: 'سر سید احمد خاں نے ۱۸۷۰ء میں مسلمانوں کی اصلاح و تہذیب کے لیے کون سا رسالہ جاری کیا؟',
+          options: ['تہذیب الاخلاق', 'زمیندار', 'مخزن', 'ہمدرد'],
+          correctIndex: 0,
+          explanation: 'سر سید احمد خاں نے ۱۸۷۰ء میں رسالہ ”تہذیب الاخلاق“ جاری کیا (صفحہ 19)۔'
+        },
+        {
+          id: 14,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'سر سید احمد خاں • صفحہ 19',
+          question: '”مقالاتِ سرسید“ کے عنوان سے سر سید احمد خاں کے مضامین کتنی جلدوں میں شائع ہو چکے ہیں؟',
+          options: ['سولہ جلدوں میں', 'چھ جلدوں میں', 'دس جلدوں میں', 'بارہ جلدوں میں'],
+          correctIndex: 0,
+          explanation: 'سر سید احمد خاں کے مضامین ”مقالاتِ سرسید“ کے عنوان سے سولہ جلدوں میں شائع ہو چکے ہیں (صفحہ 19)۔'
+        },
+        {
+          id: 15,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'سر سید احمد خاں • صفحہ 19',
+          question: 'شاملِ کتاب سبق ”اپنی مدد آپ“ ”مقالاتِ سرسید“ کی کس جلد سے لیا گیا ہے؟',
+          options: ['جلد پنجم', 'جلد اول', 'جلد سوم', 'جلد دہم'],
+          correctIndex: 0,
+          explanation: 'سبق ”اپنی مدد آپ“ مقالاتِ سرسید کی جلد پنجم میں سے لیا گیا ہے (صفحہ 19)۔'
+        },
+        {
+          id: 16,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'سید سلیمان ندوی • سبق رحمتِ عالم',
+          question: 'سید سلیمان ندوی ضلع پٹنہ (انڈیا) کے کس گاؤں میں پیدا ہوئے؟',
+          options: ['دیسنہ', 'کوٹ مہرتھ', 'میرٹھ', 'اکبر آباد'],
+          correctIndex: 0,
+          explanation: 'سید سلیمان ندوی ضلع پٹنہ (انڈیا) کے گاؤں دیسنہ میں پیدا ہوئے۔'
+        },
+        {
+          id: 17,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'سید سلیمان ندوی • سبق رحمتِ عالم',
+          question: 'علامہ شبلی نعمانی کی وفات کے بعد ”سیرت النبی ﷺ“ کی باقی ماندہ کتنی جلدوں کی تکمیل سید سلیمان ندوی نے کی؟',
+          options: ['چار جلدوں کی', 'دو جلدوں کی', 'چھ جلدوں کی', 'آٹھ جلدوں کی'],
+          correctIndex: 0,
+          explanation: 'علامہ شبلی نعمانی دو جلدیں ترتیب دے پائے تھے؛ باقی ماندہ چار جلدوں کی تکمیل سید سلیمان ندوی نے کی۔'
+        },
+        {
+          id: 18,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'سید سلیمان ندوی • سبق رحمتِ عالم',
+          question: 'سید سلیمان ندوی کی تدفین کے وقت کس ملک کے سفیر نے انھیں ”انسائیکلوپیڈیا آف اسلام“ قرار دیا؟',
+          options: ['شام کے سفیر نے', 'افغانستان کے سفیر نے', 'مصر کے سفیر نے', 'ترکی کے سفیر نے'],
+          correctIndex: 0,
+          explanation: 'سید سلیمان ندوی کی تدفین کے وقت شام کے سفیر نے کہا تھا کہ ہم انسائیکلوپیڈیا آف اسلام کو دفن کر رہے ہیں۔'
+        },
+        {
+          id: 19,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'سید سلیمان ندوی • سبق رحمتِ عالم',
+          question: 'شاملِ کتاب اقتباس (جس میں نبی کریم ﷺ کے اسوۂ حسنہ پر روشنی ڈالی گئی ہے) سید سلیمان ندوی کی کس تصنیف سے ماخوذ ہے؟',
+          options: ['رحمتِ عالم', 'خطباتِ مدراس', 'سیرتِ عائشہ', 'نقوشِ سلیمانی'],
+          correctIndex: 0,
+          explanation: 'شاملِ کتاب اقتباس سید سلیمان ندوی کی تصنیف ”رحمتِ عالم“ سے مستعار ہے۔'
+        },
+        {
+          id: 20,
+          category: 'شعری اصطلاحات',
+          source: 'تعریفِ نثر • سبق رحمتِ عالم',
+          question: 'لفظ ”نثر“ کے لغوی معنی کیا ہیں؟',
+          options: ['بکھری ہوئی شے', 'کلامِ موزوں', 'گھڑ سوار کے پیچھے بیٹھنے والا', 'ہم آواز الفاظ'],
+          correctIndex: 0,
+          explanation: 'نثر کے لغوی معنی بکھری ہوئی شے کے ہیں اور اصطلاح میں وزن و بحر کی پابندی سے آزاد تحریر کو کہتے ہیں۔'
+        },
+        {
+          id: 21,
+          category: 'شعری اصطلاحات',
+          source: 'شعری اصطلاحات • صفحہ 9',
+          question: 'لفظ ”شعر“ کے لغوی معنی کیا ہیں؟',
+          options: ['کلامِ موزوں', 'بکھری ہوئی شے', 'مخفی اشارہ', 'نثری تحریر'],
+          correctIndex: 0,
+          explanation: 'لفظ ”شعر“ کے لغوی معنی کلامِ موزوں کے ہیں (صفحہ 9)۔'
+        },
+        {
+          id: 22,
+          category: 'شعری اصطلاحات',
+          source: 'شعری اصطلاحات • صفحہ 9',
+          question: 'ہر شعر کے آخر میں ردیف سے قبل آنے والے ہم آواز الفاظ کو کیا کہا جاتا ہے؟',
+          options: ['قافیہ', 'ردیف', 'مطلع', 'تلمیح'],
+          correctIndex: 0,
+          explanation: 'ہر شعر کے آخر میں ردیف سے قبل آنے والے ہم آواز الفاظ قافیہ کہلاتے ہیں (صفحہ 9)۔'
+        },
+        {
+          id: 23,
+          category: 'شعری اصطلاحات',
+          source: 'شعری اصطلاحات • صفحہ 9',
+          question: 'لفظ ”ردیف“ کے لغوی معنی کیا ہیں؟',
+          options: ['گھڑ سوار کے پیچھے بیٹھنے والا', 'کلامِ موزوں', 'دو مصرعوں کا مجموعہ', 'بکھری ہوئی چیز'],
+          correctIndex: 0,
+          explanation: 'لفظ ”ردیف“ کے لغوی معنی گھڑ سوار کے پیچھے بیٹھنے والا کے ہیں (صفحہ 9)۔'
+        },
+        {
+          id: 24,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'مظفر وارثی • صفحہ 1',
+          question: 'مظفر وارثی کا اصل نام کیا تھا؟',
+          options: ['محمد مظفر الدین احمد صدیقی', 'مظفر علی خان صدیقی', 'محمد تقی صدیقی', 'مظفر حسین ندوی'],
+          correctIndex: 0,
+          explanation: 'مظفر وارثی کا اصل نام محمد مظفر الدین احمد صدیقی تھا اور جائے ولادت میرٹھ (یو۔ پی) ہے (صفحہ 1)۔'
+        },
+        {
+          id: 25,
+          category: 'تعارفِ مصنف و شاعر',
+          source: 'مظفر وارثی • صفحہ 1',
+          question: 'حکومتِ پاکستان نے مظفر وارثی کی ادبی خدمات کے اعتراف میں انھیں کس سن میں ”پرائیڈ آف پرفارمنس“ سے نوازا؟',
+          options: ['۱۹۸۸ء', '۱۹۵۰ء', '۱۹۷۷ء', '۲۰۱۱ء'],
+          correctIndex: 0,
+          explanation: 'حکومتِ پاکستان نے انھیں ۱۹۸۸ء میں ”پرائیڈ آف پرفارمنس“ کے اعزاز سے نوازا (صفحہ 1)۔'
+        }
+      ];
+
+      /* ======================================================================
+         5. APPLICATION STATE
+         ====================================================================== */
+      const state = {
+        studentName: '',
+        rollSection: '',
+        attemptNumber: 1,
+        questions: [],
+        currentIndex: 0,
+        answers: {},
+        remainingSeconds: TOTAL_SECONDS,
+        timerInterval: null,
+        isSubmitted: false,
+        activeReviewFilter: 'all',
+        lastWhatsAppMessage: ''
+      };
+
+      /* ======================================================================
+         6. FISHER-YATES RANDOMIZATION FOR QUESTIONS & OPTIONS
+         ====================================================================== */
+      function fisherYatesShuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function prepareRandomizedExam() {
+        const shuffledQuestions = fisherYatesShuffle(RAW_QUESTIONS);
+        return shuffledQuestions.map((q) => {
+          const correctText = q.options[q.correctIndex];
+          const shuffledOptions = fisherYatesShuffle(q.options);
+          const newCorrectIndex = shuffledOptions.indexOf(correctText);
+          return {
+            ...q,
+            shuffledOptions,
+            correctText,
+            shuffledCorrectIndex: newCorrectIndex
+          };
+        });
+      }
+
+      /* ======================================================================
+         7. DOM ELEMENT REFERENCES
+         ====================================================================== */
+      const homeScreen = document.getElementById('homeScreen');
+      const examScreen = document.getElementById('examScreen');
+      const resultScreen = document.getElementById('resultScreen');
+
+      // Screen 1 Elements
+      const reattemptSuccessAlert = document.getElementById('reattemptSuccessAlert');
+      const deviceLockBox = document.getElementById('deviceLockBox');
+      const lockCardHeading = document.getElementById('lockCardHeading');
+      const lockCardSubtext = document.getElementById('lockCardSubtext');
+      const lockStudentName = document.getElementById('lockStudentName');
+      const lockRollNumber = document.getElementById('lockRollNumber');
+      const lockThirdLabel = document.getElementById('lockThirdLabel');
+      const lockThirdValue = document.getElementById('lockThirdValue');
+      const lockFourthLabel = document.getElementById('lockFourthLabel');
+      const lockFourthValue = document.getElementById('lockFourthValue');
+      const lockWhatsappBtn = document.getElementById('lockWhatsappBtn');
+      const lockReviewBtn = document.getElementById('lockReviewBtn');
+
+      const studentReattemptInput = document.getElementById('studentReattemptInput');
+      const studentReattemptBtn = document.getElementById('studentReattemptBtn');
+      const reattemptErrorAlert = document.getElementById('reattemptErrorAlert');
+
+      const entryFormSection = document.getElementById('entryFormSection');
+      const homeErrorAlert = document.getElementById('homeErrorAlert');
+      const startTestForm = document.getElementById('startTestForm');
+      const studentNameInput = document.getElementById('studentNameInput');
+      const rollSectionInput = document.getElementById('rollSectionInput');
+
+      // 2-Step Teacher Verifier Elements
+      const verifierToggleBtn = document.getElementById('verifierToggleBtn');
+      const verifierToggleLabel = document.getElementById('verifierToggleLabel');
+      const verifierPanel = document.getElementById('verifierPanel');
+      const verifierStep1 = document.getElementById('verifierStep1');
+      const verifierStep2 = document.getElementById('verifierStep2');
+      const teacherPinInput = document.getElementById('teacherPinInput');
+      const pinUnlockBtn = document.getElementById('pinUnlockBtn');
+      const pinErrorAlert = document.getElementById('pinErrorAlert');
+
+      const pasteResultTextarea = document.getElementById('pasteResultTextarea');
+      const verifyResultBtn = document.getElementById('verifyResultBtn');
+      const verifyResultBanner = document.getElementById('verifyResultBanner');
+
+      const genStudentName = document.getElementById('genStudentName');
+      const genRollSection = document.getElementById('genRollSection');
+      const genAttemptSelect = document.getElementById('genAttemptSelect');
+      const genReattemptBtn = document.getElementById('genReattemptBtn');
+      const genCodeError = document.getElementById('genCodeError');
+      const generatedCodeBox = document.getElementById('generatedCodeBox');
+      const generatedCodeText = document.getElementById('generatedCodeText');
+      const copyGenCodeBtn = document.getElementById('copyGenCodeBtn');
+
+      const resetLockBtn = document.getElementById('resetLockBtn');
+      const resetLockBanner = document.getElementById('resetLockBanner');
+
+      // Screen 2 Exam Elements
+      const examStudentHeader = document.getElementById('examStudentHeader');
+      const examReattemptBadge = document.getElementById('examReattemptBadge');
+      const examProgressText = document.getElementById('examProgressText');
+      const paletteToggleBtn = document.getElementById('paletteToggleBtn');
+      const paletteDrawer = document.getElementById('paletteDrawer');
+      const paletteGrid = document.getElementById('paletteGrid');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const qEyebrowText = document.getElementById('qEyebrowText');
+      const qTitleText = document.getElementById('qTitleText');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const prevQBtn = document.getElementById('prevQBtn');
+      const nextQBtn = document.getElementById('nextQBtn');
+      const openSubmitModalBtn = document.getElementById('openSubmitModalBtn');
+
+      // Modals
+      const submitConfirmModal = document.getElementById('submitConfirmModal');
+      const modalAttemptedNum = document.getElementById('modalAttemptedNum');
+      const modalSkippedNum = document.getElementById('modalSkippedNum');
+      const cancelSubmitBtn = document.getElementById('cancelSubmitBtn');
+      const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+      const resetConfirmModal = document.getElementById('resetConfirmModal');
+      const cancelResetBtn = document.getElementById('cancelResetBtn');
+      const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+      // Screen 3 & 4 Result & Review Elements
+      const resBannerEyebrow = document.getElementById('resBannerEyebrow');
+      const resScoreHero = document.getElementById('resScoreHero');
+      const resPercentText = document.getElementById('resPercentText');
+      const resGradePill = document.getElementById('resGradePill');
+      const resStudentName = document.getElementById('resStudentName');
+      const resRollSection = document.getElementById('resRollSection');
+      const resTimeTaken = document.getElementById('resTimeTaken');
+      const resCorrectCount = document.getElementById('resCorrectCount');
+      const resWrongCount = document.getElementById('resWrongCount');
+      const resSkippedCount = document.getElementById('resSkippedCount');
+      const resVerifyCodeBar = document.getElementById('resVerifyCodeBar');
+      const whatsappShareLink = document.getElementById('whatsappShareLink');
+      const copyResultBtn = document.getElementById('copyResultBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+      const reviewToggleBtn = document.getElementById('reviewToggleBtn');
+      const reviewDrawer = document.getElementById('reviewDrawer');
+      const filterAllBtn = document.getElementById('filterAllBtn');
+      const filterWrongBtn = document.getElementById('filterWrongBtn');
+      const filterSkippedBtn = document.getElementById('filterSkippedBtn');
+      const filterCorrectBtn = document.getElementById('filterCorrectBtn');
+      const reviewCardsContainer = document.getElementById('reviewCardsContainer');
+
+      let savedLockRecord = null;
+      let pendingReattemptAttempt = 1;
+
+      /* ======================================================================
+         8. BUILD WHATSAPP RESULT TEXT HELPER
+         ====================================================================== */
+      function getGradeLabel(pct) {
+        if (pct >= 90) return 'Grade: A+ (Outstanding)';
+        if (pct >= 80) return 'Grade: A (Excellent)';
+        if (pct >= 70) return 'Grade: B (Very Good)';
+        if (pct >= 60) return 'Grade: C (Good)';
+        if (pct >= 50) return 'Grade: D (Pass)';
+        return 'Grade: F (Needs Improvement)';
+      }
+
+      function buildWhatsAppMessage(data) {
+        const attemptNum = Number(data.attemptNumber) || 1;
+        const lines = [
+          '*Pre-9th / Class 9 Urdu — Test 1: Authors, Poets & Literary Terms*',
+          'Teacher: Usama Mustansar',
+          'Student: ' + data.name,
+          'Roll/Section: ' + data.roll,
+          'Score: ' + data.score + ' / 25 (' + data.pct + '%)',
+          getGradeLabel(data.pct),
+          'Correct: ' + data.correct + ' | Wrong: ' + data.wrong + ' | Skipped: ' + data.skipped,
+          'Time Taken: ' + data.timeTaken + ' / 10:00'
+        ];
+        if (attemptNum > 1) {
+          lines.push('Attempt: #' + attemptNum + ' (Re-Attempt)');
+        }
+        lines.push('Verify Code: ' + data.verifyCode);
+        return lines.join('\n');
+      }
+
+      /* ======================================================================
+         9. DEVICE LOCK & STUDENT-SPECIFIC RE-ATTEMPT UNLOCK HANDLER
+         ====================================================================== */
+      function checkDeviceLock() {
+        const raw = getStoredItem(LOCK_STORAGE_KEY);
+        if (!raw) {
+          savedLockRecord = null;
+          deviceLockBox.classList.add('hidden');
+          entryFormSection.classList.remove('hidden');
+          return false;
+        }
+
+        let lock;
+        try {
+          lock = JSON.parse(raw);
+        } catch (err) {
+          savedLockRecord = null;
+          deviceLockBox.classList.add('hidden');
+          entryFormSection.classList.remove('hidden');
+          return false;
+        }
+
+        savedLockRecord = lock;
+        entryFormSection.classList.add('hidden');
+        deviceLockBox.classList.remove('hidden');
+        reattemptErrorAlert.classList.add('hidden');
+        studentReattemptInput.value = '';
+
+        const attemptNum = Number(lock.attemptNumber) || 1;
+        lockStudentName.textContent = lock.name || '—';
+        lockRollNumber.textContent = lock.roll || '—';
+
+        if (lock.status === 'submitted') {
+          const score = Number(lock.score) || 0;
+          const pct = lock.pct !== undefined ? lock.pct : Math.round((score / TOTAL_QUESTIONS) * 100);
+          const verifyCode =
+            lock.verifyCode || computeResultVerifyCode(lock.name, lock.roll, score, attemptNum);
+
+          lockCardHeading.textContent = 'Test Already Submitted on This Device';
+          lockCardSubtext.textContent =
+            'Single-attempt lock is active. Your official submission is saved below.';
+
+          lockThirdLabel.textContent = 'SAVED SCORE';
+          lockThirdValue.textContent = score + ' / 25 (' + pct + '%)';
+
+          lockFourthLabel.textContent = 'VERIFY CODE';
+          lockFourthValue.textContent = verifyCode;
+
+          lockWhatsappBtn.classList.remove('hidden');
+          lockReviewBtn.classList.remove('hidden');
+
+          const waMsg = buildWhatsAppMessage({
+            name: lock.name,
+            roll: lock.roll,
+            score,
+            pct,
+            correct: lock.correct !== undefined ? lock.correct : score,
+            wrong: lock.wrong !== undefined ? lock.wrong : 0,
+            skipped: lock.skipped !== undefined ? lock.skipped : TOTAL_QUESTIONS - score,
+            timeTaken: lock.timeTaken || '00:00',
+            attemptNumber: attemptNum,
+            verifyCode
+          });
+
+          lockWhatsappBtn.href =
+            'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waMsg);
+        } else {
+          // Started / interrupted mid-test before submission
+          lockCardHeading.textContent = 'Test Attempt Locked on This Device';
+          lockCardSubtext.textContent =
+            'Single-attempt lock is active. Ask your teacher for a one-time Re-Attempt Code if interrupted.';
+
+          lockThirdLabel.textContent = 'STATUS';
+          lockThirdValue.textContent = 'Interrupted / Incomplete';
+
+          lockFourthLabel.textContent = 'ATTEMPT';
+          lockFourthValue.textContent = 'Attempt #' + attemptNum;
+
+          lockWhatsappBtn.classList.add('hidden');
+          lockReviewBtn.classList.add('hidden');
+        }
+
+        return true;
+      }
+
+      // Student-Specific One-Time Re-Attempt Unlock Handler
+      studentReattemptBtn.addEventListener('click', function () {
+        if (!savedLockRecord) return;
+        const enteredCode = studentReattemptInput.value.trim().toUpperCase();
+        if (!enteredCode) {
+          reattemptErrorAlert.textContent = 'Please enter the Teacher Re-Attempt Code.';
+          reattemptErrorAlert.classList.remove('hidden');
+          return;
+        }
+
+        const usedCodes = getUsedCodesList();
+        if (usedCodes.includes(enteredCode)) {
+          reattemptErrorAlert.textContent =
+            'This Re-Attempt Code has already been redeemed on this device.';
+          reattemptErrorAlert.classList.remove('hidden');
+          return;
+        }
+
+        const currentAttempt = Number(savedLockRecord.attemptNumber) || 1;
+        const nextAttempt = currentAttempt + 1;
+        const expectedCode = computeStudentReattemptCode(
+          savedLockRecord.name,
+          savedLockRecord.roll,
+          nextAttempt
+        );
+
+        if (enteredCode !== expectedCode) {
+          reattemptErrorAlert.textContent =
+            'Invalid Re-Attempt Code for ' + savedLockRecord.name + ' (' + savedLockRecord.roll + ').';
+          reattemptErrorAlert.classList.remove('hidden');
+          return;
+        }
+
+        // Valid code: burn permanently, unlock entry form locked to that student's Name & Roll
+        markCodeAsUsed(enteredCode);
+        const unlockedName = savedLockRecord.name;
+        const unlockedRoll = savedLockRecord.roll;
+        pendingReattemptAttempt = nextAttempt;
+
+        removeStoredItem(LOCK_STORAGE_KEY);
+        checkDeviceLock();
+
+        studentNameInput.value = unlockedName;
+        rollSectionInput.value = unlockedRoll;
+        studentNameInput.readOnly = true;
+        rollSectionInput.readOnly = true;
+
+        reattemptSuccessAlert.textContent =
+          'Re-Attempt #' + nextAttempt + ' unlocked for ' + unlockedName + ' (' + unlockedRoll + '). Tap Start Test below.';
+        reattemptSuccessAlert.classList.remove('hidden');
+      });
+
+      lockReviewBtn.addEventListener('click', function () {
+        if (!savedLockRecord || savedLockRecord.status !== 'submitted') return;
+        restoreSavedReceipt(savedLockRecord);
+      });
+
+      function restoreSavedReceipt(lock) {
+        state.studentName = lock.name;
+        state.rollSection = lock.roll;
+        state.attemptNumber = Number(lock.attemptNumber) || 1;
+        state.isSubmitted = true;
+
+        const score = Number(lock.score) || 0;
+        const pct = lock.pct !== undefined ? lock.pct : Math.round((score / TOTAL_QUESTIONS) * 100);
+        const correct = lock.correct !== undefined ? lock.correct : score;
+        const wrong = lock.wrong !== undefined ? lock.wrong : 0;
+        const skipped = lock.skipped !== undefined ? lock.skipped : TOTAL_QUESTIONS - score;
+        const timeTaken = lock.timeTaken || '00:00';
+        const verifyCode =
+          lock.verifyCode ||
+          computeResultVerifyCode(state.studentName, state.rollSection, score, state.attemptNumber);
+
+        if (Array.isArray(lock.savedQuestions) && lock.savedQuestions.length > 0) {
+          state.questions = lock.savedQuestions;
+          state.answers = lock.savedAnswers || {};
+        }
+
+        populateResultScreen({
+          score,
+          pct,
+          correct,
+          wrong,
+          skipped,
+          timeTaken,
+          attemptNumber: state.attemptNumber,
+          verifyCode
+        });
+
+        reviewDrawer.classList.remove('hidden');
+        reviewToggleBtn.textContent = 'Hide Test Review';
+        renderReviewCards();
+
+        homeScreen.classList.add('hidden');
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ======================================================================
+         10. 2-STEP TEACHER RESULT VERIFIER & RE-ATTEMPT CODE GENERATOR
+         ====================================================================== */
+      verifierToggleBtn.addEventListener('click', function () {
+        const isHidden = verifierPanel.classList.contains('hidden');
+        if (isHidden) {
+          verifierPanel.classList.remove('hidden');
+          verifierToggleBtn.setAttribute('aria-expanded', 'true');
+          verifierToggleLabel.textContent = 'Teacher Result Verifier ▴';
+        } else {
+          verifierPanel.classList.add('hidden');
+          verifierToggleBtn.setAttribute('aria-expanded', 'false');
+          verifierToggleLabel.textContent = 'Teacher Result Verifier ▾';
+        }
+      });
+
+      function attemptPinUnlock() {
+        const entered = teacherPinInput.value.trim();
+        if (verifyTeacherPinHash(entered)) {
+          pinErrorAlert.classList.add('hidden');
+          verifierStep1.classList.add('hidden');
+          verifierStep2.classList.remove('hidden');
+        } else {
+          pinErrorAlert.textContent = 'Incorrect Teacher PIN.';
+          pinErrorAlert.classList.remove('hidden');
+        }
+      }
+
+      pinUnlockBtn.addEventListener('click', attemptPinUnlock);
+      teacherPinInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          attemptPinUnlock();
+        }
+      });
+
+      // Section A: Single-Box Paste Result Verifier
+      verifyResultBtn.addEventListener('click', function () {
+        const rawText = pasteResultTextarea.value.trim();
+        if (!rawText) {
+          showBanner(
+            verifyResultBanner,
+            false,
+            'Please paste a student\'s WhatsApp result message first.'
+          );
+          return;
+        }
+
+        const studentMatch = rawText.match(/Student(?:\s*Name)?\s*:\s*(.+)/i);
+        const rollMatch = rawText.match(/Roll(?:\s*\/?\s*Section|\s*Number)?\s*:\s*(.+)/i);
+        const scoreMatch = rawText.match(/Score\s*:\s*(\d+)\s*\/\s*25/i);
+        const attemptMatch = rawText.match(/Attempt\s*:\s*#?(\d+)/i);
+        const codeMatch = rawText.match(/Verif(?:y|ication)\s*Code\s*:\s*(U1-[A-F0-9]{4})/i);
+
+        if (!studentMatch || !rollMatch || !scoreMatch || !codeMatch) {
+          showBanner(
+            verifyResultBanner,
+            false,
+            '✗ INVALID OR TAMPERED RESULT — Required fields (Student, Roll/Section, Score, Verify Code) are missing or altered.'
+          );
+          return;
+        }
+
+        const parsedName = studentMatch[1].trim();
+        const parsedRoll = rollMatch[1].trim();
+        const parsedScore = parseInt(scoreMatch[1], 10);
+        const parsedAttempt = attemptMatch ? parseInt(attemptMatch[1], 10) : 1;
+        const parsedCode = codeMatch[1].trim().toUpperCase();
+
+        const expectedCode = computeResultVerifyCode(
+          parsedName,
+          parsedRoll,
+          parsedScore,
+          parsedAttempt
+        );
+
+        if (parsedCode === expectedCode) {
+          const pct = Math.round((parsedScore / TOTAL_QUESTIONS) * 100);
+          const attNote = parsedAttempt > 1 ? ' • Attempt #' + parsedAttempt : '';
+          showBanner(
+            verifyResultBanner,
+            true,
+            '✓ AUTHENTIC RESULT — ' +
+              parsedName +
+              ' (' +
+              parsedRoll +
+              ') • Score: ' +
+              parsedScore +
+              '/25 (' +
+              pct +
+              '%)' +
+              attNote +
+              ' • Verify Code ' +
+              expectedCode +
+              ' is valid.'
+          );
+        } else {
+          showBanner(
+            verifyResultBanner,
+            false,
+            '✗ INVALID OR TAMPERED RESULT — Verify Code ' +
+              parsedCode +
+              ' does NOT match the student name, roll number, or score!'
+          );
+        }
+      });
+
+      // Section B: Student-Specific Re-Attempt Code Generator
+      genReattemptBtn.addEventListener('click', function () {
+        const sName = genStudentName.value.trim();
+        const sRoll = genRollSection.value.trim();
+        const targetAtt = parseInt(genAttemptSelect.value, 10) || 2;
+
+        if (!sName || !sRoll) {
+          genCodeError.textContent =
+            'Please enter both Student Full Name and Roll / Section.';
+          genCodeError.classList.remove('hidden');
+          generatedCodeBox.classList.add('hidden');
+          return;
+        }
+
+        genCodeError.classList.add('hidden');
+        const code = computeStudentReattemptCode(sName, sRoll, targetAtt);
+        generatedCodeText.textContent = code;
+        generatedCodeBox.classList.remove('hidden');
+      });
+
+      copyGenCodeBtn.addEventListener('click', function () {
+        const codeVal = generatedCodeText.textContent.trim();
+        copyTextSafe(codeVal);
+        copyGenCodeBtn.textContent = 'Copied!';
+        setTimeout(function () {
+          copyGenCodeBtn.textContent = 'Copy Code';
+        }, 2000);
+      });
+
+      // Section C: Reset Device Attempt Lock (with Custom Confirmation Modal)
+      resetLockBtn.addEventListener('click', function () {
+        resetConfirmModal.classList.remove('hidden');
+      });
+
+      cancelResetBtn.addEventListener('click', function () {
+        resetConfirmModal.classList.add('hidden');
+      });
+
+      confirmResetBtn.addEventListener('click', function () {
+        resetConfirmModal.classList.add('hidden');
+        removeStoredItem(LOCK_STORAGE_KEY);
+        pendingReattemptAttempt = 1;
+        studentNameInput.readOnly = false;
+        rollSectionInput.readOnly = false;
+        studentNameInput.value = '';
+        rollSectionInput.value = '';
+        reattemptSuccessAlert.classList.add('hidden');
+        checkDeviceLock();
+        showBanner(
+          resetLockBanner,
+          true,
+          'Device attempt lock cleared on this browser. A student can now start the test.'
+        );
+      });
+
+      function showBanner(el, isSuccess, msg) {
+        el.className = 'alert-box ' + (isSuccess ? 'success' : 'error');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      /* ======================================================================
+         11. SCREEN 2: EXAM INITIALIZATION & 10-MINUTE COUNTDOWN TIMER
+         ====================================================================== */
+      startTestForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (checkDeviceLock()) return;
+
+        const nameVal = studentNameInput.value.trim();
+        const rollVal = rollSectionInput.value.trim();
+
+        if (!nameVal || !rollVal) {
+          homeErrorAlert.textContent =
+            'Please enter both Student Full Name and Roll Number / Section.';
+          homeErrorAlert.classList.remove('hidden');
+          return;
+        }
+
+        homeErrorAlert.classList.add('hidden');
+        reattemptSuccessAlert.classList.add('hidden');
+
+        state.studentName = nameVal;
+        state.rollSection = rollVal;
+        state.attemptNumber = pendingReattemptAttempt || 1;
+        state.questions = prepareRandomizedExam();
+        state.currentIndex = 0;
+        state.answers = {};
+        state.remainingSeconds = TOTAL_SECONDS;
+        state.isSubmitted = false;
+
+        // Immediately record single-attempt lock with status 'started'
+        setStoredItem(
+          LOCK_STORAGE_KEY,
+          JSON.stringify({
+            status: 'started',
+            name: state.studentName,
+            roll: state.rollSection,
+            attemptNumber: state.attemptNumber,
+            startedAt: new Date().toISOString()
+          })
+        );
+
+        examStudentHeader.textContent = state.studentName + ' • ' + state.rollSection;
+        if (state.attemptNumber > 1) {
+          examReattemptBadge.textContent = 'Re-Attempt #' + state.attemptNumber;
+          examReattemptBadge.classList.remove('hidden');
+        } else {
+          examReattemptBadge.classList.add('hidden');
+        }
+
+        homeScreen.classList.add('hidden');
+        resultScreen.classList.add('hidden');
+        examScreen.classList.remove('hidden');
+
+        buildPaletteGrid();
+        renderCurrentQuestion();
+        startCountdownTimer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function startCountdownTimer() {
+        updateTimerDisplay();
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+        }
+        state.timerInterval = setInterval(function () {
+          state.remainingSeconds--;
+          if (state.remainingSeconds <= 0) {
+            state.remainingSeconds = 0;
+            updateTimerDisplay();
+            clearInterval(state.timerInterval);
+            finalizeExam(true);
+            return;
+          }
+          updateTimerDisplay();
+        }, 1000);
+      }
+
+      function updateTimerDisplay() {
+        const mins = Math.floor(state.remainingSeconds / 60);
+        const secs = state.remainingSeconds % 60;
+        timerDisplay.textContent =
+          String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        timerDisplay.classList.toggle('critical', state.remainingSeconds <= 90);
+      }
+
+      /* ======================================================================
+         12. QUESTION CARD & 1–25 PALETTE RENDERING (WITH URDU RTL OPTIONS)
+         ====================================================================== */
+      function buildPaletteGrid() {
+        paletteGrid.textContent = '';
+        for (let i = 0; i < state.questions.length; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pal-cell';
+          btn.textContent = String(i + 1);
+          btn.addEventListener('click', function () {
+            state.currentIndex = i;
+            renderCurrentQuestion();
+          });
+          paletteGrid.appendChild(btn);
+        }
+      }
+
+      function refreshPaletteCells() {
+        const cells = paletteGrid.querySelectorAll('.pal-cell');
+        cells.forEach((cell, idx) => {
+          cell.classList.toggle('attempted', state.answers[idx] !== undefined);
+          cell.classList.toggle('active', idx === state.currentIndex);
+        });
+      }
+
+      paletteToggleBtn.addEventListener('click', function () {
+        paletteDrawer.classList.toggle('hidden');
+      });
+
+      function renderCurrentQuestion() {
+        const idx = state.currentIndex;
+        const q = state.questions[idx];
+        const total = state.questions.length;
+        const attempted = Object.keys(state.answers).length;
+        const remaining = total - attempted;
+
+        examProgressText.textContent =
+          'Question ' +
+          (idx + 1) +
+          ' of ' +
+          total +
+          ' • Attempted: ' +
+          attempted +
+          ' • Remaining: ' +
+          remaining;
+
+        qEyebrowText.textContent = 'QUESTION ' + (idx + 1) + ' OF ' + total;
+        qTitleText.textContent = q.question;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        optionsContainer.textContent = '';
+
+        q.shuffledOptions.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-card-btn' + (state.answers[idx] === optIdx ? ' selected' : '');
+
+          const letterBox = document.createElement('span');
+          letterBox.className = 'opt-letter-box';
+          letterBox.textContent = letters[optIdx];
+
+          const optSpan = document.createElement('span');
+          optSpan.className = 'opt-urdu-text';
+          optSpan.setAttribute('dir', 'rtl');
+          optSpan.setAttribute('lang', 'ur');
+          optSpan.textContent = optText;
+
+          btn.appendChild(letterBox);
+          btn.appendChild(optSpan);
+
+          btn.addEventListener('click', function () {
+            state.answers[idx] = optIdx;
+            renderCurrentQuestion();
+          });
+
+          optionsContainer.appendChild(btn);
+        });
+
+        prevQBtn.disabled = idx === 0;
+        nextQBtn.disabled = idx === total - 1;
+        refreshPaletteCells();
+      }
+
+      prevQBtn.addEventListener('click', function () {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderCurrentQuestion();
+        }
+      });
+
+      nextQBtn.addEventListener('click', function () {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderCurrentQuestion();
+        }
+      });
+
+      /* ======================================================================
+         13. SUBMISSION MODAL & GRADING
+         ====================================================================== */
+      openSubmitModalBtn.addEventListener('click', function () {
+        const attempted = Object.keys(state.answers).length;
+        const skipped = state.questions.length - attempted;
+        modalAttemptedNum.textContent = String(attempted);
+        modalSkippedNum.textContent = String(skipped);
+        submitConfirmModal.classList.remove('hidden');
+      });
+
+      cancelSubmitBtn.addEventListener('click', function () {
+        submitConfirmModal.classList.add('hidden');
+      });
+
+      confirmSubmitBtn.addEventListener('click', function () {
+        submitConfirmModal.classList.add('hidden');
+        finalizeExam(false);
+      });
+
+      function formatMinutesSeconds(totalSec) {
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      }
+
+      function finalizeExam(isTimeout) {
+        if (state.isSubmitted) return;
+        state.isSubmitted = true;
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+        }
+
+        const elapsed = isTimeout
+          ? TOTAL_SECONDS
+          : Math.min(TOTAL_SECONDS, Math.max(1, TOTAL_SECONDS - state.remainingSeconds));
+        const timeTaken = formatMinutesSeconds(elapsed);
+
+        let correct = 0;
+        let wrong = 0;
+        let skipped = 0;
+
+        state.questions.forEach((q, idx) => {
+          const picked = state.answers[idx];
+          if (picked === undefined) {
+            skipped++;
+          } else if (picked === q.shuffledCorrectIndex) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        });
+
+        const score = correct;
+        const pct = Math.round((score / TOTAL_QUESTIONS) * 100);
+        const verifyCode = computeResultVerifyCode(
+          state.studentName,
+          state.rollSection,
+          score,
+          state.attemptNumber
+        );
+
+        const record = {
+          status: 'submitted',
+          name: state.studentName,
+          roll: state.rollSection,
+          attemptNumber: state.attemptNumber,
+          score,
+          pct,
+          correct,
+          wrong,
+          skipped,
+          timeTaken,
+          verifyCode,
+          savedQuestions: state.questions,
+          savedAnswers: state.answers,
+          submittedAt: new Date().toISOString()
+        };
+
+        savedLockRecord = record;
+        setStoredItem(LOCK_STORAGE_KEY, JSON.stringify(record));
+
+        populateResultScreen({
+          score,
+          pct,
+          correct,
+          wrong,
+          skipped,
+          timeTaken,
+          attemptNumber: state.attemptNumber,
+          verifyCode
+        });
+
+        examScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function populateResultScreen(data) {
+        const attNum = Number(data.attemptNumber) || 1;
+        resBannerEyebrow.textContent =
+          'OFFICIAL EXAM RESULT • URDU TEST 1' +
+          (attNum > 1 ? ' • RE-ATTEMPT #' + attNum : '');
+
+        resScoreHero.textContent = data.score + ' / 25';
+        resPercentText.textContent = data.pct + '% Score';
+        resGradePill.textContent = getGradeLabel(data.pct);
+
+        resStudentName.textContent = state.studentName;
+        resRollSection.textContent = state.rollSection;
+        resTimeTaken.textContent = data.timeTaken + ' / 10:00';
+
+        resCorrectCount.textContent = String(data.correct);
+        resWrongCount.textContent = String(data.wrong);
+        resSkippedCount.textContent = String(data.skipped);
+
+        resVerifyCodeBar.textContent =
+          'Verify Code: ' +
+          data.verifyCode +
+          (attNum > 1 ? ' (Re-Attempt #' + attNum + ')' : '');
+
+        const fullMessage = buildWhatsAppMessage({
+          name: state.studentName,
+          roll: state.rollSection,
+          score: data.score,
+          pct: data.pct,
+          correct: data.correct,
+          wrong: data.wrong,
+          skipped: data.skipped,
+          timeTaken: data.timeTaken,
+          attemptNumber: attNum,
+          verifyCode: data.verifyCode
+        });
+
+        state.lastWhatsAppMessage = fullMessage;
+        whatsappShareLink.href =
+          'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(fullMessage);
+
+        filterAllBtn.textContent = 'All 25';
+        filterWrongBtn.textContent = 'Wrong (' + data.wrong + ')';
+        filterSkippedBtn.textContent = 'Skipped (' + data.skipped + ')';
+        filterCorrectBtn.textContent = 'Correct (' + data.correct + ')';
+
+        reviewDrawer.classList.add('hidden');
+        reviewToggleBtn.textContent = 'Review / See Your Test (View All 25 MCQs)';
+        state.activeReviewFilter = 'all';
+        renderReviewCards();
+      }
+
+      /* ======================================================================
+         14. CLIPBOARD COPY & FILTERABLE TEST REVIEW (WITH URDU EXPLANATIONS)
+         ====================================================================== */
+      function copyTextSafe(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      copyResultBtn.addEventListener('click', function () {
+        copyTextSafe(state.lastWhatsAppMessage);
+        copyFeedback.classList.remove('hidden');
+        setTimeout(function () {
+          copyFeedback.classList.add('hidden');
+        }, 2800);
+      });
+
+      reviewToggleBtn.addEventListener('click', function () {
+        const isHidden = reviewDrawer.classList.contains('hidden');
+        if (isHidden) {
+          reviewDrawer.classList.remove('hidden');
+          reviewToggleBtn.textContent = 'Hide Test Review';
+          renderReviewCards();
+        } else {
+          reviewDrawer.classList.add('hidden');
+          reviewToggleBtn.textContent = 'Review / See Your Test (View All 25 MCQs)';
+        }
+      });
+
+      [filterAllBtn, filterWrongBtn, filterSkippedBtn, filterCorrectBtn].forEach((btn) => {
+        btn.addEventListener('click', function () {
+          [filterAllBtn, filterWrongBtn, filterSkippedBtn, filterCorrectBtn].forEach((b) =>
+            b.classList.remove('active')
+          );
+          btn.classList.add('active');
+          state.activeReviewFilter = btn.dataset.filter;
+          renderReviewCards();
+        });
+      });
+
+      function renderReviewCards() {
+        reviewCardsContainer.textContent = '';
+        if (!Array.isArray(state.questions) || state.questions.length === 0) {
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'rev-q-card';
+          emptyDiv.style.textAlign = 'center';
+          emptyDiv.style.color = '#64748b';
+          emptyDiv.textContent = 'Question details were recorded upon submission.';
+          reviewCardsContainer.appendChild(emptyDiv);
+          return;
+        }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        let shown = 0;
+
+        state.questions.forEach((q, idx) => {
+          const picked = state.answers[idx];
+          const isSkipped = picked === undefined;
+          const isCorrect = !isSkipped && picked === q.shuffledCorrectIndex;
+          const isWrong = !isSkipped && !isCorrect;
+
+          if (state.activeReviewFilter === 'wrong' && !isWrong) return;
+          if (state.activeReviewFilter === 'skipped' && !isSkipped) return;
+          if (state.activeReviewFilter === 'correct' && !isCorrect) return;
+
+          shown++;
+
+          const card = document.createElement('div');
+          card.className = 'rev-q-card';
+
+          const badgesRow = document.createElement('div');
+          badgesRow.className = 'rev-badges-row';
+
+          const qBadge = document.createElement('span');
+          qBadge.className = 'rev-badge qnum';
+          qBadge.textContent = 'Q' + (idx + 1);
+
+          const catBadge = document.createElement('span');
+          catBadge.className =
+            'rev-badge ' +
+            (q.category === 'شعری اصطلاحات' ? 'cat-term' : 'cat-author');
+          catBadge.setAttribute('dir', 'rtl');
+          catBadge.setAttribute('lang', 'ur');
+          catBadge.textContent = q.category;
+
+          const sourceBadge = document.createElement('span');
+          sourceBadge.className = 'rev-badge source-ref';
+          sourceBadge.setAttribute('dir', 'rtl');
+          sourceBadge.setAttribute('lang', 'ur');
+          sourceBadge.textContent = q.source;
+
+          const statusBadge = document.createElement('span');
+          if (isCorrect) {
+            statusBadge.className = 'rev-badge status-correct';
+            statusBadge.textContent = '✓ Correct';
+          } else if (isWrong) {
+            statusBadge.className = 'rev-badge status-wrong';
+            statusBadge.textContent = '✗ Wrong';
+          } else {
+            statusBadge.className = 'rev-badge status-skipped';
+            statusBadge.textContent = '— Skipped';
+          }
+
+          badgesRow.appendChild(qBadge);
+          badgesRow.appendChild(catBadge);
+          badgesRow.appendChild(sourceBadge);
+          badgesRow.appendChild(statusBadge);
+          card.appendChild(badgesRow);
+
+          const qText = document.createElement('div');
+          qText.className = 'rev-q-text-urdu';
+          qText.setAttribute('dir', 'rtl');
+          qText.setAttribute('lang', 'ur');
+          qText.textContent = q.question;
+          card.appendChild(qText);
+
+          q.shuffledOptions.forEach((optText, optIdx) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'rev-opt-line';
+
+            const letterSpan = document.createElement('span');
+            letterSpan.style.fontWeight = '800';
+            letterSpan.textContent = letters[optIdx] + '.';
+
+            const textSpan = document.createElement('span');
+            textSpan.className = 'rev-opt-urdu';
+            textSpan.setAttribute('dir', 'rtl');
+            textSpan.setAttribute('lang', 'ur');
+            textSpan.textContent = optText;
+
+            optDiv.appendChild(letterSpan);
+            optDiv.appendChild(textSpan);
+
+            if (optIdx === q.shuffledCorrectIndex) {
+              optDiv.classList.add('correct-opt');
+              const tag = document.createElement('span');
+              tag.className = 'rev-opt-tag';
+              tag.textContent = '✓ (Correct Answer)';
+              optDiv.appendChild(tag);
+            } else if (isWrong && optIdx === picked) {
+              optDiv.classList.add('wrong-opt');
+              const tag = document.createElement('span');
+              tag.className = 'rev-opt-tag';
+              tag.textContent = '✗ (Your Answer)';
+              optDiv.appendChild(tag);
+            }
+
+            card.appendChild(optDiv);
+          });
+
+          if (q.explanation) {
+            const expBox = document.createElement('div');
+            expBox.className = 'rev-explanation-box';
+            expBox.setAttribute('dir', 'rtl');
+            expBox.setAttribute('lang', 'ur');
+            expBox.textContent = 'وضاحت: ' + q.explanation;
+            card.appendChild(expBox);
+          }
+
+          reviewCardsContainer.appendChild(card);
+        });
+
+        if (shown === 0) {
+          const noneDiv = document.createElement('div');
+          noneDiv.className = 'rev-q-card';
+          noneDiv.style.textAlign = 'center';
+          noneDiv.style.color = '#64748b';
+          noneDiv.textContent = 'No questions in this filter category.';
+          reviewCardsContainer.appendChild(noneDiv);
+        }
+      }
+
+      /* ======================================================================
+         15. BOOTSTRAP
+         ====================================================================== */
+      checkDeviceLock();
+    })();
+  </script>
+</body>
+</html>
